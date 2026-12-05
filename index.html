@@ -1199,8 +1199,8 @@
             document.getElementById('modalScientific').textContent = `${crop.scientific} • ${uiStrings[currentLang].regions}: ${crop.regions[currentLang]}`;
 
             document.getElementById('modalBody').innerHTML = sectionOrderLabels.map(sec => {
-                const content = crop.sections[sec.key][currentLang].replace(/
-/g, '<br>');
+                const content = crop.sections[sec.key][currentLang].replace(/\
+n/g, '<br>');
                 return `
                     <div class="p-4 rounded-xl bg-forest-50/70 border border-forest-200/80">
                         <h5 class="font-bold text-forest-950 text-sm sm:text-base mb-1.5">${sec[currentLang]}</h5>
