@@ -4,52 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AgriMaroc Pro | Encyclopédie Horticole & Agronomique</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter for FR, Cairo for AR -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Botanical & Agronomic Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
                         forest: {
-                            50: '#f2f7f4',
-                            100: '#e0ece4',
-                            200: '#c2d9cb',
-                            300: '#96bda7',
-                            400: '#659b7e',
-                            500: '#427e60',
-                            600: '#30644b',
-                            700: '#27503d',
-                            800: '#214032',
-                            900: '#1b352a',
-                            950: '#0e1d17',
+                            50: '#f2f7f4', 100: '#e0ece4', 200: '#c2d9cb', 300: '#96bda7',
+                            400: '#659b7e', 500: '#427e60', 600: '#30644b', 700: '#27503d',
+                            800: '#214032', 900: '#1b352a', 950: '#0e1417',
                         },
                         earth: {
-                            50: '#fbf7f3',
-                            100: '#f5ece2',
-                            200: '#ead6c3',
-                            300: '#dcb89a',
-                            400: '#cd946e',
-                            500: '#c2794f',
-                            600: '#b46441',
-                            700: '#964f37',
-                            800: '#7a4132',
-                            900: '#63372b',
-                        },
-                        sage: {
-                            50: '#f6f8f6',
-                            100: '#e8eee9',
-                            200: '#d3dfd4',
-                            300: '#b1c6b4',
-                            400: '#88a68d',
-                            500: '#68886e',
+                            50: '#fbf7f3', 100: '#f5ece2', 200: '#ead5c3', 300: '#dcb89a',
+                            400: '#cd946e', 500: '#c2794f', 600: '#b46441', 700: '#964f37',
+                            800: '#7a4132', 900: '#63372b',
                         }
                     },
                     fontFamily: {
@@ -61,1440 +34,472 @@
             }
         }
     </script>
-
     <style>
-        /* Smooth custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f2f7f4;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #96bda7;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #427e60;
-        }
-
-        /* Language-specific typography adjustments */
-        html[lang="ar"] body {
-            font-family: 'Cairo', sans-serif;
-        }
-        html[lang="fr"] body {
-            font-family: 'Inter', sans-serif;
-        }
-        html[lang="fr"] h1, html[lang="fr"] h2, html[lang="fr"] h3 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        /* Subtle botanical pattern background */
-        .botanical-pattern {
-            background-color: #1b352a;
-            background-image: radial-gradient(rgba(150, 189, 167, 0.14) 1px, transparent 1px),
-                              radial-gradient(rgba(194, 121, 79, 0.1) 1px, #1b352a 1px);
-            background-size: 32px 32px;
-            background-position: 0 0, 16px 16px;
-        }
-
-        /* Card hover elevation */
-        .crop-card {
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
-        }
-        .crop-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 14px 28px -8px rgba(27, 53, 42, 0.12);
-        }
-
-        /* Print styles for technical sheet */
-        @media print {
-            body * {
-                visibility: hidden;
-            }
-            #printable-sheet, #printable-sheet * {
-                visibility: visible;
-            }
-            #printable-sheet {
-                position: fixed;
-                left: 0;
-                top: 0;
-                width: 100%;
-                background: white !important;
-                color: black !important;
-                padding: 20px !important;
-                box-shadow: none !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-        }
+        body { font-family: 'Inter', 'Cairo', sans-serif; }
+        [dir="rtl"] body { font-family: 'Cairo', sans-serif; }
+        .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(33, 64, 50, 0.15); }
     </style>
 </head>
-<body class="bg-sage-50 text-slate-800 antialiased selection:bg-forest-600 selection:text-white min-h-screen flex flex-col">
+<body class="bg-forest-50 text-slate-800 antialiased">
 
-    <!-- Top Navigation & Branding Bar -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-forest-100 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center justify-between py-3.5 gap-3">
-                
-                <!-- Brand Identity -->
-                <div class="flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-forest-700 to-forest-900 flex items-center justify-center text-white shadow-md shadow-forest-900/20 shrink-0">
-                        <i class="fa-solid fa-seedling text-xl text-emerald-300"></i>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-forest-900" data-i18n="brandTitle">
-                                AgriHorti Maroc
-                            </span>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-earth-100 text-earth-800 border border-earth-200" data-i18n="roleBadge">
-                                Technico-Commercial en Production Horticole
-                            </span>
-                        </div>
-                        <p class="text-xs sm:text-sm text-forest-700 font-medium mt-0.5" data-i18n="motto">
-                            🌱 Enraciné dans le savoir, grandir avec ambition.
-                        </p>
-                    </div>
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-forest-900 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-forest-600 flex items-center justify-center text-white text-xl shadow-inner">
+                    <i class="fa-solid fa-seedling"></i>
                 </div>
-
-                <!-- Right Actions: Quick Stats Badge & Language Switcher -->
-                <div class="flex items-center gap-3">
-                    <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-forest-50 border border-forest-100 text-xs font-medium text-forest-800">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span data-i18n="pillars">Horticulture • Croissance • Innovation</span>
-                    </div>
-
-                    <!-- FR / AR Toggle Button -->
-                    <button id="langToggleBtn" onclick="toggleLanguage()" class="group relative inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-semibold text-sm shadow-sm transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-forest-500 focus:ring-offset-2">
-                        <i class="fa-solid fa-language text-emerald-300 text-base"></i>
-                        <span id="langToggleLabel">العربية</span>
-                    </button>
+                <div>
+                    <h1 class="font-display font-bold text-lg sm:text-xl tracking-tight">AgriMaroc Pro</h1>
+                    <p class="text-xs text-forest-200" data-i18n="subtitle">Encyclopédie Horticole & Agronomique du Maroc</p>
                 </div>
+            </div>
 
+            <div class="flex items-center gap-3">
+                <button id="langToggle" onclick="toggleLanguage()" class="px-4 py-2 rounded-lg bg-forest-700 hover:bg-forest-600 text-sm font-semibold border border-forest-500 transition flex items-center gap-2">
+                    <i class="fa-solid fa-language"></i>
+                    <span id="langLabel">العربية</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="botanical-pattern text-white relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
-            <div class="max-w-3xl">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-emerald-200 text-xs sm:text-sm font-medium mb-4">
-                    <i class="fa-solid fa-leaf"></i>
-                    <span data-i18n="heroTag">Cultiver le savoir, faire grandir les idées • Référentiel Maroc</span>
-                </div>
-                <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight leading-tight text-white mb-4" data-i18n="heroTitle">
-                    Encyclopédie Agronomique & Horticole des Cultures du Maroc
-                </h1>
-                <p class="text-forest-100 text-sm sm:text-base lg:text-lg leading-relaxed mb-7 max-w-2xl" data-i18n="heroSubtitle">
-                    Base de données technique dédiée aux principales filières agricoles marocaines : arboriculture, maraîchage, grandes cultures, plantes aromatiques & médicinales (PAM) et plantes ornementales.
-                </p>
+    <!-- Hero -->
+    <section class="bg-gradient-to-br from-forest-800 via-forest-900 to-forest-950 text-white py-12 px-4">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="inline-block px-3 py-1 rounded-full bg-forest-700/80 text-forest-200 text-xs font-semibold mb-3" data-i18n="badge">
+                Technico-Commercial en Production Horticole
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold mb-3" data-i18n="heroTitle">
+                Référentiel Technique des Cultures & Plantes au Maroc
+            </h2>
+            <p class="text-forest-200 max-w-2xl mx-auto text-sm sm:text-base mb-6" data-i18n="heroDesc">
+                Fiches techniques détaillées : exigences pédoclimatiques, conduite culturale, lutte biologique et protection phytosanitaire intégrée.
+            </p>
 
-                <!-- Search Bar -->
-                <div class="relative max-w-2xl">
-                    <div class="absolute inset-y-0 start-0 flex items-center ps-4 pointer-events-none text-forest-600">
-                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
-                    </div>
-                    <input 
-                        type="text" 
-                        id="searchInput" 
-                        oninput="handleSearch()"
-                        class="block w-full ps-12 pe-12 py-4 text-sm sm:text-base text-slate-900 bg-white rounded-2xl border-2 border-transparent focus:border-earth-400 focus:ring-4 focus:ring-earth-400/20 shadow-xl placeholder:text-slate-400 transition-all"
-                        placeholder="Rechercher une culture, un nom scientifique, ou une région (ex: Souss, Safran, Framboisier...)"
-                        data-i18n-placeholder="searchPlaceholder"
-                    >
-                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 end-0 flex items-center pe-4 text-slate-400 hover:text-slate-700 cursor-pointer">
-                        <i class="fa-solid fa-circle-xmark text-lg"></i>
-                    </button>
-                </div>
+            <!-- Search & Filters -->
+            <div class="max-w-2xl mx-auto relative mb-6">
+                <input type="text" id="searchInput" oninput="renderCrops()" placeholder="Rechercher une culture, un nom scientifique, un ravageur..." class="w-full px-5 py-3.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 shadow-lg focus:outline-none focus:ring-2 focus:ring-earth-400 text-sm">
             </div>
 
-            <!-- KPI Metrics Strip -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8 pt-8 border-t border-white/10">
-                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 sm:p-4 border border-white/10">
-                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-300" id="statTotalCrops">24</div>
-                    <div class="text-xs sm:text-sm text-forest-100 mt-0.5" data-i18n="statCropsLabel">Cultures & Espèces Indexées</div>
-                </div>
-                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 sm:p-4 border border-white/10">
-                    <div class="text-2xl sm:text-3xl font-extrabold text-earth-300">5</div>
-                    <div class="text-xs sm:text-sm text-forest-100 mt-0.5" data-i18n="statCategoriesLabel">Filières Horticoles & Agricoles</div>
-                </div>
-                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 sm:p-4 border border-white/10">
-                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-300">12</div>
-                    <div class="text-xs sm:text-sm text-forest-100 mt-0.5" data-i18n="statRegionsLabel">Régions & Bassins Pédoclimatiques</div>
-                </div>
-                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 sm:p-4 border border-white/10">
-                    <div class="text-2xl sm:text-3xl font-extrabold text-earth-300">100%</div>
-                    <div class="text-xs sm:text-sm text-forest-100 mt-0.5" data-i18n="statSheetsLabel">Fiches Techniques Bilingues</div>
-                </div>
+            <div id="categoryFilters" class="flex flex-wrap justify-center gap-2">
+                <button onclick="setCategory('all')" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-earth-500 text-white shadow" data-cat="all" data-i18n="catAll">Toutes les cultures</button>
+                <button onclick="setCategory('rosacees')" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-800 text-forest-100 hover:bg-forest-700" data-cat="rosacees" data-i18n="catRosacees">Les Rosacées (Arboriculture)</button>
+                <button onclick="setCategory('petits_fruits')" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-800 text-forest-100 hover:bg-forest-700" data-cat="petits_fruits" data-i18n="catBerries">Petits Fruits</button>
+                <button onclick="setCategory('aromatiques')" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-800 text-forest-100 hover:bg-forest-700" data-cat="aromatiques" data-i18n="catAromatic">Plantes Aromatiques</button>
+                <button onclick="setCategory('ornementales')" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-800 text-forest-100 hover:bg-forest-700" data-cat="ornementales" data-i18n="catOrnamental">Plantes Ornementales</button>
             </div>
         </div>
     </section>
 
-    <!-- Main Content Area -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        
-        <!-- Category Filter Tabs -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 no-scrollbar" id="categoryTabs">
-                <!-- Populated by JS -->
-            </div>
-
-            <div class="text-sm text-slate-600 font-medium shrink-0">
-                <span data-i18n="showingText">Affichage de</span> 
-                <span id="visibleCount" class="font-bold text-forest-800">24</span> 
-                <span data-i18n="cropsUnit">cultures</span>
-            </div>
+    <!-- Main Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="font-display font-bold text-xl text-forest-900" id="sectionTitle">Fiches Techniques</h3>
+            <span id="cropCount" class="text-xs font-semibold px-3 py-1 rounded-full bg-forest-100 text-forest-800"></span>
         </div>
 
-        <!-- Crops Grid -->
-        <div id="cropsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Crop cards injected dynamically -->
-        </div>
-
-        <!-- Empty Search State -->
-        <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-forest-100 shadow-sm">
-            <div class="w-16 h-16 rounded-full bg-forest-50 text-forest-600 flex items-center justify-center mx-auto mb-4 text-2xl">
-                <i class="fa-solid fa-seedling"></i>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-1" data-i18n="noResultsTitle">Aucune culture trouvée</h3>
-            <p class="text-slate-500 text-sm max-w-md mx-auto mb-5" data-i18n="noResultsDesc">
-                Essayez de modifier votre recherche ou de réinitialiser les filtres par catégorie.
-            </p>
-            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-sm font-semibold transition cursor-pointer" data-i18n="resetBtn">
-                Afficher toutes les cultures
-            </button>
-        </div>
-
+        <div id="cropsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-forest-950 text-forest-200 border-t border-forest-900 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-start">
+    <!-- Modal Fiche Technique -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-forest-100">
+            <div class="sticky top-0 bg-forest-900 text-white px-6 py-4 flex items-center justify-between">
                 <div>
-                    <div class="flex items-center justify-center md:justify-start gap-2 text-white font-bold text-base">
-                        <i class="fa-solid fa-seedling text-emerald-400"></i>
-                        <span data-i18n="brandTitle">AgriHorti Maroc</span>
-                    </div>
-                    <p class="text-xs text-forest-300 mt-1" data-i18n="footerTagline">
-                        🌱 Enraciné dans le savoir, grandir avec ambition. — Technico-Commercial en Production Horticole
-                    </p>
+                    <span id="modalCategory" class="text-xs uppercase tracking-wider text-earth-300 font-semibold"></span>
+                    <h3 id="modalTitle" class="text-xl font-bold"></h3>
+                    <p id="modalScientific" class="text-xs italic text-forest-200"></p>
                 </div>
-                <div class="text-xs text-forest-400" data-i18n="footerNote">
-                    Base de connaissances agronomiques • Horticulture | Croissance | Innovation
-                </div>
+                <button onclick="closeModal()" class="w-9 h-9 rounded-lg bg-forest-800 hover:bg-forest-700 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
-        </div>
-    </footer>
-
-    <!-- Detailed Technical Sheet Modal -->
-    <div id="cropModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-        <!-- Backdrop -->
-        <div class="fixed inset-0 bg-forest-950/75 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
-
-        <!-- Modal Container -->
-        <div class="flex min-h-full items-center justify-center p-3 sm:p-6">
-            <div id="printable-sheet" class="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-forest-100 overflow-hidden my-4">
-                
-                <!-- Modal Top Header -->
-                <div id="modalHeaderBg" class="bg-gradient-to-r from-forest-900 via-forest-800 to-forest-700 text-white p-6 sm:p-8 relative">
-                    <div class="flex items-start justify-between gap-4">
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2 mb-2">
-                                <span id="modalCategoryBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-emerald-200 border border-white/20">
-                                    Catégorie
-                                </span>
-                                <span id="modalFamilyBadge" class="px-3 py-1 rounded-full text-xs font-medium bg-earth-500/30 text-earth-100 border border-earth-400/30">
-                                    Famille Botanique
-                                </span>
-                            </div>
-                            <h2 id="modalTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                                Nom de la culture
-                            </h2>
-                            <p id="modalScientific" class="text-sm sm:text-base italic text-emerald-200 mt-1 font-medium">
-                                Nom scientifique
-                            </p>
-                        </div>
-
-                        <!-- Action Buttons (Print & Close) -->
-                        <div class="flex items-center gap-2 no-print shrink-0">
-                            <button onclick="window.print()" title="Imprimer / PDF" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
-                                <i class="fa-solid fa-print"></i>
-                            </button>
-                            <button onclick="closeModal()" title="Fermer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-rose-500/80 text-white flex items-center justify-center transition cursor-pointer">
-                                <i class="fa-solid fa-xmark text-lg"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Regions Strip -->
-                    <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center gap-2">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-forest-200 flex items-center gap-1.5">
-                            <i class="fa-solid fa-location-dot text-earth-300"></i>
-                            <span data-i18n="modalRegionsLabel">Bassins de production au Maroc :</span>
-                        </span>
-                        <div id="modalRegionsList" class="flex flex-wrap gap-1.5">
-                            <!-- Regions badges -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Modal Body: Structured Agronomic Sheet -->
-                <div class="p-6 sm:p-8 space-y-6 bg-white">
-                    
-                    <!-- Overview / Description -->
-                    <div class="bg-forest-50/70 rounded-2xl p-4 sm:p-5 border border-forest-100">
-                        <h3 class="text-sm font-bold uppercase tracking-wider text-forest-800 mb-2 flex items-center gap-2">
-                            <i class="fa-solid fa-circle-info text-forest-600"></i>
-                            <span data-i18n="secOverview">Présentation & Intérêt Agronomique</span>
-                        </h3>
-                        <p id="modalDescription" class="text-slate-700 text-sm sm:text-base leading-relaxed">
-                            Description détaillée...
-                        </p>
-                    </div>
-
-                    <!-- 2-Column Technical Grid -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        
-                        <!-- Soil & Climate -->
-                        <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/50">
-                            <div class="flex items-center gap-2.5 mb-3">
-                                <div class="w-9 h-9 rounded-xl bg-earth-100 text-earth-700 flex items-center justify-center">
-                                    <i class="fa-solid fa-temperature-half"></i>
-                                </div>
-                                <h4 class="font-bold text-slate-900 text-base" data-i18n="secClimateSoil">Exigences Pédoclimatiques</h4>
-                            </div>
-                            <ul class="space-y-2.5 text-sm text-slate-700">
-                                <li class="flex items-start gap-2">
-                                    <span class="font-semibold text-forest-800 shrink-0" data-i18n="lblSoil">Sol & pH :</span>
-                                    <span id="modalSoil"></span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <span class="font-semibold text-forest-800 shrink-0" data-i18n="lblClimate">Climat & T° :</span>
-                                    <span id="modalClimate"></span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <span class="font-semibold text-forest-800 shrink-0" data-i18n="lblSalinity">Salinité / EC :</span>
-                                    <span id="modalEC"></span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Irrigation & Fertilization -->
-                        <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/50">
-                            <div class="flex items-center gap-2.5 mb-3">
-                                <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
-                                    <i class="fa-solid fa-droplet"></i>
-                                </div>
-                                <h4 class="font-bold text-slate-900 text-base" data-i18n="secIrrigation">Irrigation & Nutrition (NPK)</h4>
-                            </div>
-                            <ul class="space-y-2.5 text-sm text-slate-700">
-                                <li class="flex items-start gap-2">
-                                    <span class="font-semibold text-forest-800 shrink-0" data-i18n="lblWater">Besoins Hydriques :</span>
-                                    <span id="modalIrrigation"></span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <span class="font-semibold text-forest-800 shrink-0" data-i18n="lblFertilization">Fertilisation :</span>
-                                    <span id="modalFertilization"></span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Crop Cycle & Varieties -->
-                        <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/50">
-                            <div class="flex items-center gap-2.5 mb-3">
-                                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                                    <i class="fa-solid fa-calendar-days"></i>
-                                </div>
-                                <h4 class="font-bold text-slate-900 text-base" data-i18n="secCycle">Cycle Cultural & Variétés</h4>
-                            </div>
-                            <ul class="space-y-2.5 text-sm text-slate-700">
-                                <li class="flex items-start gap-2">
-                                    <span class="font-semibold text-forest-800 shrink-0" data-i18n="lblVarieties">Variétés phares :</span>
-                                    <span id="modalVarieties"></span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <span class="font-semibold text-forest-800 shrink-0" data-i18n="lblCalendar">Calendrier :</span>
-                                    <span id="modalCalendar"></span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <span class="font-semibold text-forest-800 shrink-0" data-i18n="lblYield">Rendement moyen :</span>
-                                    <span id="modalYield"></span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Phytosanitary Protection -->
-                        <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/50">
-                            <div class="flex items-center gap-2.5 mb-3">
-                                <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
-                                    <i class="fa-solid fa-shield-halved"></i>
-                                </div>
-                                <h4 class="font-bold text-slate-900 text-base" data-i18n="secPhyto">Protection Phytosanitaire</h4>
-                            </div>
-                            <ul class="space-y-2.5 text-sm text-slate-700">
-                                <li class="flex items-start gap-2">
-                                    <span class="font-semibold text-forest-800 shrink-0" data-i18n="lblPests">Bioagresseurs :</span>
-                                    <span id="modalPests"></span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <span class="font-semibold text-forest-800 shrink-0" data-i18n="lblControl">Stratégie PBI :</span>
-                                    <span id="modalControl"></span>
-                                </li>
-                            </ul>
-                        </div>
-
-                    </div>
-
-                    <!-- Economic & Technico-Commercial Insight -->
-                    <div class="rounded-2xl bg-gradient-to-r from-earth-50 to-amber-50/60 border border-earth-200 p-5">
-                        <h4 class="text-sm font-bold uppercase tracking-wider text-earth-800 mb-1.5 flex items-center gap-2">
-                            <i class="fa-solid fa-chart-line text-earth-600"></i>
-                            <span data-i18n="secEconomic">Importance Économique & Conseil Technico-Commercial</span>
-                        </h4>
-                        <p id="modalEconomic" class="text-sm text-slate-800 leading-relaxed"></p>
-                    </div>
-
-                </div>
-
-                <!-- Modal Footer -->
-                <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between no-print">
-                    <span class="text-xs text-slate-500 font-medium" data-i18n="modalFooterNote">
-                        Fiche Technique Agronomique • AgriHorti Maroc
-                    </span>
-                    <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-sm font-semibold transition cursor-pointer" data-i18n="closeBtn">
-                        Fermer la fiche
-                    </button>
-                </div>
-
-            </div>
+            <div id="modalBody" class="p-6 space-y-5 text-sm leading-relaxed"></div>
         </div>
     </div>
 
-    <!-- JavaScript Application Logic & Comprehensive Moroccan Agronomic Database -->
-    <script>
-        // Current application language ('fr' or 'ar')
-        let currentLang = 'fr';
-        let activeCategory = 'all';
-        let searchQuery = '';
+    <!-- Footer -->
+    <footer class="bg-forest-950 text-forest-300 py-8 px-4 mt-12 text-center text-xs">
+        <p class="font-semibold text-white mb-1">AgriMaroc Pro — Encyclopédie Horticole & Agronomique</p>
+        <p data-i18n="footerTag">Technico-Commercial en Production Horticole • Maroc</p>
+    </footer>
 
-        // UI Translations Dictionary
-        const uiTranslations = {
+    <script>
+        let currentLang = 'fr';
+        let currentCategory = 'all';
+
+        const uiStrings = {
             fr: {
-                brandTitle: "AgriHorti Maroc",
-                roleBadge: "Technico-Commercial en Production Horticole",
-                motto: "🌱 Enraciné dans le savoir, grandir avec ambition.",
-                pillars: "Horticulture • Croissance • Innovation",
-                heroTag: "Cultiver le savoir, faire grandir les idées • Référentiel Maroc",
-                heroTitle: "Encyclopédie Agronomique & Horticole des Cultures du Maroc",
-                heroSubtitle: "Base de données technique dédiée aux principales filières agricoles marocaines : arboriculture, maraîchage, grandes cultures, plantes aromatiques & médicinales (PAM) et plantes ornementales.",
-                searchPlaceholder: "Rechercher une culture, un nom scientifique, ou une région (ex: Souss, Safran, Framboisier...)",
-                statCropsLabel: "Cultures & Espèces Indexées",
-                statCategoriesLabel: "Filières Horticoles & Agricoles",
-                statRegionsLabel: "Régions & Bassins Pédoclimatiques",
-                statSheetsLabel: "Fiches Techniques Bilingues",
-                showingText: "Affichage de",
-                cropsUnit: "cultures",
-                noResultsTitle: "Aucune culture trouvée",
-                noResultsDesc: "Essayez de modifier votre recherche ou de réinitialiser les filtres par catégorie.",
-                resetBtn: "Afficher toutes les cultures",
-                viewSheetBtn: "Consulter la fiche technique",
-                modalRegionsLabel: "Bassins de production au Maroc :",
-                secOverview: "Présentation & Intérêt Agronomique",
-                secClimateSoil: "Exigences Pédoclimatiques",
-                lblSoil: "Sol & pH :",
-                lblClimate: "Climat & T° :",
-                lblSalinity: "Salinité / EC :",
-                secIrrigation: "Irrigation & Nutrition (NPK)",
-                lblWater: "Besoins Hydriques :",
-                lblFertilization: "Fertilisation :",
-                secCycle: "Cycle Cultural & Variétés",
-                lblVarieties: "Variétés phares :",
-                lblCalendar: "Calendrier :",
-                lblYield: "Rendement moyen :",
-                secPhyto: "Protection Phytosanitaire",
-                lblPests: "Bioagresseurs :",
-                lblControl: "Stratégie PBI :",
-                secEconomic: "Importance Économique & Conseil Technico-Commercial",
-                modalFooterNote: "Fiche Technique Agronomique • AgriHorti Maroc",
-                closeBtn: "Fermer la fiche",
-                footerTagline: "🌱 Enraciné dans le savoir, grandir avec ambition. — Technico-Commercial en Production Horticole",
-                footerNote: "Base de connaissances agronomiques • Horticulture | Croissance | Innovation"
+                subtitle: "Encyclopédie Horticole & Agronomique du Maroc",
+                badge: "Technico-Commercial en Production Horticole",
+                heroTitle: "Référentiel Technique des Cultures & Plantes au Maroc",
+                heroDesc: "Fiches techniques détaillées : exigences pédoclimatiques, conduite culturale, lutte biologique et protection phytosanitaire intégrée.",
+                searchPlaceholder: "Rechercher une culture, un nom scientifique, un ravageur...",
+                catAll: "Toutes les cultures",
+                catRosacees: "Les Rosacées (Arboriculture)",
+                catBerries: "Petits Fruits",
+                catAromatic: "Plantes Aromatiques",
+                catOrnamental: "Plantes Ornementales",
+                viewSheet: "Voir la Fiche Technique",
+                pedoclimat: "Exigences Pédoclimatiques & Sol",
+                phenologie: "Conduite & Stades Phénologiques",
+                lutteCulturale: "Lutte Culturale (Prévention)",
+                lutteBiologique: "Lutte Biologique & Auxiliaires",
+                lutteChimique: "Lutte Chimique Raisonnée",
+                regions: "Zones de production au Maroc",
+                footerTag: "Technico-Commercial en Production Horticole • Maroc",
+                countLabel: "cultures affichées"
             },
             ar: {
-                brandTitle: "أغري هورتي المغرب",
-                roleBadge: "تقني تجاري في الإنتاج البستاني",
-                motto: "🌱 متجذرون في المعرفة، ننمو بطموح.",
-                pillars: "بستنة • نمو • ابتكار",
-                heroTag: "نزرع المعرفة لتنمو الأفكار • المرجع الزراعي المغربي",
-                heroTitle: "الموسوعة الزراعية والبستانية لأشهر المحاصيل في المغرب",
-                heroSubtitle: "قاعدة بيانات تقنية شاملة لأهم السلاسل الفلاحية في المغرب: الأشجار المثمرة والتوتيات، الخضروات، الزراعات الكبرى، النباتات العطرية والطبية، ونباتات الزينة.",
-                searchPlaceholder: "ابحث عن محصول، اسم علمي، أو منطقة فلاحية (مثال: سوس، الزعفران، التوت الأحمر...)",
-                statCropsLabel: "محصول ونوع نباتي مفهرس",
-                statCategoriesLabel: "سلاسل بستانية وفلاحية",
-                statRegionsLabel: "أحواض ومناطق مناخية",
-                statSheetsLabel: "بطاقات تقنية ثنائية اللغة",
-                showingText: "عرض",
-                cropsUnit: "محاصيل",
-                noResultsTitle: "لم يتم العثور على أي محصول",
-                noResultsDesc: "حاول تغيير كلمات البحث أو إعادة ضبط التصنيفات لعرض جميع المحاصيل.",
-                resetBtn: "عرض جميع المحاصيل",
-                viewSheetBtn: "عرض البطاقة التقنية",
-                modalRegionsLabel: "أحواض الإنتاج الرئيسية في المغرب:",
-                secOverview: "تقديم وأهمية المحصول الزراعية",
-                secClimateSoil: "المتطلبات التربوية والمناخية",
-                lblSoil: "التربة والحموضة (pH):",
-                lblClimate: "المناخ والحرارة:",
-                lblSalinity: "الملوحة (EC):",
-                secIrrigation: "الري والتسميد المعدني (NPK)",
-                lblWater: "الاحتياجات المائية:",
-                lblFertilization: "برنامج التسميد:",
-                secCycle: "الدورة الزراعية والأصناف",
-                lblVarieties: "أهم الأصناف:",
-                lblCalendar: "الجدول الزمني:",
-                lblYield: "متوسط المردودية:",
-                secPhyto: "الوقاية وحماية النباتات",
-                lblPests: "الآفات والأمراض:",
-                lblControl: "المكافحة المندمجة:",
-                secEconomic: "الأهمية الاقتصادية والتوجيه التقني التجاري",
-                modalFooterNote: "بطاقة تقنية زراعية • أغري هورتي المغرب",
-                closeBtn: "إغلاق البطاقة",
-                footerTagline: "🌱 متجذرون في المعرفة، ننمو بطموح. — تقني تجاري في الإنتاج البستاني",
-                footerNote: "قاعدة المعرفة الزراعية • بستنة | نمو | ابتكار"
+                subtitle: "الموسوعة البستانية والزراعية بالمغرب",
+                badge: "تقني تجاري في الإنتاج البستاني",
+                heroTitle: "المرجع التقني للمحاصيل والنباتات بالمغرب",
+                heroDesc: "بطاقات تقنية مفصلة: المتطلبات المناخية والتربة، التدبير الزراعي، المكافحة البيولوجية، والوقاية المندمجة للمحاصيل.",
+                searchPlaceholder: "ابحث عن محصول، اسم علمي، أو آفة زراعية...",
+                catAll: "جميع المحاصيل",
+                catRosacees: "الفصيلة الوردية (الأشجار المثمرة)",
+                catBerries: "التوتيات",
+                catAromatic: "النباتات العطرية والطبية",
+                catOrnamental: "نباتات الزينة",
+                viewSheet: "عرض البطاقة التقنية",
+                pedoclimat: "المتطلبات المناخية والتربة",
+                phenologie: "التدبير الزراعي والمراحل الفينولوجية",
+                lutteCulturale: "المكافحة الزراعية (Lutte culturale)",
+                lutteBiologique: "المكافحة البيولوجية (Lutte biologique)",
+                lutteChimique: "المكافحة الكيميائية الموجهة (Lutte chimique)",
+                regions: "مناطق الإنتاج بالمغرب",
+                footerTag: "تقني تجاري في الإنتاج البستاني • المغرب",
+                countLabel: "محاصيل معروضة"
             }
         };
 
-        // Categories Definition
-        const categories = [
-            { id: 'all', icon: 'fa-layer-group', fr: 'Toutes les filières', ar: 'جميع السلاسل' },
-            { id: 'fruits', icon: 'fa-apple-whole', fr: 'Arboriculture & Petits Fruits', ar: 'الأشجار المثمرة والتوتيات' },
-            { id: 'maraichage', icon: 'fa-carrot', fr: 'Maraîchage', ar: 'الخضروات والزراعات السقوية' },
-            { id: 'grandes_cultures', icon: 'fa-wheat-awn', fr: 'Grandes Cultures', ar: 'الزراعات الكبرى' },
-            { id: 'pam', icon: 'fa-mortar-pestle', fr: 'Plantes Aromatiques & Médicinales', ar: 'النباتات العطرية والطبية' },
-            { id: 'ornementales', icon: 'fa-spa', fr: 'Plantes Ornementales', ar: 'نباتات الزينة' }
-        ];
-
-        // Comprehensive Database of 24 Moroccan Crops, PAM & Ornamental Plants
-        const cropsDatabase = [
-            // --- 1. ARBORICULTURE & PETITS FRUITS ---
+        const cropsData = [
             {
-                id: 'framboisier',
-                category: 'fruits',
-                icon: '🍓',
-                badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
-                scientific: 'Rubus idaeus L.',
-                family: { fr: 'Rosaceae', ar: 'الوردية (Rosaceae)' },
-                name: { fr: 'Framboisier (Fruits Rouges)', ar: 'التوت الأحمر (الفرمبواز)' },
-                regions: { fr: ['Souss-Massa (Agadir, Chtouka)', 'Loukkos (Larache)', 'Gharb (Kénitra)'], ar: ['سوس ماسة (أكادير، اشتوكة)', 'اللوكوس (العرائش)', 'الغرب (القنيطرة)'] },
+                id: "pommier",
+                category: "rosacees",
+                icon: "fa-apple-whole",
+                color: "bg-red-600",
+                name: { fr: "Pommier (التفاح)", ar: "التفاح (Pommier)" },
+                scientific: "Malus domestica",
+                catLabel: { fr: "Les Rosacées • Arboriculture", ar: "الفصيلة الوردية • الأشجار المثمرة" },
+                regions: { fr: "Midelt, Ifrane, Sefrou, El Hajeb, Azrou", ar: "ميدلت، إفران، صفرو، الحاجب، أزرو" },
                 summary: {
-                    fr: 'Culture phare à haute valeur ajoutée sous abri-serre au Maroc, portée par des variétés remontantes et non-remontantes destinées à l’exportation fraîche.',
-                    ar: 'محصول رائد ذو قيمة مضافة عالية تحت البيوت المغطاة في المغرب، يعتمد على أصناف متكررة الإثمار موجهة أساساً للتصدير الطازج.'
+                    fr: "Culture phare des zones d'altitude au Maroc, exigeante en heures de froid hivernal et en gestion précise de la taille et de la protection phytosanitaire.",
+                    ar: "محصول رئيسي بالمناطق الجبلية والهضاب بالمغرب، يتطلب ساعات برودة شتوية كافية وتدبيراً دقيقاً للتقليم والوقاية الصحية."
                 },
-                soil: { fr: 'Léger, sablo-limoneux, très drainant ou hors-sol (fibre de coco). pH : 5,5 – 6,5.', ar: 'خفيفة، رملية طميية جيدة الصرف أو زراعة بدون تربة (ألياف جوز الهند). pH: 5.5 – 6.5.' },
-                climate: { fr: 'Tempéré doux, sensible aux fortes chaleurs (>32°C) et au vent chaud (Chergui).', ar: 'معتدل دافئ، حساس للحرارة المرتفعة (>32°م) والرياح الحارة (الشرقي).' },
-                ec: { fr: 'Très sensible à la salinité : EC < 1,2 mS/cm.', ar: 'حساس جداً للملوحة: الموصلية الكهربائية EC أقل من 1.2 mS/cm.' },
-                irrigation: { fr: 'Goutte-à-goutte haute fréquence avec pilotage tensiométrique (4 500 – 6 500 m³/ha/an).', ar: 'ري بالتنقيط عالي التردد مع مراقبة الرطوبة (4500 – 6500 م³/هكتار/سنة).' },
-                fertilization: { fr: 'Fertigation fractionnée : N-P-K équilibré en croissance, enrichi en Potassium (K) et Calcium (Ca) en fructification.', ar: 'تسميد عبر مياه الري (Fertigation): توازن N-P-K في النمو، وزيادة البوتاسيوم والكالسيوم عند الإثمار.' },
-                varieties: { fr: 'Adelita, Kwanza, Enrosadira, Maravilla, Diamond Jubilee.', ar: 'أديليتا، كوانزا، إنروساديرا، مارافيلا، دايموند جوبيلي.' },
-                calendar: { fr: 'Plantation : Juillet-Septembre | Récolte : Novembre à Mai (contre-saison).', ar: 'الغرس: يوليوز-شتنبر | الجني: نونبر إلى ماي (إنتاج مبكر).' },
-                yield: { fr: '18 à 25 tonnes/ha selon la conduite technique et la variété.', ar: '18 إلى 25 طن/هكتار حسب التقنيات المتبعة والصنف.' },
-                pests: { fr: 'Acariens (Tetranychus urticae), Drosophile à ailes tachetées (D. suzukii), Botrytis (pourriture grise), Oïdium.', ar: 'العناكب الحمراء، ذبابة الفاكهة سوزوكي، العفن الرمادي (Botrytis)، البياض الدقيقي.' },
-                control: { fr: 'Lâchers d’auxiliaires (Phytoseiulus persimilis), piégeage massif, aération des tunnels et prophylaxie stricte.', ar: 'إطلاق الأعداء الطبيعية (Phytoseiulus)، المصائد المكثفة، تهوية الأنفاق والوقاية الصحية.' },
-                economic: { fr: 'Le Maroc figure parmi les premiers exportateurs mondiaux de framboises fraîches vers l’UE et le Royaume-Uni. Forte demande en intrants spécialisés (substrats, biostimulants, PBI).', ar: 'يعد المغرب من كبار مصدري التوت الأحمر الطازج نحو الاتحاد الأوروبي وبريطانيا. طلب مرتفع على المدخلات المتخصصة والمكافحة البيولوجية.' }
+                pedoclimat: {
+                    fr: "Besoin élevé en heures de froid (800 à 1200 h < 7,2°C selon variétés). Sol profond, limono-argileux, bien drainé, pH optimal 6,2 à 7,2. Sensible à l'asphyxie racinaire.",
+                    ar: "يحتاج إلى ساعات برودة شتوية مرتفعة (800 إلى 1200 ساعة أقل من 7.2°م حسب الصنف). تربة عميقة طينية-طمية جيدة الصرف، درجة حموضة مثالية بين 6.2 و7.2."
+                },
+                phenologie: {
+                    fr: "Taille hivernale de fructification, débourrement, floraison et pollinisation croisée, éclaircissage des fruits après nouaison, grossissement et récolte.",
+                    ar: "التقليم الشتوي للإثمار، تفتح البراعم، الإزهار والتلقيح المتبادل، خف الثمار بعد العقد لضمان الجودة والحجم، ثم التحجيم والجني."
+                },
+                lutteCulturale: {
+                    fr: "Taille d'aération du centre de l'arbre, élimination et brûlage des rameaux atteints de feu bactérien, désinfection des sécateurs, fertilisation équilibrée (Ca, K) sans excès d'azote.",
+                    ar: "تقليم التهوية لقلب الشجرة، إزالة وحرق الأفرع المصابة بلفحة النار البكتيرية، تعقيم أدوات التقليم، وتسميد متوازن بالكالسيوم والبوتاسيوم دون إفراط في الأزوت."
+                },
+                lutteBiologique: {
+                    fr: "Piégeage phéromonal et confusion sexuelle contre le carpocapse (Cydia pomonella), préservation des coccinelles, chrysopes et syrphes contre les pucerons.",
+                    ar: "المصائد الفرمونية والتشويش الجنسي ضد دودة ثمار التفاح (Carpocapse)، وتشجيع الدعسوقيات وأسد المنّ لمكافحة المنّ والأكاروسات."
+                },
+                lutteChimique: {
+                    fr: "Traitements d'hiver aux huiles blanches, protection préventive contre la tavelure (Venturia inaequalis) et l'oïdium dès le débourrement, interventions ciblées selon seuils et respect du DAR.",
+                    ar: "معالجات شتوية بالزيوت المعدنية، وقاية من الجرب (Tavelure) والبياض الدقيقي عند تفتح البراعم، وتدخل موجه حسب العتبة الاقتصادية مع احترام فترة ما قبل الجني (DAR)."
+                }
             },
             {
-                id: 'myrtillier',
-                category: 'fruits',
-                icon: '🫐',
-                badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200',
-                scientific: 'Vaccinium corymbosum L.',
-                family: { fr: 'Ericaceae', ar: 'الخلنجية (Ericaceae)' },
-                name: { fr: 'Myrtillier (Bleuet)', ar: 'التوت الأزرق (البلوبيري)' },
-                regions: { fr: ['Loukkos (Moulay Bousselham)', 'Gharb', 'Souss-Massa'], ar: ['اللوكوس (مولاي بوسلهام)', 'الغرب', 'سوس ماسة'] },
+                id: "amandier",
+                category: "rosacees",
+                icon: "fa-seedling",
+                color: "bg-amber-700",
+                name: { fr: "Amandier (اللوز)", ar: "اللوز (Amandier)" },
+                scientific: "Prunus dulcis",
+                catLabel: { fr: "Les Rosacées • Arboriculture", ar: "الفصيلة الوردية • الأشجار المثمرة" },
+                regions: { fr: "Fès-Meknès, Tadla, Rif, Souss, Oriental", ar: "فاس-مكناس، تادلة، الريف، سوس، الجهة الشرقية" },
                 summary: {
-                    fr: 'Culture acidophile en pleine expansion au Maroc, conduite majoritairement en pots sur substrat acide avec fertigation automatisée de haute précision.',
-                    ar: 'زراعة محبة للحموضة تشهد توسعاً كبيراً في المغرب، تُزرع غالباً في أصص على ركيزة حامضية مع تسميد آلي عالي الدقة.'
+                    fr: "Espèce rustique adaptée aux sols calcaires et au climat méditerranéen, mais très sensible aux gelées printanières en raison de sa floraison précoce.",
+                    ar: "شجرة متحملة للجفاف والتربة الكلسية وملائمة للمناخ المتوسطي، لكنها حساسة للصقيع الربيعي نظراً لتبكير إزهارها."
                 },
-                soil: { fr: 'Impérativement acide (pH 4,5 – 5,5), riche en matière organique ou tourbe/fibre de coco.', ar: 'حامضية بالضرورة (pH 4.5 – 5.5)، غنية بالمادة العضوية أو الخث/ألياف جوز الهند.' },
-                climate: { fr: 'Variétés "Southern Highbush" à faible besoin en froid (150–400 heures < 7°C).', ar: 'أصناف ذات احتياجات منخفضة للبرودة (150–400 ساعة أقل من 7°م).' },
-                ec: { fr: 'Très exigeant sur la qualité de l’eau : EC < 0,8 mS/cm, acidification continue.', ar: 'متطلب جداً لجودة المياه: EC أقل من 0.8 mS/cm مع تحميض مستمر.' },
-                irrigation: { fr: 'Micro-irrigation pulsée (plusieurs cycles courts par jour) pour maintenir une humidité constante sans asphyxie.', ar: 'ري دقيق متقطع (عدة دورات قصيرة يومياً) للحفاظ على رطوبة ثابتة دون اختناق الجذور.' },
-                fertilization: { fr: 'Engrais acidifiants (sulfate d’ammonium), chélates de fer (EDDHA/DTPA) et oligo-éléments.', ar: 'أسمدة محمضة (سلفات الأمونيوم)، مخلبات الحديد والعناصر الصغرى.' },
-                varieties: { fr: 'Ventura, Emerald, Biloxi, Sekoya Pop, AtlasBlue.', ar: 'فينتورا، إميرالد، بيلوكسي، سيكويا بوب، أطلس بلو.' },
-                calendar: { fr: 'Plantation : Automne-Hiver | Récolte : Décembre à Juin (pic Février-Avril).', ar: 'الغرس: الخريف-الشتاء | الجني: دجنبر إلى يونيو (الذروة فبراير-أبريل).' },
-                yield: { fr: '15 à 22 tonnes/ha en pleine production (à partir de la 3ème année).', ar: '15 إلى 22 طن/هكتار في مرحلة الإنتاج الكامل (ابتداءً من السنة الثالثة).' },
-                pests: { fr: 'Thrips, Cochenilles, Pucerons, Phytophthora (pourriture racinaire), Botrytis.', ar: 'التربس، البق الدقيقي، المن، عفن الجذور (Phytophthora)، العفن الرمادي.' },
-                control: { fr: 'Drainage optimal des pots, Trichoderma en préventif racinaire, pollinisation par bourdons (Bombus terrestris).', ar: 'تصريف مثالي للأصص، استخدام فطر التريكوديرما الوقائي، والتلقيح بالنحل الطنان.' },
-                economic: { fr: 'Fleuron des exportations horticoles marocaines, offrant une rentabilité élevée grâce à la fenêtre de précocité hivernale.', ar: 'جوهرة الصادرات البستانية المغربية، يحقق مردودية عالية بفضل نافذة التبكير الشتوي.' }
+                pedoclimat: {
+                    fr: "Faibles besoins en froid (200 à 400 h). Tolère le calcaire actif et la sécheresse, mais exige un sol profond et perméable pour éviter la gommose.",
+                    ar: "احتياجات منخفضة للبرودة (200 إلى 400 ساعة). تتحمل الكلس والجفاف النسبي، لكنها تتطلب تربة عميقة نفاذة لتجنب اختناق الجذور والتصمغ."
+                },
+                phenologie: {
+                    fr: "Repos hivernal, floraison très précoce (janvier-février), nouaison, durcissement de la coque, remplissage de l'amandon et récolte.",
+                    ar: "السكون الشتوي، إزهار مبكر جداً (يناير-فبراير)، عقد الثمار، تصلب القشرة، امتلاء اللوزة، ثم الجني."
+                },
+                lutteCulturale: {
+                    fr: "Choix de variétés à floraison tardive (ex: Ferragnès, Ferraduel, Lauranne), association de pollinisateurs compatibles, taille d'éclaircie et gestion rigoureuse de l'irrigation.",
+                    ar: "اختيار أصناف متأخرة الإزهار لتفادي الصقيع، توفير أصناف ملقحة متوافقة، تقليم التهوية، وتدبير السقي دون إغراق حول الجذع."
+                },
+                lutteBiologique: {
+                    fr: "Installation de ruches pour optimiser la pollinisation, arrêt total des insecticides durant la floraison, maintien de bandes enherbées pour les auxiliaires.",
+                    ar: "وضع خلايا النحل لضمان نجاح التلقيح، منع الرش الحشري تماماً أثناء الإزهار، والحفاظ على الأعداء الطبيعيين للأكاروسات والمنّ."
+                },
+                lutteChimique: {
+                    fr: "Protection fongicide à la chute des feuilles et au débourrement contre le coryneum et la moniliose des fleurs ; contrôle ciblé de l'anarsia et des pucerons.",
+                    ar: "رش فطري عند تساقط الأوراق وتفتح البراعم ضد مرض التثقب (Coryneum) ولفحة الأزهار (Moniliose)، ومراقبة ثاقبة البراعم (Anarsia) والمنّ."
+                }
             },
             {
-                id: 'agrumes',
-                category: 'fruits',
-                icon: '🍊',
-                badgeColor: 'bg-orange-100 text-orange-800 border-orange-200',
-                scientific: 'Citrus reticulata / Citrus sinensis',
-                family: { fr: 'Rutaceae', ar: 'السذابية (Rutaceae)' },
-                name: { fr: 'Agrumes (Clémentine & Nadorcott)', ar: 'الحوامض (الكليمنتين والناضوركوت)' },
-                regions: { fr: ['Souss-Massa', 'Moulouya (Berkane)', 'Gharb', 'Tadla', 'Haouz'], ar: ['سوس ماسة', 'ملوية (بركان)', 'الغرب', 'تادلة', 'الحوز'] },
+                id: "pecher",
+                category: "rosacees",
+                icon: "fa-sun",
+                color: "bg-orange-500",
+                name: { fr: "Pêcher (الخوخ)", ar: "الخوخ (Pêcher)" },
+                scientific: "Prunus persica",
+                catLabel: { fr: "Les Rosacées • Arboriculture", ar: "الفصيلة الوردية • الأشجار المثمرة" },
+                regions: { fr: "Meknès, Fès, Beni Mellal, Marrakech, Gharb", ar: "مكناس، فاس، بني ملال، مراكش، الغرب" },
                 summary: {
-                    fr: 'Filière arboricole historique du Maroc, réputée mondialement pour la qualité gustative de la Clémentine de Berkane (IGP) et de la mandarine tardive Nadorcott.',
-                    ar: 'سلسلة شجرية عريقة في المغرب، تشتهر عالمياً بالجودة الذوقية لكليمنتين بركان (بيان جغرافي محمي) واليوسفي المتأخر ناضوركوت.'
+                    fr: "Arbre fruitier à noyau à croissance rapide, nécessitant une taille annuelle de renouvellement et un éclaircissage soigné pour obtenir un bon calibre.",
+                    ar: "شجرة مثمرة ذات نواة سريعة النمو، تتطلب تقليماً سنوياً لتجديد الخشب المثمر وخفاً دقيقاً للثمار للحصول على حجم وجودة عالية."
                 },
-                soil: { fr: 'Profond, perméable, limono-sableux, évitant les excès de calcaire actif (pH 6,0 – 7,5).', ar: 'عميقة، نفاذة، طميية رملية، وتجنب التربة ذات الكلس النشط المرتفع (pH 6.0 – 7.5).' },
-                climate: { fr: 'Méditerranéen à subtropical ; l’amplitude thermique automnale favorise la coloration des fruits.', ar: 'متوسطي إلى شبه مداري؛ الفارق الحراري الخريفي يعزز تلوين الثمار.' },
-                ec: { fr: 'Sensible au chlore et au sodium : EC eau < 1,5 mS/cm.', ar: 'حساس للكلور والصوديوم: ملوحة المياه أقل من 1.5 mS/cm.' },
-                irrigation: { fr: 'Goutte-à-goutte double rampe (6 000 – 8 500 m³/ha/an selon l’ETP de la région).', ar: 'ري بالتنقيط المزدوج (6000 – 8500 م³/هكتار/سنة حسب التبخر-نتح بالمنطقة).' },
-                fertilization: { fr: 'Apports raisonnés en Azote (printemps), Potassium et Magnésium (grossissement), Zinc et Manganèse foliaires.', ar: 'تسميد معقلن بالآزوت (ربيعاً)، البوتاسيوم والمغنيسيوم (تكبير الثمار)، والزنك والمنغنيز ورقياً.' },
-                varieties: { fr: 'Clémentine fine de Berkane, Nour, Nadorcott (Afourer), Maroc Late, Washington Navel.', ar: 'كليمنتين بركان، نور، ناضوركوت (أفورار)، ماروك ليت، واشنطن نافل.' },
-                calendar: { fr: 'Floraison : Mars-Avril | Récolte : Octobre (Clémentine) à Avril (Nadorcott/Maroc Late).', ar: 'الإزهار: مارس-أبريل | الجني: أكتوبر (الكليمنتين) إلى أبريل (ناضوركوت/ماروك ليت).' },
-                yield: { fr: '25 à 45 tonnes/ha en vergers modernes haute densité.', ar: '25 إلى 45 طن/هكتار في البساتين العصرية عالية الكثافة.' },
-                pests: { fr: 'Cétoine, Cératite (mouche méditerranéenne), Pou rouge de Californie, Mineuse, Phytophthora (gommose).', ar: 'ذبابة الفاكهة المتوسطية، القرمزية الحمراء، حافرة الأنفاق، التصمغ (Phytophthora).' },
-                control: { fr: 'Piégeage alimentaire contre la cératite, lâchers d’Aphytis melinus, taille d’aération et porte-greffes tolérants (Citrange Carrizo).', ar: 'المصائد الغذائية ضد ذبابة الفاكهة، إطلاق طفيل Aphytis، التقليم للتهوية وأصول مقاومة.' },
-                economic: { fr: 'Pilier socio-économique majeur générant des millions de journées de travail et d’importantes recettes d’exportation.', ar: 'ركيزة سوسيو-اقتصادية كبرى توفر ملايين أيام العمل وعائدات تصديرية هامة.' }
+                pedoclimat: {
+                    fr: "Sols légers à sablo-limoneux, riches, bien drainés, pH 6 à 7. Craint les sols lourds, hydromorphes et l'excès de calcaire actif (chlorose ferrique).",
+                    ar: "تربة خفيفة إلى رملية-طمية غنية وجيدة الصرف (pH بين 6 و7). تتأثر بالتربة الثقيلة سيئة الصرف والكلس المرتفع (اصفرار الحديد)."
+                },
+                phenologie: {
+                    fr: "Gonflement des bourgeons, floraison rose, nouaison, éclaircissage manuel/chimique avant durcissement du noyau, véraison et récolte échelonnée.",
+                    ar: "انتفاخ البراعم، الإزهار، العقد، خف الثمار قبل تصلب النواة، التلوين والنضج، ثم الجني المتدرج."
+                },
+                lutteCulturale: {
+                    fr: "Taille annuelle de fructification (rameaux mixtes), élimination des fruits momifiés en hiver, apport de chélates de fer en sol calcaire, irrigation régulière.",
+                    ar: "تقليم الإثمار السنوي لتجديد الأغصان المثمرة، إزالة الثمار المحنطة شتاءً، إضافة مخلبيات الحديد في التربة الكلسية، وانتظام الري."
+                },
+                lutteBiologique: {
+                    fr: "Confusion sexuelle contre la tordeuse orientale du pêcher (Grapholita molesta), piégeage massif de la cératite (mouche méditerranéenne des fruits).",
+                    ar: "التشويش الجنسي ضد دودة ثمار الخوخ الشرقية (Tordeuse orientale)، والمصائد الجاذبة لذبابة الفاكهة (Cératite)."
+                },
+                lutteChimique: {
+                    fr: "Traitement préventif indispensable contre la cloque du pêcher (Taphrina deformans) au stade gonflement des bourgeons ; protection contre l'oïdium et la moniliose.",
+                    ar: "رش وقائي أساسي ضد تجعد أوراق الخوخ (Cloque du pêcher) عند انتفاخ البراعم، ومكافحة البياض الدقيقي والعفن البني مع احترام DAR."
+                }
             },
             {
-                id: 'olivier',
-                category: 'fruits',
-                icon: '🫒',
-                badgeColor: 'bg-lime-100 text-lime-800 border-lime-200',
-                scientific: 'Olea europaea L.',
-                family: { fr: 'Oleaceae', ar: 'الزيتونية (Oleaceae)' },
-                name: { fr: 'Olivier (Picholine Marocaine)', ar: 'الزيتون (البيشولين المغربية)' },
-                regions: { fr: ['Fès-Meknès (Saïss, Taounate)', 'Marrakech-Safi (Haouz)', 'Béni Mellal-Khénifra', 'Oriental'], ar: ['فاس-مكناس (سايس، تاونات)', 'مراكش-آسفي (الحوز)', 'بني ملال-خنيفرة', 'الشرق'] },
+                id: "nectarinier",
+                category: "rosacees",
+                icon: "fa-fire-flame-curved",
+                color: "bg-rose-600",
+                name: { fr: "Nectarinier (النكتارين)", ar: "النكتارين (Nectarinier)" },
+                scientific: "Prunus persica var. nucipersica",
+                catLabel: { fr: "Les Rosacées • Arboriculture", ar: "الفصيلة الوردية • الأشجار المثمرة" },
+                regions: { fr: "Meknès, Sefrou, Beni Mellal, Haouz", ar: "مكناس، صفرو، بني ملال، الحوز" },
                 summary: {
-                    fr: 'Première espèce fruitière cultivée au Maroc (>1,2 million d’hectares), adaptée aussi bien aux systèmes pluviaux (Bour) qu’aux vergers intensifs et super-intensifs irrigués.',
-                    ar: 'أول شجرة مثمرة مزروعة في المغرب (>1.2 مليون هكتار)، تتأقلم مع الزراعة البورية والأنظمة المكثفة وفائقة الكثافة المسقية.'
+                    fr: "Variété de pêche à peau lisse sans duvet, très appréciée à l'export et sur le marché local, mais plus sensible aux thrips, à l'oïdium et aux brûlures cuticulaires.",
+                    ar: "صنف من الخوخ ذو قشرة ملساء خالية من الزغب، ذو قيمة تسويقية عالية، لكنه أكثر حساسية للتربس والبياض الدقيقي وتشقق القشرة."
                 },
-                soil: { fr: 'Très rustique, tolère les sols calcaires et caillouteux bien drainés (pH 6,5 – 8,2).', ar: 'شديد التحمل، يتأقلم مع التربة الكلسية والحصوية جيدة الصرف (pH 6.5 – 8.2).' },
-                climate: { fr: 'Méditerranéen ; exige une période de froid hivernal pour l’induction florale, résiste à la sécheresse.', ar: 'متوسطي؛ يتطلب فترة برودة شتوية لتحفيز الإزهار، ومقاوم للجفاف.' },
-                ec: { fr: 'Bonne tolérance relative à la salinité (jusqu’à 3,5 – 4 mS/cm).', ar: 'تحمل نسبي جيد للملوحة (يصل إلى 3.5 – 4 mS/cm).' },
-                irrigation: { fr: 'Irrigation déficitaire contrôlée en goutte-à-goutte (3 000 – 4 500 m³/ha/an en intensif).', ar: 'ري ناقص متحكم فيه بالتنقيط (3000 – 4500 م³/هكتار/سنة في النظام المكثف).' },
-                fertilization: { fr: 'Azote pour la vigueur des rameaux fructifères, Potassium pour la lipogenèse, Bore en pré-floraison pour la nouaison.', ar: 'الآزوت لنمو الأغصان المثمرة، البوتاسيوم لتكوين الزيت، والبورون قبل الإزهار لتحسين العقد.' },
-                varieties: { fr: 'Picholine Marocaine, Haouzia, Menara (clones marocains INRA), Arbequina, Arbosana.', ar: 'البيشولين المغربية، الحوزية، المنارة (أصناف مغربية)، أربيكينا، أربوسانا.' },
-                calendar: { fr: 'Floraison : Avril-Mai | Récolte : Octobre à Décembre (olives de table et huile).', ar: 'الإزهار: أبريل-ماي | الجني: أكتوبر إلى دجنبر (زيتون المائدة والزيت).' },
-                yield: { fr: '2 à 4 T/ha en Bour ; 8 à 14 T/ha en irrigué intensif.', ar: '2 إلى 4 طن/هكتار في البوري؛ 8 إلى 14 طن/هكتار في المسقي المكثف.' },
-                pests: { fr: 'Mouche de l’olive (Bactrocera oleae), Teigne, Psylle, Œil de paon (Spilocaea oleagina), Verticilliose.', ar: 'ذبابة الزيتون، عثة الزيتون، البسيلا، مرض عين الطاووس، الذبول الفرتيسيلي.' },
-                control: { fr: 'Taille annuelle d’éclaircie, traitements cupriques après récolte et printemps, piégeage de la mouche.', ar: 'التقليم السنوي للتهوية، الرش بالنحاس بعد الجني وفي الربيع، ومصائد ذبابة الزيتون.' },
-                economic: { fr: 'Culture stratégique de souveraineté alimentaire, moteur de l’agro-industrie oléicole et de l’exportation d’olives de table.', ar: 'زراعة استراتيجية للسيادة الغذائية، ومحرك أساسي للصناعة الغذائية وتصدير زيتون المائدة.' }
+                pedoclimat: {
+                    fr: "Exigences similaires au pêcher : sol filtrant, profond, bien aéré, exposition ensoleillée et alimentation hydrique régulière sans à-coups.",
+                    ar: "نفس متطلبات الخوخ الأساسية: تربة عميقة جيدة التهوية والصرف، تعريض شمسي جيد، وتدبير منتظم للري لتفادي تشقق الثمار."
+                },
+                phenologie: {
+                    fr: "Débourrement, floraison, chute des pétales (stade très sensible aux thrips), éclaircissage, grossissement et récolte à maturité ferme.",
+                    ar: "تفتح البراعم، الإزهار، سقوط البتلات (مرحلة حساسة جداً للتربس)، الخف، التحجيم، والجني عند الصلابة المناسبة للتسويق."
+                },
+                lutteCulturale: {
+                    fr: "Taille en gobelet ou axe favorisant la lumière, fertilisation riche en potassium et calcium pour la fermeté de l'épiderme, éclaircissage précoce.",
+                    ar: "تقليم يضمن نفاذ الضوء والتهوية، تسميد غني بالبوتاسيوم والكالسيوم لتقوية قشرة الثمرة، وخف مبكر للثمار المتلاصقة."
+                },
+                lutteBiologique: {
+                    fr: "Introduction et conservation d'acariens prédateurs (Amblyseius) et punaises Orius contre les thrips, piégeage phéromonal des lépidoptères.",
+                    ar: "دعم المفترسات الحيوية (مثل Orius وAmblyseius) لمكافحة التربس، واستخدام المصائد الفرمونية لمراقبة الفراشات."
+                },
+                lutteChimique: {
+                    fr: "Protection préventive contre la cloque, surveillance stricte des thrips dès la floraison/chute des pétales, lutte contre l'oïdium et la cératite.",
+                    ar: "وقاية من تجعد الأوراق، مراقبة مكثفة للتربس عند سقوط البتلات لحماية القشرة الملساء، ومكافحة البياض الدقيقي وذبابة الفاكهة."
+                }
             },
             {
-                id: 'palmier_dattier',
-                category: 'fruits',
-                icon: '🌴',
-                badgeColor: 'bg-amber-100 text-amber-800 border-amber-200',
-                scientific: 'Phoenix dactylifera L.',
-                family: { fr: 'Arecaceae', ar: 'الفوفلية / النخيلية (Arecaceae)' },
-                name: { fr: 'Palmier Dattier (Majhoul)', ar: 'نخيل التمر (المجهول)' },
-                regions: { fr: ['Drâa-Tafilalet (Errachidia, Zagora)', 'Guelmim-Oued Noun', 'Souss-Massa (Tata)', 'Figuig'], ar: ['درعة-تافيلالت (الرشيدية، زاكورة)', 'كلميم-واد نون', 'سوس ماسة (طاطا)', 'فكيك'] },
+                id: "framboisier",
+                category: "petits_fruits",
+                icon: "fa-leaf",
+                color: "bg-pink-600",
+                name: { fr: "Framboisier (توت العليق)", ar: "توت العليق (Framboisier)" },
+                scientific: "Rubus idaeus",
+                catLabel: { fr: "Petits Fruits • Rosacées", ar: "التوتيات • الفصيلة الوردية" },
+                regions: { fr: "Souss-Massa, Loukkos, Gharb", ar: "سوس ماسة، اللوكوس، الغرب" },
                 summary: {
-                    fr: 'Pivot écologique et économique des oasis marocaines. Le Maroc est le berceau de la prestigieuse variété "Majhoul" (Mejhoul), prisée à l’international.',
-                    ar: 'الركيزة البيئية والاقتصادية للواحات المغربية. يعد المغرب الموطن الأصلي لصنف "المجهول" الفاخر المطلوب عالمياً.'
+                    fr: "Culture à haute valeur ajoutée conduite sous abris au Maroc, demandant un pilotage précis de la fertigation et de la lutte intégrée.",
+                    ar: "محصول ذو قيمة مضافة عالية يُزرع تحت البيوت المحمية بالمغرب، ويتطلب تحكماً دقيقاً في الري التسميدي والمكافحة المندمجة."
                 },
-                soil: { fr: 'Sablo-limoneux profond, tolère les sols légèrement alcalins (pH 7,0 – 8,2).', ar: 'رملية طميية عميقة، تتحمل التربة القلوية قليلاً (pH 7.0 – 8.2).' },
-                climate: { fr: 'Saharien à aride chaud : "les pieds dans l’eau et la tête au feu" (somme de températures élevée).', ar: 'صحراوي إلى جاف حار: "أقدامه في الماء ورأسه في النار" (مجموع حراري مرتفع).' },
-                ec: { fr: 'Très tolérant à la salinité (jusqu’à 4 – 6 mS/cm) mais le rendement optimal exige EC < 3.', ar: 'شديد التحمل للملوحة (حتى 4 – 6 mS/cm) لكن الإنتاج الأمثل يتطلب EC أقل من 3.' },
-                irrigation: { fr: 'Goutte-à-goutte enterré ou bubblers (12 000 – 16 000 m³/ha/an en zone saharienne).', ar: 'ري بالتنقيط أو الفقاعات (12000 – 16000 م³/هكتار/سنة في المناطق الصحراوية).' },
-                fertilization: { fr: 'Fumure organique bien décomposée en hiver + N-P-K équilibré avec accent sur le Potassium pour le calibre des dattes.', ar: 'تسميد عضوي متحلل شتاءً + N-P-K متوازن مع التركيز على البوتاسيوم لتحسين حجم التمور.' },
-                varieties: { fr: 'Majhoul, Boufeggous, Jihel, Najda (résistante au Bayoud), Aziza Bouzid.', ar: 'المجهول، بوفقوس، الجيهل، النجدة (مقاومة للبيوض)، عزيزة بوزيد.' },
-                calendar: { fr: 'Pollinisation manuelle : Mars-Avril | Éclaircissage : Mai | Récolte : Septembre à Novembre.', ar: 'التلقيح اليدوي: مارس-أبريل | الخف: ماي | الجني: شتنبر إلى نونبر.' },
-                yield: { fr: '60 à 120 kg/pied/an en palmeraies modernes irriguées.', ar: '60 إلى 120 كلغ/نخلة/سنة في الواحات العصرية المسقية.' },
-                pests: { fr: 'Maladie du Bayoud (Fusarium oxysporum f. sp. albedinis), Acarien Boufaroua, Pyrale des dattes.', ar: 'مرض البيوض، عنكبوت بوفروة، دودة التمر.' },
-                control: { fr: 'Plantation de vitroplants certifiés indemnes de Bayoud, ensachage des régimes, nettoyage des palmes sèches.', ar: 'غرس فسائل مخبرية سليمة ومقاومة للبيوض، تكييس العراجين، وتنظيف الجريد اليابس.' },
-                economic: { fr: 'Forte dynamique d’extension hors-oasis (Boudnib, Goulmima) avec des unités frigorifiques modernes dédiées à l’exportation.', ar: 'دينامية توسع قوية خارج الواحات التقليدية (بوذنيب، كلميمة) مع وحدات تبريد عصرية للتصدير.' }
+                pedoclimat: {
+                    fr: "Sol léger, riche en matière organique, parfaitement drainé (pH 5,8 - 6,5) ou culture hors-sol sur substrat coco.",
+                    ar: "تربة خفيفة غنية بالمادة العضوية وجيدة الصرف (pH بين 5.8 و6.5) أو زراعة بدون تربة على ألياف جوز الهند."
+                },
+                phenologie: {
+                    fr: "Croissance des tiges, floraison continue (variétés remontantes), nouaison, maturation échelonnée et taille de rabattage selon cycle.",
+                    ar: "نمو السيقان، إزهار مستمر في الأصناف متكررة الإثمار، عقد الثمار، جني متدرج، وتقليم حسب الدورة الإنتاجية."
+                },
+                lutteCulturale: {
+                    fr: "Aération des tunnels, palissage rigoureux, élimination des vieilles cannes et feuilles basales, gestion de l'hygrométrie.",
+                    ar: "تهوية الأنفاق البلاستيكية، تربية السيقان على الأسلاك، إزالة السيقان القديمة والأوراق السفلية المصابة، وضبط الرطوبة."
+                },
+                lutteBiologique: {
+                    fr: "Lâchers d'acariens prédateurs Phytoseiulus persimilis et Neoseiulus californicus contre les acariens tétranyques.",
+                    ar: "إطلاق المفترسات الحيوية Phytoseiulus persimilis ضد الأكاروس الأحمر."
+                },
+                lutteChimique: {
+                    fr: "Interventions ciblées contre la rouille du framboisier, les acariens rouges et la drosophile (Drosophila suzukii) avec DAR très court.",
+                    ar: "تدخل موجه ضد صدأ توت العليق والعناكب الحمراء وذبابة الفاكهة ذات الجناح المنقط مع احترام فترة ما قبل الجني القصيرة."
+                }
             },
             {
-                id: 'avocatier',
-                category: 'fruits',
-                icon: '🥑',
-                badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-                scientific: 'Persea americana Mill.',
-                family: { fr: 'Lauraceae', ar: 'الغارية (Lauraceae)' },
-                name: { fr: 'Avocatier (Variété Hass)', ar: 'الأفوكادو (صنف هاس)' },
-                regions: { fr: ['Loukkos (Larache, Moulay Bousselham)', 'Gharb (Kénitra)', 'Souss-Massa'], ar: ['اللوكوس (العرائش، مولاي بوسلهام)', 'الغرب (القنيطرة)', 'سوس ماسة'] },
+                id: "romarin",
+                category: "aromatiques",
+                icon: "fa-spa",
+                color: "bg-emerald-700",
+                name: { fr: "Romarin (إكليل الجبل)", ar: "إكليل الجبل / أزير (Romarin)" },
+                scientific: "Salvia rosmarinus",
+                catLabel: { fr: "Plantes Aromatiques & Médicinales", ar: "النباتات العطرية والطبية" },
+                regions: { fr: "Oriental, Moyen Atlas, Haut Atlas", ar: "الجهة الشرقية، الأطلس المتوسط، الأطلس الكبير" },
                 summary: {
-                    fr: 'Culture arboricole en très forte croissance sur la côte atlantique nord (Gharb-Loukkos), bénéficiant d’un climat océanique doux idéal pour la variété Hass.',
-                    ar: 'زراعة شجرية تشهد نمواً متسارعاً على الساحل الأطلسي الشمالي (الغرب-اللوكوس)، مستفيدة من مناخ محيطي معتدل مثالي لصنف هاس.'
+                    fr: "Plante aromatique emblématique du Maroc, valorisée pour ses feuilles séchées et ses huiles essentielles à forte demande internationale.",
+                    ar: "نبتة عطرية وطبية بارزة بالمغرب، تُستغل لأوراقها المجففة وزيوتها الأساسية ذات الطلب المرتفع."
                 },
-                soil: { fr: 'Impérativement léger, filtrant, sans hydromorphie (buttes de plantation recommandées), pH 6,0 – 7,0.', ar: 'خفيفة ونفاذة بالضرورة بدون ركود مائي (ينصح بالزراعة على مصاطب)، pH 6.0 – 7.0.' },
-                climate: { fr: 'Subtropical doux, sensible au gel (< -1°C) et aux coups de soleil/Chergui.', ar: 'شبه مداري معتدل، حساس للصقيع (أقل من -1°م) ولفحات الشمس/الشرقي.' },
-                ec: { fr: 'Très sensible aux chlorures : EC < 1,2 mS/cm.', ar: 'حساس جداً للكلوريدات: EC أقل من 1.2 mS/cm.' },
-                irrigation: { fr: 'Micro-aspersion sous frondaison ou double goutte-à-goutte (7 000 – 9 500 m³/ha/an).', ar: 'الرش الدقيق تحت الشجرة أو التنقيط المزدوج (7000 – 9500 م³/هكتار/سنة).' },
-                fertilization: { fr: 'Apports fractionnés d’Azote, Potassium, Calcium (fermeté du fruit) et Zinc/Bore.', ar: 'دفعات مجزأة من الآزوت، البوتاسيوم، الكالسيوم (صلابة الثمرة) والزنك/البورون.' },
-                varieties: { fr: 'Hass (90% du verger), Fuerte, Zutano et Bacon (pollinisateurs type B).', ar: 'هاس (90% من البساتين)، فويرتي، زوتانو وباكون (ملقحات من النوع B).' },
-                calendar: { fr: 'Floraison : Mars-Avril | Récolte : Octobre à Mars (stockage sur arbre possible).', ar: 'الإزهار: مارس-أبريل | الجني: أكتوبر إلى مارس (إمكانية التخزين على الشجرة).' },
-                yield: { fr: '15 à 25 tonnes/ha en vergers bien conduits.', ar: '15 إلى 25 طن/هكتار في البساتين المسيرة بشكل جيد.' },
-                pests: { fr: 'Phytophthora cinnamomi (pourriture des racines), Thrips, Acariens (Oligonychus perseae).', ar: 'عفن الجذور (Phytophthora cinnamomi)، التربس، عناكب الأفوكادو.' },
-                control: { fr: 'Porte-greffes clonaux tolérants (Dusa), paillage organique (mulching), phosphonates de potassium.', ar: 'أصول مستنسخة مقاومة (Dusa)، التغطية العضوية للتربة، وفوسفونات البوتاسيوم.' },
-                economic: { fr: 'L’un des produits agricoles marocains les plus dynamiques à l’exportation vers l’Europe grâce à sa proximité logistique.', ar: 'من أكثر المنتجات الفلاحية المغربية دينامية في التصدير نحو أوروبا بفضل القرب اللوجستي.' }
-            },
-
-            // --- 2. MARAÎCHAGE ---
-            {
-                id: 'tomate',
-                category: 'maraichage',
-                icon: '🍅',
-                badgeColor: 'bg-red-100 text-red-800 border-red-200',
-                scientific: 'Solanum lycopersicum L.',
-                family: { fr: 'Solanaceae', ar: 'الباذنجانية (Solanaceae)' },
-                name: { fr: 'Tomate Ronde & Cerise (Sous serre)', ar: 'الطماطم المستديرة والكرزية (تحت البيوت)' },
-                regions: { fr: ['Souss-Massa (Chtouka Ait Baha)', 'El Jadida (Doukkala)', 'Larache', 'Dakhla'], ar: ['سوس ماسة (اشتوكة آيت باها)', 'الجديدة (دكالة)', 'العرائش', 'الداخلة'] },
-                summary: {
-                    fr: 'Locomotive du maraîchage d’exportation marocain. Conduite sous serres canariennes ou multi-chapelles avec greffage systématique sur porte-greffes vigoureux.',
-                    ar: 'قاطرة صادرات الخضروات المغربية. تُزرع تحت البيوت الكنارية أو متعددة الأقبية مع التطعيم المنتظم على أصول قوية.'
+                pedoclimat: {
+                    fr: "Très résistant à la sécheresse, préfère les sols calcaires, pierreux et bien drainés en plein soleil.",
+                    ar: "مقاوم جداً للجفاف، يفضل التربة الكلسية والحجرية جيدة الصرف والتعريض الكامل لأشعة الشمس."
                 },
-                soil: { fr: 'Sablo-limoneux ou hors-sol (perlite/coco), bien drainé, pH 6,0 – 6,8.', ar: 'رملية طميية أو بدون تربة (بيرلايت/كوكو)، جيدة الصرف، pH 6.0 – 6.8.' },
-                climate: { fr: 'Optimum thermique 20–26°C le jour et 15–18°C la nuit ; blanchiment des serres en été.', ar: 'حرارة مثلى 20–26°م نهاراً و15–18°م ليلاً؛ تظليل البيوت صيفاً.' },
-                ec: { fr: 'Tolérance modérée (EC solution : 2,2 – 3,2 mS/cm pour améliorer le taux de Brix).', ar: 'تحمل متوسط (EC المحلول: 2.2 – 3.2 mS/cm لتحسين نسبة السكر Brix).' },
-                irrigation: { fr: 'Goutte-à-goutte piloté par rayonnement solaire et drainage (5 500 – 7 500 m³/ha/cycle).', ar: 'ري بالتنقيط موجه بالإشعاع الشمسي ونسبة الصرف (5500 – 7500 م³/هكتار/دورة).' },
-                fertilization: { fr: 'Équilibre N:K passant de 1:1 en végétation à 1:1,8 en grossissement/maturation + Calcium contre la nécrose apicale.', ar: 'توازن N:K ينتقل من 1:1 في النمو الخضري إلى 1:1.8 عند النضج + الكالسيوم لتفادي عفن الطرف الزهري.' },
-                varieties: { fr: 'Ronde, Allongée, Cerise (Angelle, Sweetelle), Cocktail, Cœur de bœuf.', ar: 'المستديرة، المستطيلة، الكرزية (أنجيل، سويتيل)، الكوكتيل.' },
-                calendar: { fr: 'Plantation : Juillet-Septembre | Récolte : Octobre à Juin (9 à 10 mois de production).', ar: 'الغرس: يوليوز-شتنبر | الجني: أكتوبر إلى يونيو (9 إلى 10 أشهر من الإنتاج).' },
-                yield: { fr: '150 à 220 T/ha en tomate ronde ; 80 à 120 T/ha en tomate cerise.', ar: '150 إلى 220 طن/هكتار في الطماطم المستديرة؛ 80 إلى 120 طن/هكتار في الكرزية.' },
-                pests: { fr: 'Tuta absoluta, Aleurode (Bemisia tabaci), Virus ToBRFV et TYLCV, Mildiou, Botrytis.', ar: 'حافرة الطماطم (Tuta absoluta)، الذبابة البيضاء، فيروس ToBRFV وTYLCV، الندوة المتأخرة.' },
-                control: { fr: 'Sas insect-proof, lâchers de Nesidiocoris tenuis, pièges à phéromones, biosécurité stricte contre le ToBRFV.', ar: 'أبواب عازلة للحشرات، إطلاق المفترس Nesidiocoris، مصائد فرمونية، وأمن حيوي صارم.' },
-                economic: { fr: 'Le Maroc est le 3ème exportateur mondial de tomates fraîches. Secteur très technologique consommant semences hybrides, plants greffés et biostimulants.', ar: 'المغرب ثالث مصدر عالمي للطماطم الطازجة. قطاع عالي التكنولوجيا يعتمد على البذور الهجينة والشتلات المطعمة.' }
-            },
-            {
-                id: 'poivron',
-                category: 'maraichage',
-                icon: '🫑',
-                badgeColor: 'bg-green-100 text-green-800 border-green-200',
-                scientific: 'Capsicum annuum L.',
-                family: { fr: 'Solanaceae', ar: 'الباذنجانية (Solanaceae)' },
-                name: { fr: 'Poivron & Piment (Doux et Fort)', ar: 'الفلفل الحلو والحار' },
-                regions: { fr: ['Souss-Massa (Biougra, Belfaa)', 'Gharb', 'Doukkala', 'Saïss'], ar: ['سوس ماسة (بيوكرى، بلفاع)', 'الغرب', 'دكالة', 'سايس'] },
-                summary: {
-                    fr: 'Deuxième culture maraîchère sous abri au Maroc, déclinée en poivron carré (California Wonder), Kapia, doux long et piments forts pour l’export et le marché local.',
-                    ar: 'ثاني أهم زراعة خضرية تحت البيوت المغطاة في المغرب، تشمل الفلفل المربع، كابيا، الطويل الحلو، والفلفل الحار للتصدير والسوق المحلي.'
+                phenologie: {
+                    fr: "Croissance végétative printanière, floraison mellifère, récolte des sommités avant ou pendant la floraison selon l'usage.",
+                    ar: "نمو خضري ربيعي، إزهار جاذب للنحل، وحصاد الأغصان الغضة قبل الإزهار أو أثنائه حسب التقطير أو التجفيف."
                 },
-                soil: { fr: 'Meuble, profond, riche en humus, sans excès d’humidité stagnante, pH 6,2 – 7,0.', ar: 'مفككة، عميقة، غنية بالدبال، بدون ركود مائي، pH 6.2 – 7.0.' },
-                climate: { fr: 'Exigeant en chaleur (22–28°C le jour) ; les températures < 12°C provoquent des déformations de fruits.', ar: 'متطلب للحرارة (22–28°م نهاراً)؛ الحرارة أقل من 12°م تسبب تشوه الثمار.' },
-                ec: { fr: 'Modérément sensible : EC < 2,0 mS/cm.', ar: 'متوسط الحساسية للملوحة: EC أقل من 2.0 mS/cm.' },
-                irrigation: { fr: 'Goutte-à-goutte régulier (5 000 – 6 800 m³/ha), maintien d’une hygrométrie ambiante autour de 65–75%.', ar: 'ري بالتنقيط منتظم (5000 – 6800 م³/هكتار) مع الحفاظ على رطوبة جوية بين 65–75%.' },
-                fertilization: { fr: 'Besoins élevés en Azote au démarrage, puis Potassium, Magnésium et Calcium pour l’épaisseur du péricarpe.', ar: 'احتياجات عالية من الآزوت في البداية، ثم البوتاسيوم والمغنيسيوم والكالسيوم لسمك القشرة.' },
-                varieties: { fr: 'Poivron carré (rouge, jaune, orange), Kapia, Marconi, Piment fort type Jalapeño et Cayenne.', ar: 'الفلفل المربع (أحمر، أصفر، برتقالي)، كابيا، ماركوني، والفلفل الحار.' },
-                calendar: { fr: 'Plantation : Juillet-Août | Récolte : Octobre à Mai.', ar: 'الغرس: يوليوز-غشت | الجني: أكتوبر إلى ماي.' },
-                yield: { fr: '80 à 130 tonnes/ha sous serre canarienne palissée.', ar: '80 إلى 130 طن/هكتار تحت البيوت الكنارية المعلقة.' },
-                pests: { fr: 'Thrips (Frankliniella occidentalis - vecteur du TSWV), Acariens jaunes (Polyphagotarsonemus latus), Pucerons, Oïdium (Leveillula taurica).', ar: 'التربس (ناقل فيروس TSWV)، الأكاروس الأصفر، المن، البياض الدقيقي.' },
-                control: { fr: 'Lâchers d’Amblyseius swirskii et Orius laevigatus, variétés résistantes au TSWV et au Tobamovirus (L4).', ar: 'إطلاق المفترسات الحيوية (Swirskii و Orius)، واستخدام أصناف مقاومة للفيروسات.' },
-                economic: { fr: 'Forte croissance à l’exportation vers l’Allemagne, la France et l’Espagne, notamment en poivron coloré et Kapia.', ar: 'نمو قوي في التصدير نحو ألمانيا وفرنسا وإسبانيا، خاصة الفلفل الملون وصنف كابيا.' }
-            },
-            {
-                id: 'courgette',
-                category: 'maraichage',
-                icon: '🥒',
-                badgeColor: 'bg-teal-100 text-teal-800 border-teal-200',
-                scientific: 'Cucurbita pepo L.',
-                family: { fr: 'Cucurbitaceae', ar: 'القرعية (Cucurbitaceae)' },
-                name: { fr: 'Courgette (Sous abri & Plein champ)', ar: 'الكوسة / القرع الأخضر' },
-                regions: { fr: ['Souss-Massa', 'El Jadida / Azemmour', 'Gharb', 'Saïss'], ar: ['سوس ماسة', 'الجديدة / أزمور', 'الغرب', 'سايس'] },
-                summary: {
-                    fr: 'Culture maraîchère à cycle rapide et rotation élevée, très prisée pour les exportations hivernales vers l’Europe ainsi que pour l’approvisionnement quotidien du marché intérieur.',
-                    ar: 'زراعة خضرية سريعة الدورة وعالية المردودية، مطلوبة بكثرة للتصدير الشتوي نحو أوروبا وتزويد السوق الداخلي يومياً.'
+                lutteCulturale: {
+                    fr: "Espacement suffisant entre les lignes pour l'aération, taille de rajeunissement après coupe, éviter tout excès d'eau.",
+                    ar: "مسافات غرس كافية للتهوية، تقليم تجديدي بعد الحصاد، وتجنب الإفراط في السقي."
                 },
-                soil: { fr: 'Riche en matière organique, profonde, bien drainée, pH 6,0 – 7,5.', ar: 'غنية بالمادة العضوية، عميقة، جيدة الصرف، pH 6.0 – 7.5.' },
-                climate: { fr: 'Tempéré chaud (20–28°C), craint le gel et les amplitudes thermiques brutales.', ar: 'معتدل دافئ (20–28°م)، يتأثر بالصقيع والتقلبات الحرارية المفاجئة.' },
-                ec: { fr: 'Tolérance moyenne : EC < 2,2 mS/cm.', ar: 'تحمل متوسط للملوحة: EC أقل من 2.2 mS/cm.' },
-                irrigation: { fr: 'Goutte-à-goutte fréquent (3 500 – 4 500 m³/ha/cycle) sans mouiller le feuillage.', ar: 'ري بالتنقيط منتظم (3500 – 4500 م³/هكتار/دورة) دون تبليل الأوراق.' },
-                fertilization: { fr: 'Fumure de fond organique + fertigation équilibrée N-P-K avec Calcium et Magnésium.', ar: 'تسميد عضوي أساسي + تسميد متوازن N-P-K مع الكالسيوم والمغنيسيوم.' },
-                varieties: { fr: 'Amalthée, Cronos, Sinatra, Brillante, courgette ronde de Nice.', ar: 'أمالتي، كرونوس، سيناترا، بريانتي، والكوسة المستديرة.' },
-                calendar: { fr: 'Semis/Plantation : Septembre à Février | Récolte : 40 à 45 jours après semis.', ar: 'البذر/الغرس: شتنبر إلى فبراير | الجني: بعد 40 إلى 45 يوماً من البذر.' },
-                yield: { fr: '50 à 80 tonnes/ha sous abri selon la durée de récolte.', ar: '50 إلى 80 طن/هكتار تحت البيوت المغطاة حسب مدة الجني.' },
-                pests: { fr: 'Oïdium (Podosphaera xanthii), Aleurodes (vecteurs du virus ToLCNDV), Pucerons, Botrytis sur fleur.', ar: 'البياض الدقيقي، الذبابة البيضاء (ناقلة فيروس تجعد الأوراق ToLCNDV)، المن، وعفن الأزهار.' },
-                control: { fr: 'Variétés tolérantes au ToLCNDV et à l’oïdium, soufre micronisé, gestion stricte de l’aération.', ar: 'أصناف مقاومة لفيروس ToLCNDV والبياض الدقيقي، الكبريت الميكروني، وتهوية محكمة.' },
-                economic: { fr: 'Culture de trésorerie rapide permettant d’optimiser l’occupation des serres entre deux cycles longs.', ar: 'محصول سريع العائد المادي يسمح باستغلال البيوت المغطاة بكفاءة بين الدورات الطويلة.' }
-            },
-            {
-                id: 'haricot_vert',
-                category: 'maraichage',
-                icon: '🫛',
-                badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-                scientific: 'Phaseolus vulgaris L.',
-                family: { fr: 'Fabaceae', ar: 'البقولية (Fabaceae)' },
-                name: { fr: 'Haricot Vert (Fin & Extra-fin)', ar: 'الفاصوليا الخضراء (اللوبيا الخضراء)' },
-                regions: { fr: ['Souss-Massa (Chtouka, Taroudant)', 'Doukkala (El Jadida)', 'Gharb', 'Dakhla'], ar: ['سوس ماسة (اشتوكة، تارودانت)', 'دكالة (الجديدة)', 'الغرب', 'الداخلة'] },
-                summary: {
-                    fr: 'Spécialité d’exportation majeure du Maroc (haricot nain et à rames), reconnue pour sa finesse, sa fraîcheur et sa récolte manuelle soignée.',
-                    ar: 'تخصص تصديري رئيسي في المغرب (القزمية والمتسلقة)، تشتهر برقتها وطراوتها وجودة جنيها اليدوي.'
+                lutteBiologique: {
+                    fr: "Culture rustique peu sujette aux ravageurs ; préservation de la biodiversité locale et des pollinisateurs.",
+                    ar: "نبتة قوية قليلة التعرض للآفات، مع الحفاظ على التنوع البيولوجي والنحل."
                 },
-                soil: { fr: 'Légère, limono-sableuse, non battante, pH 6,2 – 7,2.', ar: 'خفيفة، طميية رملية غير متماسكة، pH 6.2 – 7.2.' },
-                climate: { fr: 'Doux (18–25°C) ; les fortes chaleurs (>32°C) causent la coulure des fleurs.', ar: 'معتدل (18–25°م)؛ الحرارة المرتفعة (>32°م) تسبب تساقط الأزهار.' },
-                ec: { fr: 'Sensible à la salinité : EC < 1,5 mS/cm.', ar: 'حساس للملوحة: EC أقل من 1.5 mS/cm.' },
-                irrigation: { fr: 'Goutte-à-goutte régulier (3 000 – 4 000 m³/ha), critique au stade floraison-nouaison.', ar: 'ري بالتنقيط منتظم (3000 – 4000 م³/هكتار)، حرج في مرحلة الإزهار والعقد.' },
-                fertilization: { fr: 'Fixation symbiotique partielle d’azote + apport starter N-P-K, Potassium et Oligo-éléments (Molybdène, Fer).', ar: 'تثبيت تكافلي جزئي للآزوت + دفعة انطلاق N-P-K، البوتاسيوم والعناصر الصغرى (الموليبدينوم والحديد).' },
-                varieties: { fr: 'Variétés naines extra-fines (Fina, Duc, Faraday) et à rames (Helda, Perona).', ar: 'أصناف قزمية رفيعة (فينا، دوك، فاراداي) ومتسلقة (هيلدا، بيرونا).' },
-                calendar: { fr: 'Semis échelonnés : Août à Février | Récolte : 55 à 65 jours après semis.', ar: 'بذر متدرج: غشت إلى فبراير | الجني: 55 إلى 65 يوماً بعد البذر.' },
-                yield: { fr: '12 à 18 T/ha en nain ; 25 à 35 T/ha en haricot à rames sous serre.', ar: '12 إلى 18 طن/هكتار في القزمي؛ 25 إلى 35 طن/هكتار في المتسلق تحت البيوت.' },
-                pests: { fr: 'Mouche des semis, Acariens, Pucerons, Graisse bactérienne, Rouille, Sclérotinia.', ar: 'ذبابة البذور، العناكب، المن، اللفحة البكتيرية، الصدأ، العفن الأبيض.' },
-                control: { fr: 'Semences certifiées indemnes de bactérioses, rotation culturale, lutte biologique contre les acariens.', ar: 'بذور معتمدة خالية من البكتيريا، الدورة الزراعية، ومكافحة بيولوجية ضد العناكب.' },
-                economic: { fr: 'Le Maroc est l’un des principaux fournisseurs du marché européen durant la saison hivernale.', ar: 'يعد المغرب من أهم مزودي السوق الأوروبية بالفاصوليا الخضراء خلال فصل الشتاء.' }
-            },
-            {
-                id: 'melon_pasteque',
-                category: 'maraichage',
-                icon: '🍉',
-                badgeColor: 'bg-pink-100 text-pink-800 border-pink-200',
-                scientific: 'Cucumis melo L. / Citrullus lanatus',
-                family: { fr: 'Cucurbitaceae', ar: 'القرعية (Cucurbitaceae)' },
-                name: { fr: 'Melon Charentais & Pastèque', ar: 'الشمام (البطيخ الأصفر) والبطيخ الأحمر (الدلاح)' },
-                regions: { fr: ['Marrakech-Safi (Chichaoua, Kelaât Sraghna)', 'Souss-Massa', 'Drâa-Tafilalet (Zagora)', 'Dakhla'], ar: ['مراكش-آسفي (شيشاوة، قلعة السراغنة)', 'سوس ماسة', 'درعة-تافيلالت (زاكورة)', 'الداخلة'] },
-                summary: {
-                    fr: 'Cultures de printemps et d’été emblématiques, réputées pour leur précocité (Zagora, Dakhla, Souss) et leur taux de sucre élevé grâce à l’ensoleillement marocain.',
-                    ar: 'محاصيل ربيعية وصيفية شهيرة، تشتهر بتبكيرها (زاكورة، الداخلة، سوس) ونسبة حلاوتها العالية بفضل سطوع الشمس في المغرب.'
-                },
-                soil: { fr: 'Profond, sablo-limoneux à argilo-limoneux léger, bien drainé, pH 6,5 – 7,5.', ar: 'عميقة، رملية طميية إلى طينية خفيفة جيدة الصرف، pH 6.5 – 7.5.' },
-                climate: { fr: 'Chaud et ensoleillé (25–32°C le jour) ; sensibilité au froid en début de cycle (utilisation de chenilles/paillage plastique).', ar: 'حار ومشمس (25–32°م نهاراً)؛ حساس للبرودة في بداية الدورة (استخدام الأنفاق البلاستيكية).' },
-                ec: { fr: 'Tolérance moyenne : EC < 2,5 mS/cm.', ar: 'تحمل متوسط للملوحة: EC أقل من 2.5 mS/cm.' },
-                irrigation: { fr: 'Goutte-à-goutte (4 000 – 5 500 m³/ha), réduction progressive avant récolte pour concentrer les sucres.', ar: 'ري بالتنقيط (4000 – 5500 م³/هكتار)، مع تقليص الري تدريجياً قبل الجني لتركيز السكريات.' },
-                fertilization: { fr: 'Dominante Potassium et Magnésium dès la nouaison pour le taux de Brix et la fermeté de la chair.', ar: 'هيمنة البوتاسيوم والمغنيسيوم منذ العقد لرفع نسبة السكر وصلابة اللب.' },
-                varieties: { fr: 'Melon Charentais (brodé et lisse), Galia, Jaune Canari ; Pastèque type Crimson Sweet, Dumara, sans pépins.', ar: 'شمام شارونتي، غاليا، الأصفر الكناري؛ البطيخ الأحمر كريمسون سويت، دومارا، وبدون بذور.' },
-                calendar: { fr: 'Plantation : Décembre-Mars | Récolte : Mars à Juillet selon les bassins.', ar: 'الغرس: دجنبر-مارس | الجني: مارس إلى يوليوز حسب الأحواض.' },
-                yield: { fr: '30 à 45 T/ha en melon ; 50 à 75 T/ha en pastèque greffée.', ar: '30 إلى 45 طن/هكتار في الشمام؛ 50 إلى 75 طن/هكتار في البطيخ الأحمر المطعم.' },
-                pests: { fr: 'Pucerons (Aphis gossypii), Oïdium, Fusariose vasculaire, Acariens.', ar: 'المن (Aphis gossypii)، البياض الدقيقي، الذبول الفيوزاري، العناكب.' },
-                control: { fr: 'Greffage sur hybrides interspécifiques de courge (résistance Fusarium), ruches d’abeilles pour la pollinisation.', ar: 'التطعيم على أصول القرع الهجينة (مقاومة الفيوزاريوم)، وخلايا النحل للتلقيح.' },
-                economic: { fr: 'Créneau d’exportation très lucratif au printemps (Avril-Mai) avant l’arrivée de la production européenne.', ar: 'نافذة تصديرية مربحة جداً في الربيع (أبريل-ماي) قبل دخول الإنتاج الأوروبي.' }
-            },
-
-            // --- 3. GRANDES CULTURES ---
-            {
-                id: 'ble',
-                category: 'grandes_cultures',
-                icon: '🌾',
-                badgeColor: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-                scientific: 'Triticum aestivum L. / Triticum durum',
-                family: { fr: 'Poaceae', ar: 'النجيلية (Poaceae)' },
-                name: { fr: 'Blé Tendre & Blé Dur', ar: 'القمح اللين والقمح الصلب' },
-                regions: { fr: ['Fès-Meknès (Saïss)', 'Gharb', 'Chaouia-Ouardigha', 'Tadla', 'Doukkala'], ar: ['فاس-مكناس (سايس)', 'الغرب', 'الشاوية-ورديغة', 'تادلة', 'دكالة'] },
-                summary: {
-                    fr: 'Cultures céréalières stratégiques occupant la majorité de la Surface Agricole Utile (SAU) au Maroc, essentielles pour la sécurité alimentaire nationale.',
-                    ar: 'محاصيل حبوب استراتيجية تشغل النسبة الأكبر من المساحة الفلاحية الصالحة للزراعة في المغرب، وأساسية للأمن الغذائي الوطني.'
-                },
-                soil: { fr: 'Profonde, argilo-limoneuse ("Tirs" et "Hamri"), bonne réserve utile en eau, pH 6,5 – 8,0.', ar: 'عميقة، طينية طميية ("التيرس" و"الحمري")، ذات قدرة عالية على الاحتفاظ بالماء، pH 6.5 – 8.0.' },
-                climate: { fr: 'Méditerranéen tempéré ; besoins hydriques critiques au tallage, à la montaison et au remplissage du grain.', ar: 'متوسطي معتدل؛ احتياجات مائية حرجة في مراحل التفريع، الاستطالة، وامتلاء الحبوب.' },
-                ec: { fr: 'Tolérance modérée : EC < 4,0 mS/cm (blé dur légèrement plus sensible que le blé tendre).', ar: 'تحمل متوسط للملوحة: EC أقل من 4.0 mS/cm.' },
-                irrigation: { fr: 'Majoritairement en Bour, mais irrigation d’appoint (aspersion/pivot) fortement recommandée en années sèches.', ar: 'زراعة بورية في الغالب، لكن الري التكميلي (بالرش/المحوري) موصى به بشدة في السنوات الجافة.' },
-                fertilization: { fr: 'Engrais de fond P-K au semis + fractionnement de l’Azote (semis, début tallage, montaison) + Soufre.', ar: 'تسميد أساسي P-K عند البذر + تجزيء الآزوت (البذر، بداية التفريع، الاستطالة) + الكبريت.' },
-                varieties: { fr: 'Blé tendre : Faiza, Bandera, Arrehane ; Blé dur : Karim, Marzak, Faraj, Nachit (créations INRA).', ar: 'القمح اللين: فايزة، بانديرا، الريحان؛ القمح الصلب: كريم، مرزاق، فرج، نشيط.' },
-                calendar: { fr: 'Semis : Novembre-Décembre | Récolte : Mai à Juin.', ar: 'البذر: نونبر-دجنبر | الحصاد: ماي إلى يونيو.' },
-                yield: { fr: '15 à 25 Qx/ha en Bour favorable ; 45 à 65 Qx/ha en irrigué intensif.', ar: '15 إلى 25 قنطار/هكتار في البوري الجيد؛ 45 إلى 65 قنطار/هكتار في المسقي المكثف.' },
-                pests: { fr: 'Cécidomyie (Mouche de Hesse), Rouille jaune et brune, Septoriose, Adventices (folle avoine, brome).', ar: 'ذبابة هس (Cecidomyie)، الصدأ الأصفر والبني، التبقع السبتوري، والأعشاب الضارة.' },
-                control: { fr: 'Semences certifiées traitées, variétés résistantes à la cécidomyie, désherbage précoce et fongicides foliaires raisonnés.', ar: 'بذور مختارة ومعالجة، أصناف مقاومة لذبابة هس، مكافحة مبكرة للأعشاب الضارة ومبيدات فطرية معقلنة.' },
-                economic: { fr: 'Subventionnée par l’État (semences sélectionnées, engrais et assurances climatiques) avec promotion du semis direct.', ar: 'مدعومة من طرف الدولة (البذور المختارة، الأسمدة والتأمين المناخي) مع تشجيع تقنية الزرع المباشر.' }
-            },
-            {
-                id: 'orge',
-                category: 'grandes_cultures',
-                icon: '🌿',
-                badgeColor: 'bg-amber-100 text-amber-800 border-amber-200',
-                scientific: 'Hordeum vulgare L.',
-                family: { fr: 'Poaceae', ar: 'النجيلية (Poaceae)' },
-                name: { fr: 'Orge (Fourragère & Brassicole)', ar: 'الشعير (العلفي والصناعي)' },
-                regions: { fr: ['Marrakech-Safi (Rehamna, Abda)', 'Oriental', 'Chaouia', 'Zones semi-arides'], ar: ['مراكش-آسفي (الرحامنة، عبدة)', 'الشرق', 'الشاوية', 'المناطق شبه الجافة'] },
-                summary: {
-                    fr: 'Céréale la plus rustique et la plus tolérante à la sécheresse au Maroc, jouant un rôle vital dans l’alimentation du cheptel (grain et paille) et la consommation humaine.',
-                    ar: 'أكثر الحبوب تحملاً للجفاف والظروف القاسية في المغرب، يلعب دوراً حيوياً في تغذية الماشية (حبوب وتبن) والاستهلاك البشري.'
-                },
-                soil: { fr: 'S’adapte aux sols superficiels, caillouteux et légèrement salins (pH 6,5 – 8,3).', ar: 'يتأقلم مع التربة السطحية والحصوية والملحية قليلاً (pH 6.5 – 8.3).' },
-                climate: { fr: 'Très bonne résistance au stress hydrique et thermique grâce à son cycle court.', ar: 'مقاومة عالية للإجهاد المائي والحراري بفضل قصر دورته الزراعية.' },
-                ec: { fr: 'Céréale la plus tolérante à la salinité (jusqu’à 6,0 mS/cm).', ar: 'أكثر الحبوب تحملاً للملوحة (تصل إلى 6.0 mS/cm).' },
-                irrigation: { fr: 'Conduite quasi exclusivement en pluvial (Bour), valorise efficacement les pluies automnales.', ar: 'يُزرع بشكل شبه حصري في المناطق البورية، ويثمن بفعالية الأمطار الخريفية.' },
-                fertilization: { fr: 'Fumure modérée N-P-K adaptée au potentiel pluviométrique de la zone.', ar: 'تسميد معتدل N-P-K يتناسب مع التساقطات المطرية بالمنطقة.' },
-                varieties: { fr: 'Arig 8, Tamellalt, Amira, Chifaa (orge nue), Adrar.', ar: 'أريغ 8، تملالت، أميرة، شفاء (شعير عارٍ)، أدرار.' },
-                calendar: { fr: 'Semis : Octobre-Novembre | Récolte : Avril à Mai (plus précoce que le blé).', ar: 'البذر: أكتوبر-نونبر | الحصاد: أبريل إلى ماي (أبكر من القمح).' },
-                yield: { fr: '10 à 20 Qx/ha en zones arides/semi-arides ; jusqu’à 35 Qx/ha en zones favorables.', ar: '10 إلى 20 قنطار/هكتار في المناطق الجافة؛ وحتى 35 قنطار/هكتار في المناطق الملائمة.' },
-                pests: { fr: 'Helminthosporiose, Rhynchosporiose, Charbon nu, Pucerons.', ar: 'التبقع الشبكي، التبقع الرينكوسبوري، التفحم السائب، المن.' },
-                control: { fr: 'Traitement des semences, rotation avec les légumineuses alimentaires (fève, pois chiche).', ar: 'معالجة البذور، والتناوب الزراعي مع القطاني الغذائية (الفول، الحمص).' },
-                economic: { fr: 'Indispensable à l’équilibre de l’élevage ovin et bovin au Maroc, notamment via les programmes d’orge subventionnée.', ar: 'ضروري لتوازن تربية الأغنام والأبقار في المغرب، خاصة عبر برامج الشعير المدعم.' }
-            },
-            {
-                id: 'betterave_sucre',
-                category: 'grandes_cultures',
-                icon: '🌱',
-                badgeColor: 'bg-purple-100 text-purple-800 border-purple-200',
-                scientific: 'Beta vulgaris subsp. vulgaris',
-                family: { fr: 'Amaranthaceae', ar: 'القطيفية (Amaranthaceae)' },
-                name: { fr: 'Betterave à Sucre', ar: 'الشمندر السكري' },
-                regions: { fr: ['Doukkala (Sidi Bennour)', 'Tadla (Béni Mellal)', 'Gharb', 'Moulouya (Berkane)'], ar: ['دكالة (سيدي بنور)', 'تادلة (بني ملال)', 'الغرب', 'ملوية (بركان)'] },
-                summary: {
-                    fr: 'Culture industrielle majeure assurant l’approvisionnement des sucreries marocaines, bénéficiant d’un encadrement technique complet (agrégation agricole).',
-                    ar: 'زراعة صناعية كبرى تؤمن تزويد معامل السكر المغربية، وتستفيد من تأطير تقني شامل في إطار التجميع الفلاحي.'
-                },
-                soil: { fr: 'Profonde, meuble, sans semelle de labour pour permettre le développement pivotant de la racine (pH 6,8 – 7,8).', ar: 'عميقة، مفككة، خالية من الطبقة الصماء للسماح بنمو الجذر الوتدي (pH 6.8 – 7.8).' },
-                climate: { fr: 'Tempéré ; les nuits fraîches de printemps favorisent l’accumulation du saccharose (richesse en sucre).', ar: 'معتدل؛ الليالي الباردة في الربيع تعزز تراكم السكروز (نسبة الحلاوة).' },
-                ec: { fr: 'Bonne tolérance une fois levée (jusqu’à 4,5 mS/cm), sensible au stade germination.', ar: 'تحمل جيد بعد الإنبات (حتى 4.5 mS/cm)، وحساسية في مرحلة الإنبات.' },
-                irrigation: { fr: 'Goutte-à-goutte (en forte expansion) ou aspersion (5 000 – 6 500 m³/ha) avec arrêt 3 semaines avant arrachage.', ar: 'الري بالتنقيط (في توسع كبير) أو بالرش (5000 – 6500 م³/هكتار) مع التوقف 3 أسابيع قبل القلع.' },
-                fertilization: { fr: 'Équilibre N-P-K strict : excès d’azote tardif réduit la richesse en sucre ; apport indispensable de Bore (anti-pourriture du cœur).', ar: 'توازن صارم لـ N-P-K: الإفراط المتأخر في الآزوت يخفض نسبة السكر؛ إضافة البورون ضرورية ضد عفن القلب.' },
-                varieties: { fr: 'Semences monogermes enrobées (variétés tolérantes à la rhizomanie et à la cercosporiose).', ar: 'بذور وحيدة الجنين مغلفة (أصناف مقاومة للريزومانيا والتبقع السركسبوري).' },
-                calendar: { fr: 'Semis : Octobre-Novembre | Arrachage : Mai à Juillet.', ar: 'البذر: أكتوبر-نونبر | القلع: ماي إلى يوليوز.' },
-                yield: { fr: '65 à 95 tonnes/ha avec une richesse saccharine moyenne de 17% à 19%.', ar: '65 إلى 95 طن/هكتار بنسبة حلاوة متوسطة تتراوح بين 17% و19%.' },
-                pests: { fr: 'Casside de la betterave, Noctuelles défoliatrices, Cercosporiose, Oïdium, Nématodes.', ar: 'خنفساء الشمندر (Casside)، الديدان القارضة، التبقع السركسبوري، البياض الدقيقي، النيماتودا.' },
-                control: { fr: 'Semis de précision, désherbage chimique sélectif précoce, surveillance des seuils d’intervention contre la casside.', ar: 'البذر الدقيق، المكافحة الكيميائية الانتقائية المبكرة للأعشاب، ومراقبة عتبات التدخل ضد الآفات.' },
-                economic: { fr: 'Modèle réussi d’intégration agro-industrielle au Maroc, améliorant la structure des sols pour les céréales suivantes.', ar: 'نموذج ناجح للتكامل الفلاحي-الصناعي في المغرب، ويحسن بنية التربة لزراعة الحبوب الموالية.' }
-            },
-
-            // --- 4. PLANTES AROMATIQUES & MÉDICINALES (PAM) ---
-            {
-                id: 'rose_damas',
-                category: 'pam',
-                icon: '🌹',
-                badgeColor: 'bg-pink-100 text-pink-800 border-pink-200',
-                scientific: 'Rosa × damascena Mill.',
-                family: { fr: 'Rosaceae', ar: 'الوردية (Rosaceae)' },
-                name: { fr: 'Rose de Damas (Rose à parfum)', ar: 'الورد الدمشقي (الورد العطري)' },
-                regions: { fr: ['Vallée du Dadès & M’Goun (Kelaât M’Gouna - Tinghir)'], ar: ['وادي دادس ومكون (قلعة مكونة - تنغير)'] },
-                summary: {
-                    fr: 'Trésor patrimonial et économique de la vallée de Kelaât M’Gouna (labellisée AOP), cultivée en haies bordant les parcelles irriguées pour la distillation d’eau de rose et d’huile essentielle.',
-                    ar: 'كنز تراثي واقتصادي لوادي قلعة مكونة (حاصل على تسمية المنشأ المحمية AOP)، يُزرع كسياج حول الحقول المسقية لتقطير ماء الورد والزيت العطري.'
-                },
-                soil: { fr: 'Alluviale, limono-sableuse, profonde et bien drainée, pH 6,5 – 7,8.', ar: 'غرينية، طميية رملية، عميقة وجيدة الصرف، pH 6.5 – 7.8.' },
-                climate: { fr: 'Semi-aride d’altitude (1 300 – 1 600 m) avec nuits fraîches favorisant la richesse en composés aromatiques (citronellol, géraniol).', ar: 'شبه جاف جبلي (1300 – 1600 م) مع ليالٍ باردة تعزز تركيز المركبات العطرية.' },
-                ec: { fr: 'Sensible à la salinité : EC < 1,5 mS/cm.', ar: 'حساس للملوحة: EC أقل من 1.5 mS/cm.' },
-                irrigation: { fr: 'Gravitaire traditionnel (seguias) ou goutte-à-goutte modernisé au printemps.', ar: 'ري تقليدي بالسواقي أو بالتنقيط العصري خلال فصل الربيع.' },
-                fertilization: { fr: 'Fumier ovin/bovin bien décomposé en hiver (agriculture biologique dominante) + Phosphore/Potassium naturels.', ar: 'سماد عضوي متحلل شتاءً (الزراعة البيولوجية هي السائدة) + فوسفور وبوتاسيوم طبيعي.' },
-                varieties: { fr: 'Population locale de Rosa damascena adaptée au terroir du Dadès-M’Goun.', ar: 'السلالة المحلية من الورد الدمشقي المتأقلمة مع تربة ومناخ دادس-مكون.' },
-                calendar: { fr: 'Taille : Janvier-Février | Récolte manuelle à l’aube : Avril à Mai.', ar: 'التقليم: يناير-فبراير | الجني اليدوي عند الفجر: أبريل إلى ماي.' },
-                yield: { fr: '3 000 à 4 500 kg de fleurs fraîches/ha (environ 3,5 à 4 tonnes de fleurs pour 1 kg d’huile essentielle).', ar: '3000 إلى 4500 كلغ من الأزهار الطازجة/هكتار (حوالي 3.5 إلى 4 أطنان لإنتاج 1 كلغ من الزيت العطري).' },
-                pests: { fr: 'Puceron vert du rosier, Oïdium, Rouille, Cétoine velue.', ar: 'المن الأخضر، البياض الدقيقي، الصدأ، خنفساء الأزهار.' },
-                control: { fr: 'Taille d’aération hivernale, savon noir/huiles essentielles, conduite biologique certifiée.', ar: 'التقليم الشتوي للتهوية، الصابون الأسود والزيوت الطبيعية، واعتماد الزراعة البيولوجية.' },
-                economic: { fr: 'Forte demande de l’industrie cosmétique et de la parfumerie fine internationale (eau florale, concrète et absolue de rose).', ar: 'طلب عالمي مرتفع من صناعة مستحضرات التجميل والعطور الفاخرة (ماء الورد، خلاصة الورد).' }
-            },
-            {
-                id: 'safran',
-                category: 'pam',
-                icon: '🪻',
-                badgeColor: 'bg-purple-100 text-purple-800 border-purple-200',
-                scientific: 'Crocus sativus L.',
-                family: { fr: 'Iridaceae', ar: 'السوسنية (Iridaceae)' },
-                name: { fr: 'Safran (Or Rouge de Taliouine)', ar: 'الزعفران (الذهب الأحمر لتالوين)' },
-                regions: { fr: ['Taliouine (Taroudant)', 'Taznakht (Ouarzazate)', 'Anti-Atlas'], ar: ['تالوين (تارودانت)', 'تازناخت (ورزازات)', 'الأطلس الصغير'] },
-                summary: {
-                    fr: 'Épice la plus précieuse au monde, cultivée en altitude dans l’Anti-Atlas (AOP Safran de Taliouine). Réputée pour sa teneur exceptionnelle en crocine, picrocrocine et safranal.',
-                    ar: 'أغلى توابل العالم، يُزرع في مرتفعات الأطلس الصغير (تسمية المنشأ المحمية زعفران تالوين). يشتهر بتركيزه الاستثنائي من الكروسين والسافرانال.'
-                },
-                soil: { fr: 'Meuble, limono-sableux, parfaitement drainé pour éviter la pourriture des cormes, pH 6,8 – 7,8.', ar: 'مفككة، طميية رملية، جيدة الصرف تماماً لتفادي تعفن البصيلات، pH 6.8 – 7.8.' },
-                climate: { fr: 'Montagnard semi-aride (1 200 – 1 800 m), été sec et chaud (dormance), automne frais déclenchant la floraison.', ar: 'جبلي شبه جاف (1200 – 1800 م)، صيف جاف وحار (فترة السكون)، وخريف بارد يحفز الإزهار.' },
-                ec: { fr: 'Sensible à la salinité : EC < 1,5 mS/cm.', ar: 'حساس للملوحة: EC أقل من 1.5 mS/cm.' },
-                irrigation: { fr: 'Très économe en eau (2 500 – 3 500 m³/ha) : irrigations légères de Septembre à Avril, arrêt total en été.', ar: 'مقتصد جداً في الماء (2500 – 3500 م³/هكتار): سقي خفيف من شتنبر إلى أبريل، وتوقف تام صيفاً.' },
-                fertilization: { fr: 'Compost ou fumier bien mûr avant plantation des cormes ; culture majoritairement biologique.', ar: 'سماد عضوي متحلل جيداً قبل غرس البصيلات؛ زراعة بيولوجية في الغالب.' },
-                varieties: { fr: 'Écotype local Crocus sativus de Taliouine-Taznakht.', ar: 'السلالة المحلية لزعفران تالوين-تازناخت.' },
-                calendar: { fr: 'Plantation des cormes : Juillet-Août | Récolte des fleurs et émondage : Octobre-Novembre.', ar: 'غرس البصيلات: يوليوز-غشت | جني الأزهار وتنقية المياسم: أكتوبر-نونبر.' },
-                yield: { fr: '3 à 6 kg de stigmates secs/ha (environ 150 000 fleurs pour 1 kg de safran sec).', ar: '3 إلى 6 كلغ من الزعفران المجفف/هكتار (حوالي 150 ألف زهرة لإنتاج 1 كلغ مجفف).' },
-                pests: { fr: 'Pourriture des cormes (Fusarium, Rhizoctonia), Rongeurs (campagnols), Acariens des bulbes.', ar: 'تعفن البصيلات (الفيوزاريوم)، القوارض، وعناكب الأبصال.' },
-                control: { fr: 'Tri sanitaire rigoureux des cormes, rotation de 4 à 5 ans, paillage et clôture anti-rongeurs.', ar: 'فرز صحي دقيق للبصيلات، دورة زراعية كل 4 إلى 5 سنوات، وحماية ضد القوارض.' },
-                economic: { fr: 'Le Maroc est l’un des principaux producteurs mondiaux de safran de haute qualité, pilier de l’économie solidaire et des coopératives féminines.', ar: 'المغرب من كبار منتجي الزعفران عالي الجودة عالمياً، وركيزة للاقتصاد التضامني والتعاونيات النسائية.' }
-            },
-            {
-                id: 'menthe_nanah',
-                category: 'pam',
-                icon: '🍃',
-                badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-                scientific: 'Mentha spicata L. (var. viridis)',
-                family: { fr: 'Lamiaceae', ar: 'الشفوية (Lamiaceae)' },
-                name: { fr: 'Menthe Marocaine (Nanah)', ar: 'النعناع المغربي (النعناع الحر)' },
-                regions: { fr: ['Settat (El Borouj)', 'Marrakech-Safi', 'Fès-Meknès', 'Tiznit', 'Benslimane'], ar: ['سطات (البروج)', 'مراكش-آسفي', 'فاس-مكناس', 'تيزنيت', 'بنسليمان'] },
-                summary: {
-                    fr: 'Plante aromatique emblématique de la culture marocaine, cultivée toute l’année pour le marché frais national, la déshydratation et l’exportation.',
-                    ar: 'نبتة عطرية رمز للثقافة المغربية، تُزرع على مدار السنة للسوق الطازج الوطني، التجفيف والتصدير.'
-                },
-                soil: { fr: 'Riche, fraîche, limono-sableuse, bien drainée, pH 6,0 – 7,5.', ar: 'غنية، رطبة، طميية رملية جيدة الصرف، pH 6.0 – 7.5.' },
-                climate: { fr: 'Tempéré à chaud ; pousse très rapidement sous fort ensoleillement avec irrigation régulière.', ar: 'معتدل إلى حار؛ ينمو بسرعة كبيرة تحت أشعة الشمس مع ري منتظم.' },
-                ec: { fr: 'Modérément tolérante : EC < 2,0 mS/cm.', ar: 'متوسط التحمل للملوحة: EC أقل من 2.0 mS/cm.' },
-                irrigation: { fr: 'Besoins hydriques fréquents : goutte-à-goutte ou micro-aspersion (6 000 – 8 000 m³/ha/an).', ar: 'احتياجات مائية متكررة: تنقيط أو رش دقيق (6000 – 8000 م³/هكتار/سنة).' },
-                fertilization: { fr: 'Dominante azotée après chaque coupe pour stimuler la repousse foliaire + Potassium pour l’arôme (carvone).', ar: 'هيمنة الآزوت بعد كل حشة لتحفيز النمو الورقي + البوتاسيوم لتعزيز الرائحة العطرية.' },
-                varieties: { fr: 'Menthe Nanah d’El Borouj, Menthe de Meknès, Menthe poivrée (Mentha × piperita) pour distillation.', ar: 'نعناع البروج، نعناع مكناس، والنعناع الفلفلي للتقطير.' },
-                calendar: { fr: 'Plantation de stolons : Automne ou Printemps | Coupes : 5 à 7 coupes par an.', ar: 'غرس الفسائل: الخريف أو الربيع | الحش: 5 إلى 7 حشات في السنة.' },
-                yield: { fr: '25 à 40 tonnes/ha/an de matière fraîche.', ar: '25 إلى 40 طن/هكتار/سنة من المادة الطازجة.' },
-                pests: { fr: 'Rouille de la menthe (Puccinia menthae), Altises, Noctuelles, Pucerons, Cuscute.', ar: 'صدأ النعناع، البرغوث، الديدان القارضة، المن، والحامول (الكسكوت).' },
-                control: { fr: 'Utilisation de stolons sains certifiés, fauche rase sanitaire, lutte biologique et respect strict des DAR.', ar: 'استخدام شتلات سليمة ومعتمدة، الحش الصحي، المكافحة البيولوجية والاحترام الصارم لفترة ما قبل الجني.' },
-                economic: { fr: 'Marché intérieur colossal et potentiel croissant en menthe séchée certifiée Bio pour les infusettes internationales.', ar: 'سوق داخلي ضخم وإمكانات متنامية في النعناع المجفف العضوي الموجه لشركات الشاي والأعشاب العالمية.' }
-            },
-            {
-                id: 'romarin',
-                category: 'pam',
-                icon: '🌿',
-                badgeColor: 'bg-teal-100 text-teal-800 border-teal-200',
-                scientific: 'Salvia rosmarinus (Rosmarinus officinalis)',
-                family: { fr: 'Lamiaceae', ar: 'الشفوية (Lamiaceae)' },
-                name: { fr: 'Romarin (Azir)', ar: 'إكليل الجبل (أزير)' },
-                regions: { fr: ['Oriental (Jerada, Taourirt, Figuig)', 'Moyen Atlas (Boulemane, Taza)', 'Haut Atlas'], ar: ['الشرق (جرادة، تاوريرت، فكيك)', 'الأطلس المتوسط (بولمان، تازة)', 'الأطلس الكبير'] },
-                summary: {
-                    fr: 'Le Maroc est l’un des leaders mondiaux de l’exportation de romarin (feuilles séchées et huile essentielle à cinéole/camphre), issu à la fois de peuplements spontanés gérés et de cultures.',
-                    ar: 'يعد المغرب من رواد العالم في تصدير إكليل الجبل (أوراق مجففة وزيت عطري)، سواء من المراعي الطبيعية المنظمة أو الزراعات العصرية.'
-                },
-                soil: { fr: 'Très rustique, sols calcaires, secs, caillouteux et bien drainés (pH 6,5 – 8,2).', ar: 'شديد التحمل، تربة كلسية، جافة، حصوية وجيدة الصرف (pH 6.5 – 8.2).' },
-                climate: { fr: 'Méditerranéen aride à semi-aride, très résistant à la sécheresse et au vent.', ar: 'متوسطي جاف إلى شبه جاف، شديد المقاومة للجفاف والرياح.' },
-                ec: { fr: 'Bonne tolérance : EC jusqu’à 3,0 mS/cm.', ar: 'تحمل جيد للملوحة: EC حتى 3.0 mS/cm.' },
-                irrigation: { fr: 'Très faible : 1 500 – 2 500 m³/ha/an en culture irriguée pour doubler le nombre de coupes.', ar: 'منخفض جداً: 1500 – 2500 م³/هكتار/سنة في الزراعة المسقية لمضاعفة عدد الحشات.' },
-                fertilization: { fr: 'Peu exigeant ; apport léger d’azote et de phosphore après la coupe de printemps.', ar: 'قليل المتطلبات؛ إضافة خفيفة للآزوت والفوسفور بعد حشة الربيع.' },
-                varieties: { fr: 'Chémotypes marocains riches en 1,8-cinéole ou camphre/verbénone.', ar: 'أنماط كيميائية مغربية غنية بالسينيول أو الكافور.' },
-                calendar: { fr: 'Plantation de boutures : Automne-Printemps | Récolte : Printemps et Automne.', ar: 'غرس العقل: الخريف-الربيع | الجني: الربيع والخريف.' },
-                yield: { fr: '4 à 8 tonnes/ha/an de feuilles sèches en culture conduite.', ar: '4 إلى 8 طن/هكتار/سنة من الأوراق المجففة في الزراعة المنظمة.' },
-                pests: { fr: 'Chrysomèle du romarin, Cicadelles, Oïdium en conditions trop humides.', ar: 'خنفساء إكليل الجبل، نطاطات الأوراق، البياض الدقيقي في الرطوبة العالية.' },
-                control: { fr: 'Espacement suffisant des plants, taille mécanique nette, zéro pesticide (certification Bio).', ar: 'مسافات غرس كافية، قص ميكانيكي نظيف، وبدون مبيدات (شهادة الزراعة العضوية).' },
-                economic: { fr: 'Produit phare des exportations de PAM marocaines vers les États-Unis et l’Europe (agroalimentaire, antioxydants naturels, cosmétique).', ar: 'منتج رائد في صادرات النباتات العطرية المغربية نحو أمريكا وأوروبا (مضادات الأكسدة الطبيعية ومستحضرات التجميل).' }
-            },
-            {
-                id: 'verveine',
-                category: 'pam',
-                icon: '🌱',
-                badgeColor: 'bg-lime-100 text-lime-800 border-lime-200',
-                scientific: 'Aloysia citrodora Palau',
-                family: { fr: 'Verbenaceae', ar: 'اللويزية (Verbenaceae)' },
-                name: { fr: 'Verveine Odorante (Louiza)', ar: 'اللويزة العطرية' },
-                regions: { fr: ['Marrakech-Safi (Haouz, Chichaoua)', 'Souss-Massa (Taroudant)', 'Béni Mellal'], ar: ['مراكش-آسفي (الحوز، شيشاوة)', 'سوس ماسة (تارودانت)', 'بني ملال'] },
-                summary: {
-                    fr: 'Arbuste aromatique vivace très cultivé dans la région de Marrakech pour ses feuilles riches en citral, utilisées en infusion et en herboristerie.',
-                    ar: 'شجيرة عطرية معمرة تُزرع بكثرة في جهة مراكش لأوراقها الغنية بالسيترال، وتُستخدم في المشروبات العشبية والطب الطبيعي.'
-                },
-                soil: { fr: 'Limono-sableuse, profonde, fertile et bien drainée, pH 6,2 – 7,5.', ar: 'طميية رملية، عميقة، خصبة وجيدة الصرف، pH 6.2 – 7.5.' },
-                climate: { fr: 'Chaud et ensoleillé ; perd ses feuilles en hiver en cas de froid, repart vigoureusement au printemps.', ar: 'حار ومشمس؛ تتساقط أوراقها شتاءً عند البرودة وتنمو بقوة في الربيع.' },
-                ec: { fr: 'Sensibilité modérée : EC < 2,0 mS/cm.', ar: 'حساسية متوسطة للملوحة: EC أقل من 2.0 mS/cm.' },
-                irrigation: { fr: 'Goutte-à-goutte régulier (4 500 – 6 000 m³/ha/an) pour maintenir des feuilles tendres et vertes.', ar: 'ري بالتنقيط منتظم (4500 – 6000 م³/هكتار/سنة) للحفاظ على أوراق طرية وخضراء.' },
-                fertilization: { fr: 'Fumure organique annuelle + fertigation N-P-K équilibrée après chaque récolte.', ar: 'تسميد عضوي سنوي + تسميد متوازن N-P-K بعد كل حشة.' },
-                varieties: { fr: 'Clones sélectionnés à fort rendement foliaire et haute teneur en citral.', ar: 'سلالات منتقاة ذات مردودية ورقية عالية ونسبة مرتفعة من السيترال.' },
-                calendar: { fr: 'Plantation : Février-Avril | Récoltes : 3 à 4 coupes entre Mai et Novembre.', ar: 'الغرس: فبراير-أبريل | الجني: 3 إلى 4 حشات بين ماي ونونبر.' },
-                yield: { fr: '3,5 à 5,5 tonnes/ha/an de feuilles séchées à l’ombre.', ar: '3.5 إلى 5.5 طن/هكتار/سنة من الأوراق المجففة في الظل.' },
-                pests: { fr: 'Acariens tétranyques (en été chaud), Aleurodes, Pucerons.', ar: 'العناكب الحمراء (في الصيف الحار)، الذبابة البيضاء، المن.' },
-                control: { fr: 'Brumisation/gestion de l’humidité, lâchers d’acariens prédateurs, séchage rapide à l’abri du soleil pour préserver la couleur verte.', ar: 'إدارة الرطوبة، إطلاق المفترسات الحيوية، والتجفيف السريع في الظل للحفاظ على اللون الأخضر.' },
-                economic: { fr: 'Excellente rentabilité pour les exploitations de taille moyenne avec séchoirs solaires modernes.', ar: 'مردودية ممتازة للضيعات المتوسطة المجهزة بمجففات شمسية عصرية.' }
-            },
-            {
-                id: 'thym_origan',
-                category: 'pam',
-                icon: '🌿',
-                badgeColor: 'bg-green-100 text-green-800 border-green-200',
-                scientific: 'Thymus satureioides / Origanum compactum',
-                family: { fr: 'Lamiaceae', ar: 'الشفوية (Lamiaceae)' },
-                name: { fr: 'Thym & Origan du Maroc (Zaâtar)', ar: 'الزعتر المغربي' },
-                regions: { fr: ['Haut Atlas & Anti-Atlas', 'Rif (Chefchaouen, Taounate)', 'Moyen Atlas', 'Souss'], ar: ['الأطلس الكبير والصغير', 'الريف (شفشاون، تاونات)', 'الأطلس المتوسط', 'سوس'] },
-                summary: {
-                    fr: 'Espèces endémiques de haute valeur (Origanum compactum et Thymus satureioides), de plus en plus domestiquées en culture biologique pour préserver la biodiversité sauvage.',
-                    ar: 'أنواع مستوطنة عالية القيمة (الزعتر المكثف والزعيترة)، يتم استزراعها بشكل متزايد في ضيعات بيولوجية للحفاظ على التنوع البيولوجي الطبيعي.'
-                },
-                soil: { fr: 'Légère, caillouteuse, bien drainée, pH 6,5 – 8,0.', ar: 'خفيفة، حصوية، جيدة الصرف، pH 6.5 – 8.0.' },
-                climate: { fr: 'Méditerranéen à montagnard sec ; l’ensoleillement favorise la biosynthèse de carvacrol et thymol.', ar: 'متوسطي إلى جبلي جاف؛ سطوع الشمس يعزز إنتاج الكارفاكرول والثيمول.' },
-                ec: { fr: 'Bonne tolérance : EC < 2,5 mS/cm.', ar: 'تحمل جيد للملوحة: EC أقل من 2.5 mS/cm.' },
-                irrigation: { fr: 'Goutte-à-goutte léger (2 000 – 3 000 m³/ha/an) surtout la première année d’installation.', ar: 'ري بالتنقيط خفيف (2000 – 3000 م³/هكتار/سنة) خاصة في السنة الأولى من الغرس.' },
-                fertilization: { fr: 'Compost végétal/animal en automne ; éviter l’excès d’azote qui dilue les huiles essentielles.', ar: 'سماد عضوي في الخريف؛ تجنب الإفراط في الآزوت لأنه يقلل من تركيز الزيوت الأساسية.' },
-                varieties: { fr: 'Origanum compactum (riche en carvacrol), Thymus satureioides (riche en bornéol), Thymus zygis.', ar: 'الزعتر المكثف (غني بالكارفاكرول)، الزعيترة (غنية بالبورنيول).' },
-                calendar: { fr: 'Plantation : Automne ou début Printemps | Récolte : Début floraison (Mai-Juillet).', ar: 'الغرس: الخريف أو بداية الربيع | الجني: بداية الإزهار (ماي-يوليوز).' },
-                yield: { fr: '2,5 à 4,5 tonnes/ha/an de matière sèche (rendement huile essentielle : 1,5% à 3%).', ar: '2.5 إلى 4.5 طن/هكتار/سنة من المادة الجافة (مردود الزيت العطري: 1.5% إلى 3%).' },
-                pests: { fr: 'Très rustique ; rares attaques de cicadelles ou pourriture racinaire en sol lourd.', ar: 'شديد المقاومة؛ إصابات نادرة بنطاطات الأوراق أو تعفن الجذور في التربة الثقيلة.' },
-                control: { fr: 'Paillage plastique tissé anti-mauvaises herbes, plantation sur billons drainants.', ar: 'تغطية التربة بالبلاستيك المنسوج ضد الأعشاب الضارة، والغرس على خطوط مرتفعة.' },
-                economic: { fr: 'Très forte demande en huiles essentielles chémotypées pour l’aromathérapie, la pharmacie et l’alimentation animale naturelle.', ar: 'طلب مرتفع جداً على الزيوت الأساسية المحددة كيميائياً للعلاج العطري والصيدلة.' }
-            },
-
-            // --- 5. PLANTES ORNEMENTALES ---
-            {
-                id: 'bougainvillier',
-                category: 'ornementales',
-                icon: '🌺',
-                badgeColor: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200',
-                scientific: 'Bougainvillea spectabilis / B. glabra',
-                family: { fr: 'Nyctaginaceae', ar: 'الجهنمية / الشبية (Nyctaginaceae)' },
-                name: { fr: 'Bougainvillier (Plante grimpante & arbuste)', ar: 'الجهنمية (المجنونة)' },
-                regions: { fr: ['Pépinières de Marrakech, Casablanca, Agadir, Rabat-Salé, Tanger'], ar: ['مشاتل مراكش، الدار البيضاء، أكادير، الرباط-سلا، طنجة'] },
-                summary: {
-                    fr: 'Incontournable de l’aménagement paysager marocain (murs, pergolas, bacs urbains), apprécié pour sa floraison spectaculaire et sa résistance exceptionnelle à la chaleur.',
-                    ar: 'نبتة أساسية في تنسيق الحدائق والمجال الحضري بالمغرب (الجدران، العرائش، الأصص)، تشتهر بإزهارها المبهر ومقاومتها الفائقة للحرارة.'
-                },
-                soil: { fr: 'Léger, très bien drainé, supporte les sols pauvres et légèrement calcaires (pH 6,0 – 7,5).', ar: 'خفيفة، جيدة الصرف جداً، تتحمل التربة الفقيرة والكلسية قليلاً (pH 6.0 – 7.5).' },
-                climate: { fr: 'Méditerranéen doux à chaud, plein soleil indispensable pour une floraison abondante ; craint le gel fort.', ar: 'متوسطي دافئ إلى حار، الشمس المباشرة ضرورية لإزهار كثيف؛ تتأثر بالصقيع الشديد.' },
-                ec: { fr: 'Bonne tolérance aux embruns et à la salinité modérée (EC < 2,5 mS/cm).', ar: 'تحمل جيد لرذاذ البحر والملوحة المتوسطة (EC أقل من 2.5 mS/cm).' },
-                irrigation: { fr: 'Modérée en pépinière ; un léger stress hydrique contrôlé stimule l’induction florale des bractées.', ar: 'معتدل في المشتل؛ الإجهاد المائي الخفيف المتحكم فيه يحفز تلوين القنابات الزهرية.' },
-                fertilization: { fr: 'Engrais pauvre en Azote et riche en Potassium et Phosphore (type 8-12-24 + oligo-éléments) pour éviter un excès de feuillage.', ar: 'سماد قليل الآزوت وغني بالبوتاسيوم والفوسفور (مثل 8-12-24) لتفادي النمو الورقي المفرط على حساب الأزهار.' },
-                varieties: { fr: 'Sanderiana (violet), Vera Deep Purple, Orange King, Alba (blanc), variétés naines pour pots.', ar: 'سانديريانا (بنفسجي)، فيرا، البرتقالي، الأبيض، وأصناف قزمية للأصص.' },
-                calendar: { fr: 'Multiplication par bouturage semi-aoûté : Printemps-Été | Floraison : Mai à Novembre.', ar: 'الإكثار بالعقل نصف الخشبية: الربيع-الصيف | الإزهار: ماي إلى نونبر.' },
-                yield: { fr: 'Production en conteneurs (3L à 50L) et sujets tiges/palissés en 8 à 18 mois.', ar: 'إنتاج في أصص (3 إلى 50 لتر) وأشجار مرباة خلال 8 إلى 18 شهراً.' },
-                pests: { fr: 'Pucerons sur jeunes pousses, Cochenilles farineuses, Aleurodes.', ar: 'المن على النموات الحديثة، البق الدقيقي، الذبابة البيضاء.' },
-                control: { fr: 'Taille de formation régulière, évitement des excès d’azote et d’arrosage, savon potassique.', ar: 'التقليم التكويني المنتظم، تجنب الإفراط في الآزوت والري، والصابون البوتاسي.' },
-                economic: { fr: 'Produit phare des pépinières ornementales marocaines pour les projets hôteliers, résidentiels et espaces verts publics.', ar: 'منتج رئيسي في مشاتل الزينة المغربية للمشاريع الفندقية والسكنية والمساحات الخضراء.' }
-            },
-            {
-                id: 'geranium',
-                category: 'ornementales',
-                icon: '🌸',
-                badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
-                scientific: 'Pelargonium zonale / P. peltatum',
-                family: { fr: 'Geraniaceae', ar: 'الغرنوقية (Geraniaceae)' },
-                name: { fr: 'Géranium & Pélargonium (Lierre & Zonal)', ar: 'إبرة الراعي / الجيرانيوم' },
-                regions: { fr: ['Pépinières de Benslimane, Azemmour, Marrakech, Fès, Tanger'], ar: ['مشاتل بنسليمان، أزمور، مراكش، فاس، طنجة'] },
-                summary: {
-                    fr: 'Plante fleurie leader en production en pots et jardinières au Maroc, appréciée pour sa floraison continue du printemps à l’automne et sa facilité d’entretien.',
-                    ar: 'نبتة مزهرة رائدة في الإنتاج بالأصص والأحواض في المغرب، محبوبة لإزهارها المستمر من الربيع إلى الخريف وسهولة العناية بها.'
-                },
-                soil: { fr: 'Substrat tourbeux aéré (tourbe blonde + perlite/coco) en pot, pH 5,8 – 6,5.', ar: 'ركيزة خثية مهواة (بيتموس + بيرلايت/كوكو) في الأصص، pH 5.8 – 6.5.' },
-                climate: { fr: 'Plein soleil à mi-ombre légère ; optimum 18–25°C.', ar: 'شمس كاملة إلى نصف ظل خفيف؛ حرارة مثلى 18–25°م.' },
-                ec: { fr: 'EC solution nutritive : 1,4 – 1,8 mS/cm.', ar: 'الموصلية الكهربائية للمحلول المغذي: 1.4 – 1.8 mS/cm.' },
-                irrigation: { fr: 'Sub-irrigation ou goutte-à-goutte en pépinière ; laisser sécher légèrement le substrat entre deux arrosages.', ar: 'الري السفلي أو التنقيط في المشتل؛ ترك الركيزة تجف قليلاً بين ريتين.' },
-                fertilization: { fr: 'Fertigation équilibrée riche en Potassium et Fer chélaté pour un feuillage vert foncé et des ombelles denses.', ar: 'تسميد متوازن غني بالبوتاسيوم والحديد المخلبي لأوراق خضراء داكنة وأزهار كثيفة.' },
-                varieties: { fr: 'Pelargonium zonale (port droit), P. peltatum (géranium-lierre retombant), hybrides interspécifiques Calliope.', ar: 'الجيرانيوم القائم، الجيرانيوم المتدلي (اللبلابي)، والهجائن الحديثة.' },
-                calendar: { fr: 'Bouturage : Automne-Hiver | Commercialisation fleurie : Février à Juin.', ar: 'التعقيل: الخريف-الشتاء | التسويق المزهر: فبراير إلى يونيو.' },
-                yield: { fr: 'Cycle court de 10 à 14 semaines en pots de 12 à 17 cm.', ar: 'دورة قصيرة من 10 إلى 14 أسبوعاً في أصص بقطر 12 إلى 17 سم.' },
-                pests: { fr: 'Brun du pélargonium (Cacyreus marshalli - papillon foreur des tiges), Botrytis, Rouille.', ar: 'فراشة الجيرانيوم (حافرة السيقان)، العفن الرمادي، الصدأ.' },
-                control: { fr: 'Traitements préventifs au Bacillus thuringiensis contre la chenille foreuse, suppression des fleurs fanées.', ar: 'الرش الوقائي ببكتيريا Bacillus thuringiensis ضد اليرقات الحافرة، وإزالة الأزهار الذابلة.' },
-                economic: { fr: 'Rotation rapide en pépinière horticole générant un volume de ventes important auprès des particuliers et des communes.', ar: 'دورة إنتاج سريعة في المشاتل البستانية تحقق مبيعات كبيرة للأفراد والجماعات المحلية.' }
-            },
-            {
-                id: 'laurier_rose',
-                category: 'ornementales',
-                icon: '🌺',
-                badgeColor: 'bg-pink-100 text-pink-800 border-pink-200',
-                scientific: 'Nerium oleander L.',
-                family: { fr: 'Apocynaceae', ar: 'الدفليات (Apocynaceae)' },
-                name: { fr: 'Laurier-Rose (Arbuste ornemental)', ar: 'الدفلى (شجيرة الزينة)' },
-                regions: { fr: ['Tout le Maroc (Rabat-Salé, Casablanca, Marrakech, Agadir, Oujda)'], ar: ['جميع جهات المغرب (الرباط-سلا، الدار البيضاء، مراكش، أكادير، وجدة)'] },
-                summary: {
-                    fr: 'Arbuste persistant indigène ultra-résistant, pilier des aménagements routiers, parcs publics et haies brise-vent fleuries au Maroc.',
-                    ar: 'شجيرة دائمة الخضرة محلية فائقة المقاومة، ركيزة أساسية في تشجير الطرقات والحدائق العامة والأسوار المزهرة بالمغرب.'
-                },
-                soil: { fr: 'Tous types de sols, même pauvres, caillouteux ou légèrement salins (pH 6,0 – 8,2).', ar: 'جميع أنواع التربة، حتى الفقيرة والحصوية والملحية قليلاً (pH 6.0 – 8.2).' },
-                climate: { fr: 'Méditerranéen à aride ; résiste parfaitement à la sécheresse, à la chaleur et à la pollution urbaine.', ar: 'متوسطي إلى جاف؛ يقاوم الجفاف والحرارة والتلوث الحضري بامتياز.' },
-                ec: { fr: 'Très tolérant à la salinité (jusqu’à 4,0 mS/cm).', ar: 'شديد التحمل للملوحة (حتى 4.0 mS/cm).' },
-                irrigation: { fr: 'Très faible une fois enraciné ; arrosage régulier uniquement en phase d’élevage en pépinière.', ar: 'منخفض جداً بعد التجذير؛ سقي منتظم فقط خلال مرحلة التربية في المشتل.' },
-                fertilization: { fr: 'Engrais retard à libération lente en pépinière pour obtenir des sujets ramifiés compacts.', ar: 'أسمدة بطيئة الذوبان في المشتل للحصول على شجيرات متفرعة ومكتنزة.' },
-                varieties: { fr: 'Fleurs simples ou doubles : rose, blanc, rouge carmin, saumon, jaune pâle (Luteum Plenum).', ar: 'أزهار مفردة أو مزدوجة: وردي، أبيض، أحمر، سلموني، وأصفر باهت.' },
-                calendar: { fr: 'Bouturage : Été-Automne | Floraison : Mai à Octobre.', ar: 'التعقيل: الصيف-الخريف | الإزهار: ماي إلى أكتوبر.' },
-                yield: { fr: 'Élevage en conteneurs 5L à 30L (touffes ou tiges).', ar: 'التربية في أصص 5 إلى 30 لتر (شجيرات أو أشجار صغيرة).' },
-                pests: { fr: 'Puceron jaune du laurier-rose (Aphis nerii), Cochenilles à bouclier, Chancre bactérien.', ar: 'المن الأصفر للدفلى، الحشرات القشرية، التقرح البكتيري.' },
-                control: { fr: 'Désinfection des sécateurs lors de la taille, auxiliaires naturels (coccinelles). *(Note : plante toxique à l’ingestion)*.', ar: 'تعقيم مقصات التقليم، الأعداء الطبيعية (الدعسوقة). *(ملاحظة: نبتة سامة عند الأكل)*.' },
-                economic: { fr: 'Indispensable dans les marchés publics d’espaces verts et d’infrastructures routières grâce à son coût d’entretien quasi nul.', ar: 'لا غنى عنها في الصفقات العمومية للمساحات الخضراء والبنيات التحتية بفضل تكلفة صيانتها شبه المنعدمة.' }
-            },
-            {
-                id: 'jasmin',
-                category: 'ornementales',
-                icon: '🌼',
-                badgeColor: 'bg-amber-100 text-amber-800 border-amber-200',
-                scientific: 'Jasminum grandiflorum / J. sambac',
-                family: { fr: 'Oleaceae', ar: 'الزيتونية (Oleaceae)' },
-                name: { fr: 'Jasmin (Grandiflorum & Sambac)', ar: 'الياسمين (البلدي والفل)' },
-                regions: { fr: ['Rabat-Salé-Kénitra', 'Casablanca-Settat', 'Marrakech', 'Fès', 'Tétouan'], ar: ['الرباط-سلا-القنيطرة', 'الدار البيضاء-سطات', 'مراكش', 'فاس', 'تطوان'] },
-                summary: {
-                    fr: 'Plante ornementale et parfumée emblématique des jardins marocains et riads, cultivée à la fois pour l’ornement et l’extraction d’absolue de jasmin.',
-                    ar: 'نبتة زينة وعطرية رمز للحدائق والرياضات المغربية، تُزرع للزينة واستخلاص عطر الياسمين الفاخر.'
-                },
-                soil: { fr: 'Fertile, humifère, bien drainée, pH 6,0 – 7,2.', ar: 'خصبة، غنية بالدبال، جيدة الصرف، pH 6.0 – 7.2.' },
-                climate: { fr: 'Doux et ensoleillé (exposition sud ou est abritée des vents froids).', ar: 'معتدل ومشمس (واجهة جنوبية أو شرقية محمية من الرياح الباردة).' },
-                ec: { fr: 'Sensible à la salinité : EC < 1,5 mS/cm.', ar: 'حساس للملوحة: EC أقل من 1.5 mS/cm.' },
-                irrigation: { fr: 'Régulière au printemps et en été pour soutenir la floraison parfumée continue.', ar: 'منتظم في الربيع والصيف لدعم الإزهار العطري المستمر.' },
-                fertilization: { fr: 'Compost organique au printemps + engrais floraison riche en Potassium et oligo-éléments (Fer contre la chlorose).', ar: 'سماد عضوي في الربيع + سماد إزهار غني بالبوتاسيوم والحديد لمنع اصفرار الأوراق.' },
-                varieties: { fr: 'Jasminum grandiflorum (Jasmin d’Espagne/Maroc), Jasminum sambac (Foul / Jasmin d’Arabie), Jasminum polyanthum.', ar: 'الياسمين البلدي الكبير، الفل (ياسمين سامباك)، والياسمين متعدد الأزهار.' },
-                calendar: { fr: 'Marcottage ou bouturage : Printemps | Floraison : Mai à Novembre.', ar: 'الترقيد أو التعقيل: الربيع | الإزهار: ماي إلى نونبر.' },
-                yield: { fr: 'Commercialisation en pots palissés sur arceau ou tuteur (1,20 m à 2,50 m).', ar: 'التسويق في أصص مرفوعة على أقواس أو دعامات (1.20 م إلى 2.50 م).' },
-                pests: { fr: 'Aleurodes, Acariens, Cochenilles, Pyrale du jasmin (Palpita vitrealis).', ar: 'الذبابة البيضاء، العناكب، البق الدقيقي، دودة الياسمين.' },
-                control: { fr: 'Taille de rajeunissement en fin d’hiver, pulvérisation d’huile de neem ou savon noir.', ar: 'تقليم التجديد في نهاية الشتاء، والرش بزيت النيم أو الصابون الأسود.' },
-                economic: { fr: 'Forte valeur culturelle et commerciale dans les jardineries urbaines et les projets de paysagisme haut de gamme.', ar: 'قيمة ثقافية وتجارية عالية في مشاتل المدن ومشاريع تنسيق الحدائق الراقية.' }
-            },
-            {
-                id: 'washingtonia',
-                category: 'ornementales',
-                icon: '🌴',
-                badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-                scientific: 'Washingtonia robusta / W. filifera',
-                family: { fr: 'Arecaceae', ar: 'النخيلية (Arecaceae)' },
-                name: { fr: 'Palmier d’Ornement (Washingtonia)', ar: 'نخيل الزينة (واشنطونيا)' },
-                regions: { fr: ['Pépinières de Marrakech, Agadir, Kénitra, Mohammedia, Tanger'], ar: ['مشاتل مراكش، أكادير، القنيطرة، المحمدية، طنجة'] },
-                summary: {
-                    fr: 'Palmier ornemental à croissance rapide le plus utilisé au Maroc pour les avenues urbaines, complexes touristiques et grands parcs paysagers.',
-                    ar: 'أكثر نخيل الزينة سريع النمو استخداماً في المغرب لتزيين الشوارع الكبرى، المنتجعات السياحية والحدائق الواسعة.'
-                },
-                soil: { fr: 'Profond, bien drainé, s’adapte à la majorité des sols urbains (pH 6,5 – 8,0).', ar: 'عميقة، جيدة الصرف، تتأقلم مع معظم الترب الحضرية (pH 6.5 – 8.0).' },
-                climate: { fr: 'Méditerranéen à désertique chaud ; excellente résistance à la sécheresse et au vent.', ar: 'متوسطي إلى صحراوي حار؛ مقاومة ممتازة للجفاف والرياح.' },
-                ec: { fr: 'Bonne tolérance à la salinité (jusqu’à 3,5 mS/cm).', ar: 'تحمل جيد للملوحة (حتى 3.5 mS/cm).' },
-                irrigation: { fr: 'Goutte-à-goutte en pépinière et durant les 2 premières années après transplantation.', ar: 'ري بالتنقيط في المشتل وخلال السنتين الأوليين بعد الغرس النهائي.' },
-                fertilization: { fr: 'Engrais spécial palmiers équilibré N-P-K + Magnésium et Manganèse (prévention du "frizzle top").', ar: 'سماد خاص بالنخيل متوازن N-P-K + المغنيسيوم والمنغنيز لتفادي تجعد القمة.' },
-                varieties: { fr: 'Washingtonia robusta (stipe élancé), Washingtonia filifera (stipe massif), Phoenix canariensis.', ar: 'واشنطونيا روبوستا (جذع رشيق)، واشنطونيا فيليفيرا (جذع ضخم)، ونخيل الكناري.' },
-                calendar: { fr: 'Semis : Printemps | Transplantation optimale : Mai à Août (sol chaud favorisant l’enracinement).', ar: 'البذر: الربيع | النقل والغرس الأمثل: ماي إلى غشت (التربة الدافئة تحفز التجذير).' },
-                yield: { fr: 'Vente au mètre linéaire de stipe (1 m à 6 m+) après culture en pleine terre ou grand conteneur.', ar: 'البيع بالمتر الطولي للجذع (1 م إلى 6 م+) بعد التربية في الأرض أو الحاويات الكبرى.' },
-                pests: { fr: 'Charançon rouge du palmier (Rhynchophorus ferrugineus - ravageur de quarantaine), Papillon palmivore (Paysandisia archon).', ar: 'سوسة النخيل الحمراء (آفة حجر زراعي خطيرة)، وفراشة النخيل.' },
-                control: { fr: 'Traitements préventifs homologués, piégeage phéromonal, traçabilité phytosanitaire stricte lors du transport.', ar: 'المعالجة الوقائية المعتمدة، المصائد الفرمونية، والتتبع الصحي الصارم عند النقل.' },
-                economic: { fr: 'Segment majeur des grandes pépinières de plein champ au Maroc (grands sujets pour aménagements urbains).', ar: 'قطاع رئيسي في المشاتل الكبرى بالمغرب (توفير الأشجار الكبيرة للتهيئة الحضرية).' }
-            },
-            {
-                id: 'rosier_jardin',
-                category: 'ornementales',
-                icon: '🌷',
-                badgeColor: 'bg-red-100 text-red-800 border-red-200',
-                scientific: 'Rosa hybrida L.',
-                family: { fr: 'Rosaceae', ar: 'الوردية (Rosaceae)' },
-                name: { fr: 'Rosier de Jardin & Fleur Coupée', ar: 'ورد الزينة والقطف' },
-                regions: { fr: ['Marrakech (Haouz)', 'Rabat-Salé', 'Casablanca (Bouskoura)', 'Meknès'], ar: ['مراكش (الحوز)', 'الرباط-سلا', 'الدار البيضاء (بوسكورة)', 'مكناس'] },
-                summary: {
-                    fr: 'Reine des fleurs ornementales au Maroc, produite en pépinière (rosiers buissons, tiges, grimpants) et sous serre pour la fleur coupée.',
-                    ar: 'ملكة زهور الزينة في المغرب، تُنتج في المشاتل (شجيرات، أشجار صغيرة، متسلقة) وتحت البيوت المغطاة للقطف.'
-                },
-                soil: { fr: 'Limono-argileux riche en matière organique, bien drainé (ou hors-sol en fleur coupée), pH 6,0 – 6,8.', ar: 'طميية طينية غنية بالمادة العضوية وجيدة الصرف (أو بدون تربة للقطف)، pH 6.0 – 6.8.' },
-                climate: { fr: 'Ensoleillé et aéré ; optimum 20–26°C le jour.', ar: 'مشمس ومهوى؛ حرارة مثلى 20–26°م نهاراً.' },
-                ec: { fr: 'Sensible à la salinité : EC < 1,5 mS/cm.', ar: 'حساس للملوحة: EC أقل من 1.5 mS/cm.' },
-                irrigation: { fr: 'Goutte-à-goutte au pied (éviter de mouiller le feuillage en fin de journée).', ar: 'ري بالتنقيط عند الجذور (تجنب تبليل الأوراق في نهاية اليوم).' },
-                fertilization: { fr: 'Fertigation complète N-P-K + Calcium, Magnésium et oligo-éléments pour la tenue en vase et l’intensité des couleurs.', ar: 'تسميد متكامل N-P-K + الكالسيوم والمغنيسيوم والعناصر الصغرى لإطالة عمر الزهرة ووضوح الألوان.' },
-                varieties: { fr: 'Hybrides de Thé, Floribunda, Meillandecor (couvre-sol), variétés de fleur coupée (Red Naomi, Avalanche).', ar: 'هجن الشاي، فلوريبوندا، ورد التغطية، وأصناف القطف (ريد نعومي، أفالانش).' },
-                calendar: { fr: 'Greffage en écusson : Été | Plantation/Vente : Automne à Printemps.', ar: 'التطعيم بالعين: الصيف | الغرس/التسويق: الخريف إلى الربيع.' },
-                yield: { fr: 'En fleur coupée sous serre : 180 à 260 tiges/m²/an.', ar: 'في زهور القطف تحت البيوت: 180 إلى 260 زهرة/م²/سنة.' },
-                pests: { fr: 'Oïdium (Sphaerotheca pannosa), Marsonia (taches noires), Acariens rouges, Thrips, Pucerons.', ar: 'البياض الدقيقي، التبقع الأسود (Marsonia)، العناكب الحمراء، التربس، المن.' },
-                control: { fr: 'Porte-greffes vigoureux (Rosa indica major, R. laxa), PBI avec Phytoseiulus et Amblyseius, gestion hygrométrique.', ar: 'أصول قوية، مكافحة بيولوجية بالمفترسات، وضبط الرطوبة الجوية داخل البيوت.' },
-                economic: { fr: 'Forte demande nationale tout au long de l’année (événements, hôtellerie, jardins privés) avec un savoir-faire historique autour de Marrakech.', ar: 'طلب وطني قوي على مدار السنة (المناسبات، الفنادق، الحدائق الخاصة) مع خبرة عريقة حول مراكش.' }
+                lutteChimique: {
+                    fr: "Généralement conduite en agriculture biologique ou sans intrants chimiques afin de préserver la pureté des huiles essentielles.",
+                    ar: "تُدار غالباً وفق نمط الإنتاج البيولوجي دون مبيدات كيميائية للحفاظ على نقاوة الزيوت الأساسية."
+                }
             }
         ];
 
-        // Initialize Application
-        document.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('statTotalCrops').textContent = cropsDatabase.length;
-            renderCategoryTabs();
-            renderCropsGrid();
-        });
-
-        // Toggle between French (LTR) and Arabic (RTL)
         function toggleLanguage() {
             currentLang = currentLang === 'fr' ? 'ar' : 'fr';
-            const htmlEl = document.documentElement;
-            
-            htmlEl.setAttribute('lang', currentLang);
-            htmlEl.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langLabel').textContent = currentLang === 'fr' ? 'العربية' : 'Français';
 
-            // Update toggle button label
-            document.getElementById('langToggleLabel').textContent = currentLang === 'fr' ? 'العربية' : 'Français';
-
-            // Update all static UI elements with data-i18n
-            const dict = uiTranslations[currentLang];
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (dict[key]) {
-                    el.textContent = dict[key];
+                if (uiStrings[currentLang][key]) {
+                    el.textContent = uiStrings[currentLang][key];
                 }
             });
 
-            // Update placeholders
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-                const key = el.getAttribute('data-i18n-placeholder');
-                if (dict[key]) {
-                    el.setAttribute('placeholder', dict[key]);
-                }
-            });
-
-            // Re-render dynamic components
-            renderCategoryTabs();
-            renderCropsGrid();
-
-            // If modal is currently open, refresh its content in the new language
-            const modal = document.getElementById('cropModal');
-            if (!modal.classList.contains('hidden') && modal.dataset.currentCropId) {
-                openCropModal(modal.dataset.currentCropId);
-            }
+            document.getElementById('searchInput').placeholder = uiStrings[currentLang].searchPlaceholder;
+            renderCrops();
         }
 
-        // Render Category Filter Pills
-        function renderCategoryTabs() {
-            const container = document.getElementById('categoryTabs');
-            container.innerHTML = categories.map(cat => {
-                const isActive = activeCategory === cat.id;
-                const activeClasses = isActive 
-                    ? 'bg-forest-800 text-white shadow-md shadow-forest-900/15 border-forest-800' 
-                    : 'bg-white text-slate-700 hover:bg-forest-50 border-slate-200 hover:border-forest-300';
-                
-                return `
-                    <button 
-                        onclick="setCategory('${cat.id}')"
-                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all whitespace-nowrap cursor-pointer ${activeClasses}"
-                    >
-                        <i class="fa-solid ${cat.icon} ${isActive ? 'text-emerald-300' : 'text-forest-600'}"></i>
-                        <span>${cat[currentLang]}</span>
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-cat') === cat) {
+                    btn.className = "filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-earth-500 text-white shadow";
+                } else {
+                    btn.className = "filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-800 text-forest-100 hover:bg-forest-700";
+                }
+            });
+            renderCrops();
+        }
+
+        function renderCrops() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const grid = document.getElementById('cropsGrid');
+            grid.innerHTML = '';
+
+            const filtered = cropsData.filter(crop => {
+                const matchCat = currentCategory === 'all' || crop.category === currentCategory;
+                const text = `${crop.name.fr} ${crop.name.ar} ${crop.scientific} ${crop.summary.fr} ${crop.summary.ar} ${crop.regions.fr} ${crop.regions.ar}`.toLowerCase();
+                return matchCat && text.includes(query);
+            });
+
+            document.getElementById('cropCount').textContent = `${filtered.length} ${uiStrings[currentLang].countLabel}`;
+
+            filtered.forEach(crop => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl border border-forest-100 p-6 shadow-sm card-hover flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-xl ${crop.color} text-white flex items-center justify-center text-lg shadow">
+                                <i class="fa-solid ${crop.icon}"></i>
+                            </div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-forest-50 text-forest-700 border border-forest-200">
+                                ${crop.catLabel[currentLang]}
+                            </span>
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-forest-950 mb-0.5">${crop.name[currentLang]}</h4>
+                        <p class="text-xs italic text-slate-500 mb-3">${crop.scientific}</p>
+                        <p class="text-sm text-slate-600 mb-4 line-clamp-3">${crop.summary[currentLang]}</p>
+                        <div class="text-xs text-forest-800 bg-forest-50 rounded-lg px-3 py-2 mb-4">
+                            <i class="fa-solid fa-location-dot text-earth-600 mx-1"></i>
+                            <span class="font-semibold">${uiStrings[currentLang].regions}:</span> ${crop.regions[currentLang]}
+                        </div>
+                    </div>
+                    <button onclick="openModal('${crop.id}')" class="w-full py-2.5 px-4 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span>${uiStrings[currentLang].viewSheet}</span>
                     </button>
                 `;
-            }).join('');
-        }
-
-        // Set Active Category
-        function setCategory(catId) {
-            activeCategory = catId;
-            renderCategoryTabs();
-            renderCropsGrid();
-        }
-
-        // Handle Search Input
-        function handleSearch() {
-            const input = document.getElementById('searchInput');
-            searchQuery = input.value.trim().toLowerCase();
-            
-            const clearBtn = document.getElementById('clearSearchBtn');
-            if (searchQuery.length > 0) {
-                clearBtn.classList.remove('hidden');
-            } else {
-                clearBtn.classList.add('hidden');
-            }
-            
-            renderCropsGrid();
-        }
-
-        // Clear Search Input
-        function clearSearch() {
-            document.getElementById('searchInput').value = '';
-            searchQuery = '';
-            document.getElementById('clearSearchBtn').classList.add('hidden');
-            renderCropsGrid();
-        }
-
-        // Reset All Filters
-        function resetFilters() {
-            activeCategory = 'all';
-            clearSearch();
-            renderCategoryTabs();
-            renderCropsGrid();
-        }
-
-        // Filter and Render Crop Cards
-        function renderCropsGrid() {
-            const grid = document.getElementById('cropsGrid');
-            const emptyState = document.getElementById('emptyState');
-            const visibleCountEl = document.getElementById('visibleCount');
-            const dict = uiTranslations[currentLang];
-
-            const filtered = cropsDatabase.filter(crop => {
-                // Category check
-                const matchesCategory = activeCategory === 'all' || crop.category === activeCategory;
-                if (!matchesCategory) return false;
-
-                // Search query check (searches across FR, AR, scientific, family, and regions)
-                if (!searchQuery) return true;
-                
-                const searchableText = [
-                    crop.name.fr,
-                    crop.name.ar,
-                    crop.scientific,
-                    crop.family.fr,
-                    crop.family.ar,
-                    ...crop.regions.fr,
-                    ...crop.regions.ar,
-                    crop.summary.fr,
-                    crop.summary.ar
-                ].join(' ').toLowerCase();
-
-                return searchableText.includes(searchQuery);
+                grid.appendChild(card);
             });
-
-            visibleCountEl.textContent = filtered.length;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-
-            grid.innerHTML = filtered.map(crop => {
-                const catObj = categories.find(c => c.id === crop.category);
-                const regionsPreview = crop.regions[currentLang].slice(0, 2).join(' • ');
-                const extraRegionsCount = crop.regions[currentLang].length > 2 ? ` +${crop.regions[currentLang].length - 2}` : '';
-
-                return `
-                    <article 
-                        onclick="openCropModal('${crop.id}')"
-                        class="crop-card group bg-white rounded-3xl border border-forest-100/90 p-5 sm:p-6 flex flex-col justify-between cursor-pointer relative overflow-hidden"
-                    >
-                        <div>
-                            <!-- Top Row: Emoji/Icon & Category Pill -->
-                            <div class="flex items-start justify-between gap-3 mb-4">
-                                <div class="w-12 h-12 rounded-2xl bg-forest-50 border border-forest-100 flex items-center justify-center text-2xl shadow-xs group-hover:scale-105 transition-transform">
-                                    ${crop.icon}
-                                </div>
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold border ${crop.badgeColor}">
-                                    ${catObj ? catObj[currentLang] : ''}
-                                </span>
-                            </div>
-
-                            <!-- Crop Title & Scientific Name -->
-                            <h3 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-forest-700 transition-colors leading-snug">
-                                ${crop.name[currentLang]}
-                            </h3>
-                            <p class="text-xs italic text-forest-600 font-medium mt-0.5 mb-3">
-                                ${crop.scientific} • <span class="not-italic text-slate-500">${crop.family[currentLang]}</span>
-                            </p>
-
-                            <!-- Summary -->
-                            <p class="text-sm text-slate-600 line-clamp-3 leading-relaxed mb-4">
-                                ${crop.summary[currentLang]}
-                            </p>
-                        </div>
-
-                        <!-- Bottom Metadata & CTA -->
-                        <div class="pt-4 border-t border-slate-100 space-y-3">
-                            <div class="flex items-center gap-1.5 text-xs text-slate-500">
-                                <i class="fa-solid fa-location-dot text-earth-600 shrink-0"></i>
-                                <span class="truncate font-medium">${regionsPreview}${extraRegionsCount}</span>
-                            </div>
-
-                            <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-forest-700 group-hover:text-forest-900">
-                                <span>${dict.viewSheetBtn}</span>
-                                <span class="w-8 h-8 rounded-full bg-forest-50 group-hover:bg-forest-700 group-hover:text-white flex items-center justify-center transition-colors">
-                                    <i class="fa-solid ${currentLang === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right'}"></i>
-                                </span>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join('');
         }
 
-        // Open Technical Sheet Modal
-        function openCropModal(cropId) {
-            const crop = cropsDatabase.find(c => c.id === cropId);
+        function openModal(id) {
+            const crop = cropsData.find(c => c.id === id);
             if (!crop) return;
 
-            const modal = document.getElementById('cropModal');
-            modal.dataset.currentCropId = cropId;
-
-            const catObj = categories.find(c => c.id === crop.category);
-
-            // Populate Header
-            document.getElementById('modalCategoryBadge').textContent = catObj ? catObj[currentLang] : '';
-            document.getElementById('modalFamilyBadge').textContent = crop.family[currentLang];
-            document.getElementById('modalTitle').textContent = `${crop.icon} ${crop.name[currentLang]}`;
+            const t = uiStrings[currentLang];
+            document.getElementById('modalCategory').textContent = crop.catLabel[currentLang];
+            document.getElementById('modalTitle').textContent = crop.name[currentLang];
             document.getElementById('modalScientific').textContent = crop.scientific;
 
-            // Populate Regions Badges
-            const regionsContainer = document.getElementById('modalRegionsList');
-            regionsContainer.innerHTML = crop.regions[currentLang].map(reg => `
-                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/15 text-white border border-white/15">
-                    ${reg}
-                </span>
-            `).join('');
+            document.getElementById('modalBody').innerHTML = `
+                <div class="p-4 rounded-xl bg-forest-50 border border-forest-200">
+                    <h5 class="font-bold text-forest-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-cloud-sun-rain text-forest-600"></i> ${t.pedoclimat}</h5>
+                    <p class="text-slate-700">${crop.pedoclimat[currentLang]}</p>
+                </div>
+                <div class="p-4 rounded-xl bg-earth-50 border border-earth-200">
+                    <h5 class="font-bold text-earth-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-calendar-check text-earth-600"></i> ${t.phenologie}</h5>
+                    <p class="text-slate-700">${crop.phenologie[currentLang]}</p>
+                </div>
+                <div class="space-y-3">
+                    <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                        <h5 class="font-bold text-emerald-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-scissors text-emerald-700"></i> ${t.lutteCulturale}</h5>
+                        <p class="text-slate-700">${crop.lutteCulturale[currentLang]}</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200">
+                        <h5 class="font-bold text-sky-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-bug text-sky-700"></i> ${t.lutteBiologique}</h5>
+                        <p class="text-slate-700">${crop.lutteBiologique[currentLang]}</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+                        <h5 class="font-bold text-amber-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-flask-vial text-amber-700"></i> ${t.lutteChimique}</h5>
+                        <p class="text-slate-700">${crop.lutteChimique[currentLang]}</p>
+                    </div>
+                </div>
+            `;
 
-            // Populate Technical Sections
-            document.getElementById('modalDescription').textContent = crop.summary[currentLang];
-            document.getElementById('modalSoil').textContent = crop.soil[currentLang];
-            document.getElementById('modalClimate').textContent = crop.climate[currentLang];
-            document.getElementById('modalEC').textContent = crop.ec[currentLang];
-            document.getElementById('modalIrrigation').textContent = crop.irrigation[currentLang];
-            document.getElementById('modalFertilization').textContent = crop.fertilization[currentLang];
-            document.getElementById('modalVarieties').textContent = crop.varieties[currentLang];
-            document.getElementById('modalCalendar').textContent = crop.calendar[currentLang];
-            document.getElementById('modalYield').textContent = crop.yield[currentLang];
-            document.getElementById('modalPests').textContent = crop.pests[currentLang];
-            document.getElementById('modalControl').textContent = crop.control[currentLang];
-            document.getElementById('modalEconomic').textContent = crop.economic[currentLang];
-
-            // Show Modal
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
+            document.getElementById('detailModal').classList.remove('hidden');
         }
 
-        // Close Technical Sheet Modal
         function closeModal() {
-            const modal = document.getElementById('cropModal');
-            modal.classList.add('hidden');
-            document.body.style.overflow = '';
+            document.getElementById('detailModal').classList.add('hidden');
         }
 
-        // Close Modal on Escape key press
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeModal();
-            }
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
         });
+
+        renderCrops();
     </script>
 </body>
 </html>
