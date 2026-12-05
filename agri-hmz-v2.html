@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGRI-HMZ | Encyclopédie Horticole & Agronomique du Maroc</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            50: '#f2f7f4', 100: '#e0ece4', 200: '#c2d9cb', 300: '#96bda7',
+                            400: '#659b7e', 500: '#427e60', 600: '#30644b', 700: '#27503d',
+                            800: '#214032', 900: '#1b352a', 950: '#0c1612',
+                        },
+                        earth: {
+                            50: '#fbf7f3', 100: '#f5ece2', 200: '#ead5c3', 300: '#dcb89a',
+                            400: '#cd946e', 500: '#c2794f', 600: '#b46441', 700: '#964f37',
+                            800: '#7a4132', 900: '#63372b',
+                        },
+                        berry: {
+                            50: '#f3f6fc', 100: '#e1e8f8', 200: '#c3d0f0', 500: '#3b66c4',
+                            700: '#24428a', 900: '#162754',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Cairo', 'sans-serif'],
+                        arabic: ['Cairo', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', 'Cairo', sans-serif; scroll-behavior: smooth; }
+        [dir="rtl"] body { font-family: 'Cairo', sans-serif; }
+        .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -10px rgba(27, 53, 42, 0.18); }
+        .modal-scroll::-webkit-scrollbar { width: 6px; }
+        .modal-scroll::-webkit-scrollbar-thumb { background: #96bda7; border-radius: 999px; }
+    </style>
+</head>
+<body class="bg-forest-50 text-slate-800 antialiased">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-forest-900/95 backdrop-blur text-white shadow-lg border-b border-forest-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-forest-500 to-earth-600 flex items-center justify-center text-white text-xl shadow-md">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-display font-extrabold text-lg sm:text-xl tracking-tight">AGRI-HMZ</h1>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-earth-500/20 text-earth-200 border border-earth-400/30 font-semibold">MAROC</span>
+                    </div>
+                    <p class="text-xs text-forest-200" data-i18n="subtitle">Encyclopédie Horticole & Agronomique du Maroc</p>
+                </div>
+            </div>
+
+            <nav class="hidden xl:flex items-center gap-5 text-xs font-semibold text-forest-100">
+                <a href="#catalogue" class="hover:text-earth-300 transition" data-i18n="navCrops">Cultures & Variétés</a>
+                <a href="#traps-section" class="hover:text-earth-300 transition" data-i18n="navTraps">Types de Pièges</a>
+                <a href="#machinery-section" class="hover:text-earth-300 transition" data-i18n="navMachinery">Machinisme Agricole</a>
+                <a href="#about-footer" class="hover:text-earth-300 transition" data-i18n="navAbout">À Propos</a>
+            </nav>
+
+            <div class="flex items-center gap-2 flex-wrap">
+                <div id="userBadge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-earth-600/25 border border-earth-400/40 text-xs font-bold text-earth-200">
+                    <i class="fa-solid fa-user-check"></i>
+                    <span id="userBadgeName"></span>
+                </div>
+                <button onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-lg bg-forest-800 hover:bg-forest-700 text-xs sm:text-sm font-bold border border-forest-600 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span data-i18n="loginBtn">Connexion</span>
+                </button>
+                <button onclick="openAuthModal('register')" class="px-3.5 py-2 rounded-lg bg-earth-500 hover:bg-earth-600 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span data-i18n="registerBtn">Créer un compte</span>
+                </button>
+                <button id="langToggle" onclick="toggleLanguage()" class="px-3.5 py-2 rounded-lg bg-forest-700 hover:bg-forest-600 text-xs sm:text-sm font-bold border border-forest-500 transition flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-language text-base"></i>
+                    <span id="langLabel">العربية</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero (sans la mention 2ème année Technico-Commercial) -->
+    <section class="bg-gradient-to-br from-forest-800 via-forest-900 to-forest-950 text-white py-12 px-4 border-b border-forest-800">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold mb-3 leading-tight" data-i18n="heroTitle">
+                Référentiel Agronomique & Horticole du Maroc : Cultures, Variétés, Pièges & Machinisme
+            </h2>
+            <p class="text-forest-200 max-w-3xl mx-auto text-sm sm:text-base mb-7" data-i18n="heroDesc">
+                Fiches complètes structurées en 12 rubriques techniques par culture, types de pièges utilisés au Maroc avec schémas et cibles, machines agricoles et espace membre.
+            </p>
+
+            <!-- Search -->
+            <div class="max-w-2xl mx-auto relative mb-6">
+                <i class="fa-solid fa-magnifying-glass absolute top-4 start-4 text-slate-400"></i>
+                <input type="text" id="searchInput" oninput="renderCrops()" placeholder="Rechercher une culture, variété (Duke, Yazmin, Ferragnès...), ravageur, maladie..." class="w-full ps-11 pe-5 py-3.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 shadow-xl focus:outline-none focus:ring-2 focus:ring-earth-400 text-sm">
+            </div>
+
+            <!-- Category Filters + Quick Access Icons for Traps & Machinery -->
+            <div id="categoryFilters" class="flex flex-wrap justify-center gap-2">
+                <button onclick="setCategory('all')" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-earth-500 text-white shadow" data-cat="all" data-i18n="catAll">Toutes les cultures</button>
+                <button onclick="setCategory('petits_fruits')" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-800 text-forest-100 hover:bg-forest-700" data-cat="petits_fruits" data-i18n="catBerries">Petits Fruits (Myrtille & Framboisier)</button>
+                <button onclick="setCategory('rosacees')" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-800 text-forest-100 hover:bg-forest-700" data-cat="rosacees" data-i18n="catRosacees">Les Rosacées Fruitières</button>
+                <button onclick="setCategory('aromatiques')" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-800 text-forest-100 hover:bg-forest-700" data-cat="aromatiques" data-i18n="catAromatic">Plantes Aromatiques</button>
+                <a href="#traps-section" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sky-700 hover:bg-sky-600 text-white shadow flex items-center gap-1.5" data-i18n="pillTraps">
+                    <i class="fa-solid fa-crosshairs"></i> Types de Pièges
+                </a>
+                <a href="#machinery-section" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-amber-700 hover:bg-amber-600 text-white shadow flex items-center gap-1.5" data-i18n="pillMachinery">
+                    <i class="fa-solid fa-tractor"></i> Machines Agricoles
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+        <!-- Crops Section -->
+        <section>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-forest-900" id="sectionTitle" data-i18n="sectionTitle">Fiches Techniques & Variétés</h3>
+                    <p class="text-xs text-slate-500 mt-0.5" data-i18n="sectionHint">Cliquez sur une culture pour ouvrir sa fiche complète organisée en 12 sections agronomiques.</p>
+                </div>
+                <span id="cropCount" class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-forest-100 text-forest-800 border border-forest-200"></span>
+            </div>
+
+            <div id="cropsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- Types de Pièges au Maroc (Uniquement Types de Pièges + Schéma + Explication + Insectes + Cultures) -->
+        <section id="traps-section" class="pt-10 border-t border-forest-200">
+            <div class="mb-6 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-sky-700 text-white flex items-center justify-center text-lg shadow">
+                    <i class="fa-solid fa-crosshairs"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-forest-900" data-i18n="trapsTitle">Types de Pièges Utilisés au Maroc</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="trapsDesc">
+                        Description détaillée de chaque type de piège, schéma explicatif, insectes ciblés et cultures concernées au Maroc.
+                    </p>
+                </div>
+            </div>
+
+            <div id="trapsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- Machines Agricoles au Maroc -->
+        <section id="machinery-section" class="pt-10 border-t border-forest-200">
+            <div class="mb-6 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-amber-700 text-white flex items-center justify-center text-lg shadow">
+                    <i class="fa-solid fa-tractor"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-forest-900" data-i18n="machineryTitle">Machines & Équipements Agricoles au Maroc</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="machineryDesc">
+                        Présentation et rôle technique des principales machines agricoles utilisées dans les exploitations horticoles et arboricoles au Maroc.
+                    </p>
+                </div>
+            </div>
+
+            <div id="machineryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+    </main>
+
+    <!-- Modal Fiche Culture Complète (12 Rubriques dans l'ordre exact demandé) -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto modal-scroll shadow-2xl border border-forest-100">
+            <div class="sticky top-0 z-10 bg-forest-900 text-white px-6 py-4 flex items-center justify-between border-b border-forest-800">
+                <div>
+                    <span id="modalCategory" class="text-xs uppercase tracking-wider text-earth-300 font-bold"></span>
+                    <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold mt-0.5"></h3>
+                    <p id="modalScientific" class="text-xs sm:text-sm italic text-forest-200"></p>
+                </div>
+                <button onclick="closeModal('detailModal')" class="w-10 h-10 rounded-xl bg-forest-800 hover:bg-forest-700 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="modalBody" class="p-5 sm:p-7 space-y-5 text-sm leading-relaxed"></div>
+        </div>
+    </div>
+
+    <!-- Modal Connexion / Inscription -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-forest-100 overflow-hidden">
+            <div class="bg-forest-900 text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h3 id="authModalTitle" class="font-display font-bold text-lg"></h3>
+                    <p id="authModalSub" class="text-xs text-forest-200"></p>
+                </div>
+                <button onclick="closeModal('authModal')" class="w-9 h-9 rounded-lg bg-forest-800 hover:bg-forest-700 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6">
+                <div class="flex rounded-xl bg-forest-50 p-1 mb-5 border border-forest-200">
+                    <button id="tabLogin" onclick="switchAuthTab('login')" class="w-1/2 py-2 rounded-lg text-xs font-bold transition bg-forest-800 text-white"></button>
+                    <button id="tabRegister" onclick="switchAuthTab('register')" class="w-1/2 py-2 rounded-lg text-xs font-bold transition text-forest-800"></button>
+                </div>
+
+                <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4 text-sm">
+                    <div id="nameFieldWrap" class="hidden">
+                        <label id="lblFullName" class="block text-xs font-bold text-slate-700 mb-1"></label>
+                        <input type="text" id="authFullName" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-forest-500">
+                    </div>
+
+                    <div id="regionFieldWrap" class="hidden">
+                        <label id="lblRegion" class="block text-xs font-bold text-slate-700 mb-1"></label>
+                        <input type="text" id="authRegion" placeholder="Meknès, Gharb, Souss..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-forest-500">
+                    </div>
+
+                    <div>
+                        <label id="lblEmail" class="block text-xs font-bold text-slate-700 mb-1"></label>
+                        <input type="email" id="authEmail" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-forest-500">
+                    </div>
+
+                    <div>
+                        <label id="lblPassword" class="block text-xs font-bold text-slate-700 mb-1"></label>
+                        <input type="password" id="authPassword" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-forest-500">
+                    </div>
+
+                    <div id="authMessage" class="hidden text-xs font-semibold px-3.5 py-2.5 rounded-xl"></div>
+
+                    <button type="submit" id="authSubmitBtn" class="w-full py-3 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-bold transition shadow"></button>
+                </form>
+
+                <div id="activeSessionBox" class="hidden mt-4 pt-4 border-t border-slate-200 flex items-center justify-between text-xs">
+                    <span id="sessionInfoText" class="font-semibold text-forest-800"></span>
+                    <button onclick="logoutUser()" id="logoutBtn" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold border border-rose-200"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pied de page / À Propos -->
+    <footer id="about-footer" class="bg-forest-950 text-forest-200 pt-14 pb-8 px-4 sm:px-6 lg:px-8 mt-16 border-t border-forest-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-forest-800/80">
+                <!-- À PROPOS -->
+                <div class="lg:col-span-6 space-y-3">
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-earth-400">À PROPOS</span>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white">AGRI-HMZ</h3>
+                    <p class="text-sm text-forest-100 leading-relaxed">
+                        Une plateforme dédiée au partage des connaissances agronomiques et horticoles au Maroc.
+                    </p>
+                    <p class="text-xs text-forest-300 leading-relaxed">
+                        منصة متخصصة في مشاركة المعارف الزراعية والبستانية بالمغرب، تجمع بين التدبير الفني للمحاصيل والأصناف، السقي والتسميد، المكافحة المندمجة، المصائد، والآلات الفلاحية.
+                    </p>
+                </div>
+
+                <!-- Informations personnelles & académiques -->
+                <div class="lg:col-span-6 bg-forest-900/70 border border-forest-800 rounded-2xl p-5 space-y-3">
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider text-earth-300 mb-2">
+                        <i class="fa-solid fa-id-card me-2"></i>Profil & Coordonnées
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-user text-earth-400 mt-1"></i>
+                            <div>
+                                <span class="block text-[11px] text-forest-400">Nom / الاسم</span>
+                                <span class="font-semibold text-white">MAKRIF Hamza</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-graduation-cap text-earth-400 mt-1"></i>
+                            <div>
+                                <span class="block text-[11px] text-forest-400">Formation / التخصص</span>
+                                <span class="font-semibold text-white">Technico-Commercial en production horticole</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-envelope text-earth-400 mt-1"></i>
+                            <div>
+                                <span class="block text-[11px] text-forest-400">Email / البريد الإلكتروني</span>
+                                <a href="mailto:hamzamakrif@gmail.com" class="font-semibold text-earth-300 hover:underline">hamzamakrif@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-phone text-earth-400 mt-1"></i>
+                            <div>
+                                <span class="block text-[11px] text-forest-400">Téléphone / الهاتف</span>
+                                <a href="tel:+212631867631" class="font-semibold text-earth-300 hover:underline">+212631867631</a>
+                            </div>
+                        </div>
+                        <div class="sm:col-span-2 flex items-start gap-2.5 pt-1 border-t border-forest-800/70">
+                            <i class="fa-solid fa-school text-earth-400 mt-1"></i>
+                            <div>
+                                <span class="block text-[11px] text-forest-400">Établissement / المكان</span>
+                                <span class="font-semibold text-white">Institut des Techniciens Spécialisés en Horticulture de Meknès (ITSHM)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-forest-400">
+                <p>© 2026 AGRI-HMZ. Tous droits réservés.</p>
+                <p class="font-semibold text-forest-200">Conçu et développé par MAKRIF Hamza.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLang = 'fr';
+        let currentCategory = 'all';
+        let authMode = 'login';
+
+        const uiStrings = {
+            fr: {
+                subtitle: "Encyclopédie Horticole & Agronomique du Maroc",
+                navCrops: "Cultures & Variétés",
+                navTraps: "Types de Pièges",
+                navMachinery: "Machinisme Agricole",
+                navAbout: "À Propos",
+                loginBtn: "Connexion",
+                registerBtn: "Créer un compte",
+                heroTitle: "Référentiel Agronomique & Horticole du Maroc : Cultures, Variétés, Pièges & Machinisme",
+                heroDesc: "Fiches complètes structurées en 12 rubriques techniques par culture, types de pièges utilisés au Maroc avec schémas et cibles, machines agricoles et espace membre.",
+                searchPlaceholder: "Rechercher une culture, variété (Duke, Yazmin, Ferragnès...), ravageur, maladie...",
+                catAll: "Toutes les cultures",
+                catBerries: "Petits Fruits (Myrtille & Framboisier)",
+                catRosacees: "Les Rosacées Fruitières",
+                catAromatic: "Plantes Aromatiques",
+                pillTraps: "Types de Pièges",
+                pillMachinery: "Machines Agricoles",
+                sectionTitle: "Fiches Techniques & Variétés",
+                sectionHint: "Cliquez sur une culture pour ouvrir sa fiche complète organisée en 12 sections agronomiques.",
+                trapsTitle: "Types de Pièges Utilisés au Maroc",
+                trapsDesc: "Description détaillée de chaque type de piège, schéma explicatif, insectes ciblés et cultures concernées au Maroc.",
+                machineryTitle: "Machines & Équipements Agricoles au Maroc",
+                machineryDesc: "Présentation et rôle technique des principales machines agricoles utilisées dans les exploitations horticoles et arboricoles au Maroc.",
+                viewSheet: "Ouvrir la Fiche Complète (12 Rubriques)",
+                regions: "Zones au Maroc",
+                countLabel: "cultures",
+                targetInsects: "Insectes ciblés",
+                targetCrops: "Cultures concernées",
+                authLoginTitle: "Connexion à AGRI-HMZ",
+                authRegisterTitle: "Créer un compte AGRI-HMZ",
+                authSub: "Accédez à votre espace membre agronomique au Maroc",
+                tabLogin: "Se connecter",
+                tabRegister: "Nouveau compte",
+                lblFullName: "Nom complet",
+                lblRegion: "Région agricole (optionnel)",
+                lblEmail: "Adresse e-mail",
+                lblPassword: "Mot de passe",
+                submitLogin: "Connexion",
+                submitRegister: "Créer mon compte",
+                logoutBtn: "Déconnexion",
+                msgRegisterOk: "Compte créé avec succès. Vous êtes maintenant connecté.",
+                msgLoginOk: "Connexion réussie.",
+                msgInvalidLogin: "E-mail ou mot de passe incorrect.",
+                sessionActive: "Connecté en tant que :"
+            },
+            ar: {
+                subtitle: "الموسوعة البستانية والزراعية بالمغرب",
+                navCrops: "المحاصيل والأصناف",
+                navTraps: "أنواع المصائد",
+                navMachinery: "الآلات الفلاحية",
+                navAbout: "حول المنصة",
+                loginBtn: "تسجيل الدخول",
+                registerBtn: "فتح حساب",
+                heroTitle: "المرجع البستاني والزراعي بالمغرب: المحاصيل، الأصناف، أنواع المصائد والآلات الفلاحية",
+                heroDesc: "بطاقات شاملة منظمة في 12 محوراً تقنياً لكل محصول، أنواع المصائد المستعملة بالمغرب مع الخطاطات والحشرات المستهدفة والمحاصيل، والآلات الفلاحية، وحساب الأعضاء.",
+                searchPlaceholder: "ابحث عن محصول، صنف (Duke، Yazmin، Ferragnès...)، آفة، أو مرض...",
+                catAll: "جميع المحاصيل",
+                catBerries: "التوتيات (التوت الأزرق وتوت العليق)",
+                catRosacees: "الفصيلة الوردية المثمرة",
+                catAromatic: "النباتات العطرية والطبية",
+                pillTraps: "أنواع المصائد",
+                pillMachinery: "الآلات الفلاحية",
+                sectionTitle: "البطاقات التقنية والأصناف",
+                sectionHint: "اضغط على أي محصول لفتح بطاقته الشاملة المنظمة في 12 محوراً فلاحياً.",
+                trapsTitle: "أنواع المصائد المستعملة بالمغرب",
+                trapsDesc: "شرح كل نوع من المصائد المستعملة في المغرب مع خطاطة توضيحية، الحشرات المستهدفة، والمحاصيل التي توضع فيها.",
+                machineryTitle: "الآلات والمعدات المستعملة في الفلاحة بالمغرب",
+                machineryDesc: "تعريف وشرح كل آلة فلاحية تستعمل في الضيعات والمزارع المغربية ودورها التطبيقي.",
+                viewSheet: "فتح البطاقة الشاملة (12 محوراً)",
+                regions: "مناطق الإنتاج بالمغرب",
+                countLabel: "محاصيل",
+                targetInsects: "الحشرات المستهدفة",
+                targetCrops: "المحاصيل التي توضع فيها",
+                authLoginTitle: "تسجيل الدخول إلى AGRI-HMZ",
+                authRegisterTitle: "فتح حساب جديد في AGRI-HMZ",
+                authSub: "فضاء خاص بالأعضاء والمهتمين بالفلاحة والبستنة بالمغرب",
+                tabLogin: "تسجيل الدخول",
+                tabRegister: "فتح حساب",
+                lblFullName: "الاسم الكامل",
+                lblRegion: "المنطقة الفلاحية (اختياري)",
+                lblEmail: "البريد الإلكتروني",
+                lblPassword: "كلمة المرور",
+                submitLogin: "دخول",
+                submitRegister: "إنشاء الحساب",
+                logoutBtn: "تسجيل الخروج",
+                msgRegisterOk: "تم فتح الحساب وتسجيل الدخول بنجاح.",
+                msgLoginOk: "تم تسجيل الدخول بنجاح.",
+                msgInvalidLogin: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+                sessionActive: "مسجل الدخول باسم:"
+            }
+        };
+
+        const sectionOrderLabels = [
+            { key: "presentation", fr: "1. Présentation générale", ar: "1. تقديم عام" },
+            { key: "classification", fr: "2. Classification botanique", ar: "2. التصنيف النباتي" },
+            { key: "climate", fr: "3. Exigences climatiques", ar: "3. المتطلبات المناخية" },
+            { key: "soil", fr: "4. Exigences pédologiques", ar: "4. المتطلبات الترابية" },
+            { key: "varieties", fr: "5. Variétés", ar: "5. الأصناف" },
+            { key: "planting", fr: "6. Techniques de plantation", ar: "6. تقنيات الغرس" },
+            { key: "irrigation", fr: "7. Irrigation", ar: "7. الري" },
+            { key: "fertilization", fr: "8. Fertilisation", ar: "8. التسميد" },
+            { key: "pruning", fr: "9. Taille et entretien", ar: "9. التقليم والصيانة" },
+            { key: "pests", fr: "10. Ravageurs et maladies", ar: "10. الآفات والأمراض" },
+            { key: "harvest", fr: "11. Récolte et rendement", ar: "11. الحصاد والمردودية" },
+            { key: "sources", fr: "12. Sources bibliographiques", ar: "12. المراجع" }
+        ];
+
+        const cropsData = [
+            {
+                id: "myrtillier",
+                category: "petits_fruits",
+                icon: "fa-circle-dot",
+                color: "bg-berry-700",
+                name: { fr: "Myrtillier (التوت الأزرق)", ar: "التوت الأزرق (Myrtillier)" },
+                scientific: "Vaccinium corymbosum",
+                catLabel: { fr: "Petits Fruits • Ericaceae", ar: "التوتيات • الفصيلة الخلنجيات" },
+                regions: { fr: "Loukkos (Larache), Gharb, Souss-Massa", ar: "اللوكوس (العرائش)، الغرب، سوس ماسة" },
+                summary: {
+                    fr: "Arbrisseau à baies bleues à forte valeur exportatrice au Maroc, exigeant un sol ou substrat acide, un pilotage précis de la fertigation et une protection rigoureuse.",
+                    ar: "شجيرة توت أزرق ذات قيمة تصديرية عالية بالمغرب، تتطلب تربة أو ركيزة حامضية، سقياً وتسميداً دقيقين، ووقاية صارمة."
+                },
+                sections: {
+                    presentation: {
+                        fr: "Le myrtillier cultivé est un arbuste fruitier à baies bleues très recherché pour les marchés d'exportation et frais. Au Maroc, son développement s'est concentré sur le Loukkos, le Gharb et le Souss, avec des conduites en pots/substrats ou en sols préparés.",
+                        ar: "التوت الأزرق شجيرة مثمرة ذات ثمار زرقاء غنية بمضادات الأكسدة ومطلوبة بقوة في التصدير والسوق. تطور إنتاجه بالمغرب أساساً في اللوكوس والغرب وسوس ماسة سواء في الأصص/الركائز أو التربة المهيأة."
+                    },
+                    classification: {
+                        fr: "Règne : Plantae • Division : Magnoliophyta • Classe : Magnoliopsida • Ordre : Ericales • Famille : Ericaceae • Genre : Vaccinium • Espèce : Vaccinium corymbosum L. (et hybrides Southern/Northern Highbush).",
+                        ar: "المملكة: النباتات • الشعبة: كاسيات البذور • الطائفة: ثنائيات الفلقة • الرتبة: الخلنجيات • الفصيلة: الخلنجية (Ericaceae) • الجنس: Vaccinium • النوع: Vaccinium corymbosum."
+                    },
+                    climate: {
+                        fr: "Besoins en froid hivernal variables selon la variété (de ~150 à >800 heures selon les types). Craint les gelées tardives sur fleurs/jeunes fruits, les vents desséchants et les excès thermiques estivaux sans ombrage/brumisation.",
+                        ar: "تختلف متطلباته من البرودة الشتوية حسب الصنف (من حوالي 150 ساعة إلى أكثر من 800 ساعة). يتأثر بصقيع الربيع أثناء الإزهار والعقد وبالرياح القوية والحرارة المفرطة صيفاً."
+                    },
+                    soil: {
+                        fr: "Exige impérativement un milieu acide (pH idéal 4,5 – 5,5 ; tolérance jusqu'à ~5,8 selon conduite), riche en matière organique, très bien drainé et exempt de calcaire actif et de salinité élevée (EC basse).",
+                        ar: "يتطلب وسطاً حامضياً (pH مثالي بين 4.5 و 5.5) غنياً بالمادة العضوية، جيد الصرف وخالياً من الكلس الفعال ومن الملوحة المرتفعة (EC منخفضة)."
+                    },
+                    varieties: {
+                        fr: "• Duke : précoce à mi-précoce, grappes aérées, baies fermes et croquantes.
+• Ventura : faibles besoins en froid, très productif, adapté aux zones côtières/douces.
+• Biloxi : Southern Highbush à très faibles besoins en froid, récolte étalée.
+• Legacy / Star / Emerald : complètent le calendrier selon précocité, calibre et tenue.",
+                        ar: "• Duke: مبكر إلى متوسط التبكير، عناقيد متفرقة، ثمار صلبة ومقرمشة.
+• Ventura: منخفض الاحتياج للبرودة، غزير الإنتاج ومناسب للمناطق المعتدلة.
+• Biloxi: هجين منخفض جداً في البرودة، إنتاج ممتد وحساس لتشبع الجذور.
+• Legacy / Star / Emerald: أصناف مكمّلة حسب التبكير والحجم وثبات الثمار."
+                    },
+                    planting: {
+                        fr: "Plantation en automne ou fin d'hiver selon région et type de plant (motte/pot). Respecter les densités de plantation, l'alignement et l'installation du goutte-à-goutte dès la mise en place, avec apport de matière organique acide si culture en sol.",
+                        ar: "يُغرس في الخريف أو أواخر الشتاء حسب المنطقة ونوع الشتلة (أصص أو ركيزة)، مع احترام المسافات وتجهيز شبكة التنقيط مسبقاً وضمان الصرف الجيد."
+                    },
+                    irrigation: {
+                        fr: "Irrigation localisée (goutte-à-goutte) fréquente et fractionnée pour maintenir une humidité constante sans asphyxie racinaire. Acidification de l'eau (pH ~5,2–5,8) et surveillance continue de l'EC et du drainage.",
+                        ar: "سقي بالتنقيط متكرر ومجزأ للحفاظ على رطوبة متوازنة دون اختناق الجذور، مع تعديل pH ماء الري (حوالي 5.2 – 5.8) ومراقبة الملوحة (EC) ونسبة الصرف."
+                    },
+                    fertilization: {
+                        fr: "Fertigation raisonnée fractionnée selon les stades (pousse, floraison/nouaison, grossissement, maturation) : azote adapté (formes nitrique/ammoniacale équilibrées), phosphore, potassium croissant vers la maturation, calcium, magnésium et fer chélaté contre la chlorose.",
+                        ar: "تسميد عبر الري مجزأ حسب المراحل (النمو، الإزهار والعقد، التحجيم، النضج): أزوت مضبوط، فسفور، رفع البوتاسيوم أثناء التحجيم والنضج، كالسيوم، مغنيسيوم، وحديد مخلبي لتفادي الاصفرار."
+                    },
+                    pruning: {
+                        fr: "Taille hivernale d'aération et de renouvellement : élimination du bois mort, malade, faible ou trop vieux, et régulation de la charge fruitière pour favoriser le calibre et la qualité des baies.",
+                        ar: "تقليم شتوي للتهوية وتجديد الخشب المثمر: إزالة الأغصان الجافة أو المصابة أو الضعيفة والقديمة، وتوازن الحمل لضمان حجم وجودة الثمار."
+                    },
+                    pests: {
+                        fr: "Ravageurs : thrips, pucerons, acariens rouges, cicadelles et Drosophila suzukii. Maladies : pourriture grise (Botrytis cinerea), anthracnose, rouilles/taches foliaires et pourritures racinaires (Phytophthora) si excès d'eau. Lutte intégrée avec respect du DAR.",
+                        ar: "الآفات: التربس، المنّ، الأكاروس الأحمر، الحشرات القافزة وDrosophila suzukii. الأمراض: العفن الرمادي (Botrytis)، الأنثراكنوز، بقع الأوراق، وتعفن الجذور (Phytophthora) عند زيادة الماء. تعتمد المكافحة المندمجة واحترام DAR."
+                    },
+                    harvest: {
+                        fr: "Récolte manuelle échelonnée selon la coloration bleue homogène et la maturité de consommation/export, généralement tôt le matin pour préserver la pruine et la fermeté. Rendements variables selon variété, âge et conduite.",
+                        ar: "جني يدوي متدرج عند اكتمال التلون الأزرق والصلابة المطلوبة للتسويق أو التصدير، ويُفضل في الصباح الباكر للحفاظ على طبقة الشمع (Pruine) وصلابة الثمار. تختلف المردودية حسب الصنف وعمر الشجيرة والتدبير."
+                    },
+                    sources: {
+                        fr: "Référentiels d'arboriculture et de petits fruits au Maroc (INRA Maroc, IAV Hassan II, ITSHM Meknès, guides techniques de fertigation et protection intégrée des cultures).",
+                        ar: "مراجع البستنة والأشجار المثمرة بالمغرب (المعهد الوطني للبحث الزراعي INRA، معهد الحسن الثاني للزراعة والبيطرة، المعهد المتخصص في البستنة بمكناس ITSHM، وأدلة الري والتسميد والمكافحة المندمجة)."
+                    }
+                }
+            },
+            {
+                id: "framboisier",
+                category: "petits_fruits",
+                icon: "fa-leaf",
+                color: "bg-pink-600",
+                name: { fr: "Framboisier (توت العليق)", ar: "توت العليق (Framboisier)" },
+                scientific: "Rubus idaeus",
+                catLabel: { fr: "Petits Fruits • Rosaceae", ar: "التوتيات • الفصيلة الوردية" },
+                regions: { fr: "Souss-Massa, Loukkos, Gharb", ar: "سوس ماسة، اللوكوس، الغرب" },
+                summary: {
+                    fr: "Culture à forte valeur ajoutée conduite souvent sous abri au Maroc, exigeant taille adaptée, fertigation maîtrisée et suivi contre acariens, rouille et ravageurs.",
+                    ar: "محصول ذو قيمة مضافة عالية يُزرع غالباً تحت الأنفاق والبيوت المحمية بالمغرب، ويتطلب تقليماً مناسباً، تسميداً دقيقاً، ومراقبة للأكاروس والصدأ والآفات."
+                },
+                sections: {
+                    presentation: {
+                        fr: "Le framboisier est un arbuste à tiges (cannes) produisant des fruits fragiles et aromatiques très demandés à l'export. Au Maroc, il est majoritairement conduit sous tunnels/serres dans le Souss, le Loukkos et le Gharb.",
+                        ar: "توت العليق شجيرة منتجة لثمار هشة وعطرية ذات قيمة تسويقية عالية للتصدير. يُزرع بالمغرب أساساً تحت البيوت والأنفاق المحمية في سوس واللوكوس والغرب."
+                    },
+                    classification: {
+                        fr: "Règne : Plantae • Division : Magnoliophyta • Classe : Magnoliopsida • Ordre : Rosales • Famille : Rosaceae • Genre : Rubus • Espèce : Rubus idaeus L.",
+                        ar: "المملكة: النباتات • الشعبة: كاسيات البذور • الطائفة: ثنائيات الفلقة • الرتبة: الورديات • الفصيلة: الوردية (Rosaceae) • الجنس: Rubus • النوع: Rubus idaeus."
+                    },
+                    climate: {
+                        fr: "Préfère les températures douces à modérées ; l'excès de chaleur prolongée et la faible humidité relative peuvent nuire à la nouaison et au calibre, tandis qu'une humidité stagnante sous abri favorise les maladies fongiques.",
+                        ar: "يفضل حرارة معتدلة؛ الحرارة المرتفعة جداً قد تؤثر على العقد وحجم الثمار، بينما زيادة الرطوبة الراكدة تحت الأغطية تشجع الأمراض الفطرية."
+                    },
+                    soil: {
+                        fr: "Exige un sol léger à moyen, profond, perméable, bien drainé, sans stagnation d'eau ni salinité excessive, avec un pH légèrement acide à neutre (environ 5,8 – 6,8).",
+                        ar: "يتطلب تربة خفيفة إلى متوسطة، عميقة، نفاذة وجيدة الصرف دون ركود للماء أو ملوحة عالية، مع pH يميل إلى الحامضية الخفيفة إلى المتعادلة (حوالي 5.8 – 6.8)."
+                    },
+                    varieties: {
+                        fr: "• Yazmin : très répandue au Maroc, productive, fruits fermes et bien colorés.
+• Adelita : remontante, productive, fruits fermes et parfumés.
+• Kweli / Kwanza : variétés remontantes vigoureuses nécessitant un bon palissage.",
+                        ar: "• Yazmin: منتشر جداً بالمغرب، جيد الإنتاجية، ثمار صلبة وذات لون جذاب.
+• Adelita: متكرر الإثمار، غزير الإنتاج، ثمار متماسكة وعطرية.
+• Kweli / Kwanza: أصناف متكررة الإثمار قوية النمو وتحتاج إلى تربيط جيد."
+                    },
+                    planting: {
+                        fr: "Plantation sur billons ou en pots/substrats avec drainage efficace, palissage/tuteurage des cannes et installation du goutte-à-goutte. Densité raisonnée pour faciliter l'aération et la récolte.",
+                        ar: "يُغرس على مصاطب أو في أصص/ركائز مع ضمان الصرف الجيد، إقامة أسلاك/دعامات للتربيط، وتجهيز شبكة التنقيط بمسافات تسمح بالتهوية وسهولة الجني."
+                    },
+                    irrigation: {
+                        fr: "Apports d'eau réguliers et adaptés au stade phénologique et à l'évapotranspiration, en évitant les excès d'eau qui asphyxient les racines et les manques d'eau qui réduisent le calibre.",
+                        ar: "سقي منتظم ومضبوط حسب المرحلة الفينولوجية والنتح، مع تفادي زيادة الماء التي تضر بالجذور وتفادي العطش الذي يقلل حجم الثمار."
+                    },
+                    fertilization: {
+                        fr: "Apports équilibrés et fractionnés en N, P, K, Ca et Mg : azote maîtrisé (éviter l'excès en récolte), potassium soutenu pour la fermeté et la saveur, calcium pour la tenue des fruits.",
+                        ar: "تسميد متوازن ومجزأ بعناصر N و P و K و Ca و Mg: ضبط الأزوت (وتفادي الإفراط أثناء الجني)، رفع البوتاسيوم للصلابة والمذاق، والكالسيوم لتماسك الثمار."
+                    },
+                    pruning: {
+                        fr: "Taille adaptée au type variétal (remontant ou non remontant) et au calendrier de production : taille de rabattage, suppression des cannes épuisées ou malades et éclaircissage des pousses pour aérer.",
+                        ar: "تقليم حسب طبيعة الصنف (متكرر الإثمار أو غير متكرر) وبرمجة الإنتاج: تقليم الجائر/السنوي، إزالة السيقان المنهكة أو المصابة، وخف النموات لتوفير التهوية."
+                    },
+                    pests: {
+                        fr: "Ravageurs : acariens rouges/jaunes, pucerons, thrips, lépidoptères et Drosophila suzukii. Maladies : rouille du framboisier, Botrytis, oïdium et pourritures racinaires. Combinaison de lutte culturale, biologique et chimique raisonnée.",
+                        ar: "الآفات: الأكاروسات، المنّ، التربس، اليرقات وDrosophila suzukii. الأمراض: صدأ توت العليق، البوتريتيس، البياض الدقيقي، وتعفن الجذور. يُعتمد الدمج بين الوقاية والمكافحة الحيوية والكيميائية الموجهة."
+                    },
+                    harvest: {
+                        fr: "Récolte manuelle fréquente (tous les 2 à 3 jours en pleine production) lorsque la drupe se détache facilement du réceptacle avec la coloration et la fermeté visées. Réfrigération rapide indispensable.",
+                        ar: "جني يدوي متكرر (كل 2 إلى 3 أيام في ذروة الإنتاج) عند وصول الثمرة للون والصلابة المطلوبة وسهولة انفصالها، مع التبريد السريع للحفاظ على الجودة."
+                    },
+                    sources: {
+                        fr: "Documentation agronomique sur les petits fruits au Maroc (INRA, IAV Hassan II, ITSHM Meknès, fiches techniques de conduite sous abri et protection des cultures).",
+                        ar: "الوثائق التقنية الخاصة بالتوتيات بالمغرب (المعهد الوطني للبحث الزراعي INRA، معهد الحسن الثاني للزراعة والبيطرة، المعهد المتخصص في البستنة بمكناس ITSHM)."
+                    }
+                }
+            },
+            {
+                id: "pommier",
+                category: "rosacees",
+                icon: "fa-apple-whole",
+                color: "bg-red-600",
+                name: { fr: "Pommier (التفاح)", ar: "التفاح (Pommier)" },
+                scientific: "Malus domestica",
+                catLabel: { fr: "Les Rosacées • Arboriculture", ar: "الفصيلة الوردية • الأشجار المثمرة" },
+                regions: { fr: "Midelt, Ifrane, Sefrou, El Hajeb, Azrou", ar: "ميدلت، إفران، صفرو، الحاجب، أزرو" },
+                summary: {
+                    fr: "Arbre fruitier à pépins important dans les zones d'altitude et plateaux du Maroc, exigeant en froid hivernal, éclaircissage, taille et protection contre tavelure, oïdium et carpocapse.",
+                    ar: "شجرة مثمرة تفاحية مهمة في المناطق الجبلية والهضاب بالمغرب، تتطلب برودة شتوية كافية، خفاً وتقليماً، ووقاية من الجرب والبياض الدقيقي والكاربوكابس."
+                },
+                sections: {
+                    presentation: {
+                        fr: "Le pommier est une espèce fruitière à pépins très cultivée dans les régions froides et d'altitude du Maroc (Moyen Atlas, Haut Atlas, Saïss/plateaux), appréciée pour sa production estivale/automnale et son aptitude à la conservation.",
+                        ar: "التفاح من الأشجار المثمرة التفاحية الأساسية في المناطق الباردة والمرتفعة بالمغرب (الأطلس المتوسط، الأطلس الكبير، الهضاب)، ويتميز بإنتاجيته وقابليته للتخزين والتسويق."
+                    },
+                    classification: {
+                        fr: "Règne : Plantae • Division : Magnoliophyta • Classe : Magnoliopsida • Ordre : Rosales • Famille : Rosaceae • Sous-famille : Maloideae • Genre : Malus • Espèce : Malus domestica Borkh.",
+                        ar: "المملكة: النباتات • الشعبة: كاسيات البذور • الطائفة: ثنائيات الفلقة • الرتبة: الورديات • الفصيلة: الوردية (Rosaceae) • الجنس: Malus • النوع: Malus domestica."
+                    },
+                    climate: {
+                        fr: "Nécessite un cumul suffisant d'heures de froid hivernal (souvent ~600 à >1200 h selon variété et porte-greffe) pour une levée de dormance régulière. Sensible aux gelées printanières et aux coups de soleil estivaux intenses.",
+                        ar: "يحتاج إلى ساعات برودة شتوية كافية (تختلف حسب الصنف والأصل) لضمان انتظام تفتح البراعم. حساس لصقيع الربيع ولأشعة الشمس الحارقة صيفاً."
+                    },
+                    soil: {
+                        fr: "Préfère les sols profonds, limono-argileux ou sablo-limoneux, fertiles, bien drainés, avec un pH légèrement acide à neutre (environ 6,0 – 7,0) et une bonne aération racinaire.",
+                        ar: "يفضل التربة العميقة الطينية-الطميية أو الرملية-الطميية، الخصبة وجيدة الصرف، ذات pH يميل إلى الاعتدال (حوالي 6.0 – 7.0) وتهوية جيدة للجذور."
+                    },
+                    varieties: {
+                        fr: "• Golden Delicious : très productive, chair jaune aromatique, nécessite un éclaircissage soigné.
+• Red Delicious / Starking : fruits rouges à bonne conservation.
+• Gala : précoce, bicolore, croquante et sucrée.
+• Fuji / Granny Smith : tardives, fermes et adaptées au stockage/marché.",
+                        ar: "• Golden Delicious: غزير الإنتاج، لب أصفر عطري، يحتاج إلى خف جيد للثمار.
+• Red Delicious / Starking: ثمار حمراء جيدة الحفظ.
+• Gala: أبكر، ثمار متماسكة وحلوة المذاق.
+• Fuji / Granny Smith: متأخرة، صلبة ومناسبة للتخزين والتسويق."
+                    },
+                    planting: {
+                        fr: "Plantation en hiver (hors gel et sols détrempés) en respectant les distances selon vigueur du porte-greffe, la pollinisation croisée si nécessaire et la pose de tuteurs/palissage pour les vergers intensifs.",
+                        ar: "يُغرس خلال الشتاء (خارج فترات الصقيع وتشبع التربة) مع احترام المسافات حسب قوة الأصل، وتوفير الملقحات عند الحاجة والدعامات في الغرس المكثف."
+                    },
+                    irrigation: {
+                        fr: "Irrigation d'appoint ou goutte-à-goutte avec un pic de besoins durant la croissance et le grossissement estival des fruits. Éviter le stress hydrique marqué qui pénalise le calibre.",
+                        ar: "سقي بالتنقيط أو تكميلي يرتفع خلال الصيف في مرحلة تحجيم الثمار، مع تجنب الإجهاد المائي القوي الذي يحد من حجم الثمار."
+                    },
+                    fertilization: {
+                        fr: "Plan de fumure basé sur l'analyse de sol/feuilles : matière organique et azote modulé au printemps, potassium en grossissement pour le calibre et la coloration, calcium et magnésium pour la fermeté et la conservation.",
+                        ar: "تسميد مبني على تحليل التربة والأوراق: مادة عضوية وأزوت مضبوط في الربيع، بوتاسيوم أثناء التحجيم للحجم والتلوين، وكالسيوم ومغنيسيوم للصلابة والحفظ."
+                    },
+                    pruning: {
+                        fr: "Taille hivernale de fructification et d'éclairement, taille en vert si besoin, et éclaircissage manuel ou chimique des fruits pour équilibrer la charge, améliorer le calibre et limiter l'alternance.",
+                        ar: "تقليم شتوي للإثمار ودخول الضوء، وتقليم أخضر عند الحاجة، مع خف الثمار لضبط الحمل وتحسين الحجم وتقليل المعاومة."
+                    },
+                    pests: {
+                        fr: "Maladies : tavelure (Venturia inaequalis), oïdium, moniliose. Ravageurs : carpocapse des pommes, pucerons (lanigère, cendré, vert), acariens et mineuses. Protection intégrée basée sur l'observation et le piégeage.",
+                        ar: "الأمراض: الجرب (Tavelure)، البياض الدقيقي، العفن البني. الآفات: دودة ثمار التفاح (Carpocapse)، المنّ، الأكاروسات وصانعات الأنفاق. تُدار بالمكافحة المندمجة والمصائد."
+                    },
+                    harvest: {
+                        fr: "Récolte échelonnée selon le stade de maturité (fermeté, amidon/indice réfractométrique, coloration) suivant la destination : consommation directe ou conservation frigorifique. Rendements variables selon l'âge, le porte-greffe et la conduite.",
+                        ar: "جني متدرج حسب مؤشرات النضج والوجهة (استهلاك مباشر أو تخزين مبرد). تختلف المردودية حسب عمر البستان والأصل وتقنيات التدبير."
+                    },
+                    sources: {
+                        fr: "Référentiels d'arboriculture fruitière au Maroc (INRA Maroc, IAV Hassan II, ITSHM Meknès, guides techniques sur les rosacées à pépins).",
+                        ar: "مراجع الأشجار المثمرة بالمغرب (المعهد الوطني للبحث الزراعي INRA، معهد الحسن الثاني للزراعة والبيطرة، المعهد المتخصص في البستنة بمكناس ITSHM)."
+                    }
+                }
+            },
+            {
+                id: "amandier",
+                category: "rosacees",
+                icon: "fa-seedling",
+                color: "bg-amber-700",
+                name: { fr: "Amandier (اللوز)", ar: "اللوز (Amandier)" },
+                scientific: "Prunus dulcis",
+                catLabel: { fr: "Les Rosacées • Arboriculture", ar: "الفصيلة الوردية • الأشجار المثمرة" },
+                regions: { fr: "Fès-Meknès, Tadla, Rif, Souss, Oriental", ar: "فاس-مكناس، تادلة، الريف، سوس، الجهة الشرقية" },
+                summary: {
+                    fr: "Arbre fruitier à noyau rustique bien adapté au climat méditerranéen et aux sols calcaires, exigeant pollinisation adaptée, vigilance au gel et protection sanitaire.",
+                    ar: "شجرة مثمرة ذات نواة متحملة للجفاف والتربة الكلسية، تتطلب توافق التلقيح، الحذر من الصقيع، والوقاية من الأمراض والآفات."
+                },
+                sections: {
+                    presentation: {
+                        fr: "L'amandier est cultivé pour ses amandes utilisées en consommation directe, pâtisserie, confiserie et extraction d'huile. Au Maroc, il occupe une place importante dans les zones pluviales et irriguées des régions montagneuses, de piémont et de plaine.",
+                        ar: "اللوز شجرة مثمرة تُزرع من أجل اللوز الحلو المستعمل في الاستهلاك المباشر والحلويات واستخلاص الزيت، وله حضور واسع في عدة مناطق بالمغرب سواء بالبوري أو بالسقي."
+                    },
+                    classification: {
+                        fr: "Règne : Plantae • Division : Magnoliophyta • Classe : Magnoliopsida • Ordre : Rosales • Famille : Rosaceae • Sous-famille : Prunoideae • Genre : Prunus • Espèce : Prunus dulcis (Mill.) D.A. Webb.",
+                        ar: "المملكة: النباتات • الشعبة: كاسيات البذور • الطائفة: ثنائيات الفلقة • الرتبة: الورديات • الفصيلة: الوردية (Rosaceae) • الجنس: Prunus • النوع: Prunus dulcis."
+                    },
+                    climate: {
+                        fr: "Tolère bien la chaleur estivale et la sécheresse relative une fois installé, mais sa floraison souvent précoce l'expose aux gelées printanières ; le choix de variétés à floraison plus tardive ou autofertiles est stratégique.",
+                        ar: "يتحمل حرارة الصيف والجفاف النسبي بعد استقراره، لكن إزهاره المبكر نسبياً يجعله حساساً لصقيع الربيع، لذلك يُفضل اختيار أصناف متأخرة الإزهار أو ذاتية التلقيح."
+                    },
+                    soil: {
+                        fr: "S'adapte aux sols calcaires et caillouteux à condition d'un bon drainage ; redoute l'asphyxie racinaire et les sols trop lourds et mal drainés.",
+                        ar: "يتكيف مع التربة الكلسية والحصوية بشرط توفر صرف جيد للماء؛ ولا يتحمل تشبع الجذور ولا التربة الثقيلة سيئة الصرف."
+                    },
+                    varieties: {
+                        fr: "• Ferragnès & Ferraduel : variétés complémentaires à floraison semi-tardive, appréciées pour leur production et la qualité de l'amandon.
+• Lauranne / Soleta / Belona : autofertiles ou à floraison plus tardive.
+• Marcona : amandon court et savoureux très prisé en transformation.",
+                        ar: "• Ferragnès و Ferraduel: صنفان متكاملان في التلقيح بإزهار شبه متأخر ومردودية جيدة.
+• Lauranne / Soleta / Belona: أصناف ذاتية التلقيح أو متأخرة الإزهار نسبياً.
+• Marcona: لوز قصير بنكهة عالية ومطلوب للصناعات الغذائية."
+                    },
+                    planting: {
+                        fr: "Plantation en repos végétatif (hiver), en veillant à la compatibilité pollinisatrice, à la qualité des plants greffés et à l'espacement adapté au mode de conduite (sec ou irrigué).",
+                        ar: "يُغرس خلال فترة السكون الشتوي مع مراعاة التلقيح المتبادل عند الحاجة، جودة الشتائل المطعّمة، والمسافات المناسبة للنظام البوري أو السقوي."
+                    },
+                    irrigation: {
+                        fr: "Possible en sec dans les zones favorables, mais l'irrigation d'appoint ou localisée (notamment au grossissement et remplissage de l'amande) améliore nettement le rendement et le calibre.",
+                        ar: "يمكن زراعته بالبوري في المناطق الملائمة، لكن السقي التكميلي أو بالتنقيط خصوصاً خلال امتلاء اللوزة يرفع المردودية وحجم الثمار بشكل واضح."
+                    },
+                    fertilization: {
+                        fr: "Fertilisation raisonnée selon le potentiel du verger : apport organique, azote fractionné, bore et zinc en sortie d'hiver pour la nouaison, et potassium pour le remplissage de l'amandon.",
+                        ar: "تسميد مضبوط حسب إمكانات الضيعة: مادة عضوية، أزوت مجزأ، بورون وزنك في بداية الربيع لدعم العقد، وبوتاسيوم لامتلاء اللوزة."
+                    },
+                    pruning: {
+                        fr: "Taille de formation les premières années puis taille d'entretien/rénovation pour maintenir l'éclairement interne du houppier et renouveler les rameaux fructifères.",
+                        ar: "تقليم تكويني في السنوات الأولى ثم تقليم صيانة وتجديد للحفاظ على إنارة وتهوية التاج وتجديد الأغصان المثمرة."
+                    },
+                    pests: {
+                        fr: "Maladies : moniliose des fleurs/rameaux, coryneum (maladie des taches criblées), rouille. Ravageurs : pucerons, capnode, anarsia, acariens et punaises. Surveillance précoce dès le débourrement et la floraison.",
+                        ar: "الأمراض: لفحة الأزهار والأغصان (Moniliose)، التثقب (Coryneum)، الصدأ. الآفات: المنّ، Capnode، Anarsia، الأكاروسات والبق. تتطلب مراقبة مبكرة منذ تفتح البراعم والإزهار."
+                    },
+                    harvest: {
+                        fr: "Récolte lorsque le brou (enveloppe verte) s'ouvre et sèche suffisamment pour faciliter le gaulage ou la récolte mécanisée, suivie d'un séchage rapide et propre pour éviter les moisissures.",
+                        ar: "يُجنى عندما يتشقق الغلاف الخارجي (Le brou) وتنضج اللوزة جيداً، مع ضرورة التجفيف السريع والنظيف بعد الجني لتفادي الفطريات."
+                    },
+                    sources: {
+                        fr: "Guides techniques arboricoles au Maroc (INRA Maroc, IAV Hassan II, ITSHM Meknès, fiches de conduite de l'amandier).",
+                        ar: "الأدلة التقنية للأشجار المثمرة بالمغرب (المعهد الوطني للبحث الزراعي INRA، معهد الحسن الثاني للزراعة والبيطرة، المعهد المتخصص في البستنة بمكناس ITSHM)."
+                    }
+                }
+            },
+            {
+                id: "pecher",
+                category: "rosacees",
+                icon: "fa-sun",
+                color: "bg-orange-500",
+                name: { fr: "Pêcher (الخوخ)", ar: "الخوخ (Pêcher)" },
+                scientific: "Prunus persica",
+                catLabel: { fr: "Les Rosacées • Arboriculture", ar: "الفصيلة الوردية • الأشجار المثمرة" },
+                regions: { fr: "Meknès, Fès, Beni Mellal, Marrakech, Gharb", ar: "مكناس، فاس، بني ملال، مراكش، الغرب" },
+                summary: {
+                    fr: "Arbre fruitier à noyau à croissance rapide, exigeant une taille annuelle, un éclaircissage des fruits, une prévention de la cloque et la lutte contre tordeuse et cératite.",
+                    ar: "شجرة مثمرة ذات نواة سريعة النمو، تتطلب تقليماً سنوياً، خف الثمار، وقاية من تجعد الأوراق (Cloque)، ومكافحة عثة الخوخ وذبابة الفاكهة."
+                },
+                sections: {
+                    presentation: {
+                        fr: "Le pêcher produit des fruits charnus à noyau appréciés pour leur saveur, leur précocité ou leur échelonnement variétal. Au Maroc, il est cultivé dans plusieurs bassins de production, du Saïss et Tadla jusqu'au Haouz et au Gharb.",
+                        ar: "الخوخ شجرة مثمرة ذات نواة تنتج ثماراً عصيرية مرغوبة، وتنتشر زراعته بالمغرب في عدة مناطق إنتاجية من سايس وتادلة إلى الحوز والغرب."
+                    },
+                    classification: {
+                        fr: "Règne : Plantae • Division : Magnoliophyta • Classe : Magnoliopsida • Ordre : Rosales • Famille : Rosaceae • Sous-famille : Prunoideae • Genre : Prunus • Espèce : Prunus persica (L.) Batsch.",
+                        ar: "المملكة: النباتات • الشعبة: كاسيات البذور • الطائفة: ثنائيات الفلقة • الرتبة: الورديات • الفصيلة: الوردية (Rosaceae) • الجنس: Prunus • النوع: Prunus persica."
+                    },
+                    climate: {
+                        fr: "Besoins en froid variables selon les variétés (faibles besoins pour les précoces des zones douces, moyens pour les variétés de saison). Sensible aux gelées printanières et aux excès d'humidité favorisant les pourritures.",
+                        ar: "تختلف متطلباته من البرودة حسب الصنف (منخفضة في الأصناف المبكرة للمناطق الدافئة ومتوسطة في أصناف الموسم). حساس لصقيع الربيع وللرطوبة المفرطة المسببة للعفن."
+                    },
+                    soil: {
+                        fr: "Requiert un sol sain, léger à moyen, profond et très bien drainé. Craint fortement l'asphyxie racinaire, l'excès d'humidité stagnante et le calcaire actif élevé sans porte-greffe adapté.",
+                        ar: "يتطلب تربة سليمة، خفيفة إلى متوسطة، عميقة وجيدة الصرف جداً. حساس بشدة لاختناق الجذور وتجمع الماء وللكلس الفعال العالي دون أصل ملائم."
+                    },
+                    varieties: {
+                        fr: "• Springcrest / Flavorcrest : variétés précoces à chair jaune demandant un bon éclaircissage.
+• Rich Lady / O'Henry : variétés très recherchées pour leur calibre, coloration et qualité gustative.
+• Variétés à faibles besoins en froid : adaptées aux récoltes précoces en climats doux.",
+                        ar: "• Springcrest / Flavorcrest: أصناف مبكرة ذات لب أصفر وتحتاج إلى خف جيد.
+• Rich Lady / O'Henry: أصناف مطلوبة بقوة لحجمها وتلوينها وجودتها.
+• أصناف منخفضة الاحتياج للبرودة: مناسبة للتبكير في المناطق الدافئة."
+                    },
+                    planting: {
+                        fr: "Plantation en hiver sur sol bien préparé et drainé, en respectant les distances selon le porte-greffe et la conduite (gobelet ou axe/haie fruitière) et en mettant en place l'irrigation.",
+                        ar: "يُغرس شتاءً في تربة مهيأة وجيدة الصرف مع احترام المسافات حسب الأصل ونظام التربية (كأسي أو سياج مثمر) وتجهيز السقي."
+                    },
+                    irrigation: {
+                        fr: "Irrigation régulière avec augmentation progressive jusqu'au grossissement des fruits. Éviter les à-coups hydriques qui nuisent au calibre et peuvent provoquer des éclatements.",
+                        ar: "سقي منتظم يرتفع تدريجياً حتى مرحلة تحجيم الثمار، مع تجنب التقلبات الحادة في الرطوبة التي تضر بالحجم وقد تسبب تشقق الثمار."
+                    },
+                    fertilization: {
+                        fr: "Azote fractionné au printemps, fer chélaté si nécessaire en sol calcaire, potassium important au grossissement pour le calibre et la teneur en sucres, sans excès d'azote tardif.",
+                        ar: "أزوت مجزأ في الربيع، حديد مخلبي عند الحاجة في التربة الكلسية، وبوتاسيوم مهم أثناء التحجيم للحجم والسكريات مع تفادي فائض الأزوت المتأخر."
+                    },
+                    pruning: {
+                        fr: "Taille annuelle indispensable (le pêcher fructifie sur les rameaux d'un an) pour renouveler la végétation, équilibrer la charge et éclairer l'intérieur de l'arbre, complétée par l'éclaircissage des fruits.",
+                        ar: "تقليم سنوي ضروري لأن الإثمار يتم على أغصان عمرها سنة، وذلك لتجديد الخشب وتوازن الحمل وتهوية التاج، مرفوقاً بخف الثمار."
+                    },
+                    pests: {
+                        fr: "Maladies : cloque du pêcher (Taphrina deformans), moniliose, oïdium, criblure. Ravageurs : pucerons, tordeuse orientale du pêcher, cératite (mouche méditerranéenne) et acariens. Traitement cloque préventif avant débourrement.",
+                        ar: "الأمراض: تجعد الأوراق (Cloque)، العفن البني (Moniliose)، البياض الدقيقي. الآفات: المنّ، عثة الخوخ الشرقية، ذبابة الفاكهة (Cératite)، والأكاروسات. الوقاية من Cloque أساسية قبل تفتح البراعم."
+                    },
+                    harvest: {
+                        fr: "Récolte manuelle en plusieurs passages selon l'évolution de la couleur de fond, de la fermeté et du taux de sucre, adaptée au transport et au marché visé.",
+                        ar: "جني يدوي على عدة مراحل حسب تدرج اللون والصلابة ونسبة السكريات، وبما يتلاءم مع النقل والتسويق."
+                    },
+                    sources: {
+                        fr: "Référentiels d'arboriculture fruitière au Maroc (INRA Maroc, IAV Hassan II, ITSHM Meknès, guides de protection phytosanitaire des arbres à noyau).",
+                        ar: "مراجع الأشجار المثمرة بالمغرب (المعهد الوطني للبحث الزراعي INRA، معهد الحسن الثاني للزراعة والبيطرة، المعهد المتخصص في البستنة بمكناس ITSHM)."
+                    }
+                }
+            },
+            {
+                id: "nectarinier",
+                category: "rosacees",
+                icon: "fa-fire-flame-curved",
+                color: "bg-rose-600",
+                name: { fr: "Nectarinier (النكتارين)", ar: "النكتارين (Nectarinier)" },
+                scientific: "Prunus persica var. nucipersica",
+                catLabel: { fr: "Les Rosacées • Arboriculture", ar: "الفصيلة الوردية • الأشجار المثمرة" },
+                regions: { fr: "Meknès, Sefrou, Beni Mellal, Haouz", ar: "مكناس، صفرو، بني ملال، الحوز" },
+                summary: {
+                    fr: "Forme de pêcher à épiderme lisse sans duvet, très appréciée mais plus sensible aux thrips, à l'oïdium, aux monilioses et aux marques sur la peau.",
+                    ar: "صنف من الخوخ ذو قشرة ملساء خالية من الزغب، مرغوب جداً لكنه أكثر حساسية للتربس والبياض الدقيقي والعفن البني وعلامات القشرة."
+                },
+                sections: {
+                    presentation: {
+                        fr: "Le nectarinier est une variété botanique de pêcher caractérisée par une peau lisse et brillante dépourvue de poils. Sa qualité visuelle et gustative est très recherchée, mais l'absence de duvet exige une vigilance sanitaire renforcée.",
+                        ar: "النكتارين صنف نباتي من الخوخ يتميز بقشرة ملساء لامعة خالية من الزغب. يحظى بإقبال كبير لجودته ومظهره، لكن غياب الزغب يتطلب دقة أكبر في الوقاية والمراقبة."
+                    },
+                    classification: {
+                        fr: "Règne : Plantae • Division : Magnoliophyta • Classe : Magnoliopsida • Ordre : Rosales • Famille : Rosaceae • Genre : Prunus • Espèce/Variété : Prunus persica var. nucipersica.",
+                        ar: "المملكة: النباتات • الشعبة: كاسيات البذور • الطائفة: ثنائيات الفلقة • الرتبة: الورديات • الفصيلة: الوردية (Rosaceae) • الجنس: Prunus • النوع: Prunus persica var. nucipersica."
+                    },
+                    climate: {
+                        fr: "Proche de celui du pêcher selon les variétés, avec une sensibilité particulière aux pluies/humidité en fin de maturation (risque de pourriture et de micro-fissures) et aux écarts thermiques.",
+                        ar: "قريب من متطلبات الخوخ حسب الصنف، مع حساسية خاصة للرطوبة والأمطار قرب النضج (خطر التعفن والتشقق) وتقلبات الحرارة."
+                    },
+                    soil: {
+                        fr: "Sol sain, perméable, bien drainé et équilibré, sans excès d'eau ni salinité. Un bon drainage est essentiel pour éviter le dépérissement racinaire.",
+                        ar: "تربة سليمة، نفاذة، جيدة الصرف ومتوازنة دون زيادة في الماء أو الملوحة، مع ضرورة الصرف الجيد لتفادي تدهور الجذور."
+                    },
+                    varieties: {
+                        fr: "• Big Top : variété majeure très appréciée pour sa coloration rouge, sa fermeté et son équilibre sucre/acidité.
+• Nectared / Fantasia / Sweet Lady : séries permettant d'échelonner la récolte selon le calibre et la texture souhaités.",
+                        ar: "• Big Top: صنف رئيسي معروف بتلوينه الأحمر وصلابته وتوازن حلاوته وحموضته.
+• Nectared / Fantasia / Sweet Lady: أصناف تساعد على تنويع فترات الجني والحجم والقوام."
+                    },
+                    planting: {
+                        fr: "Plantation hivernale en sol bien aéré et drainé, avec respect des distances de plantation, du choix du porte-greffe et de la mise en place de l'irrigation.",
+                        ar: "يُغرس شتاءً في تربة جيدة التهوية والصرف مع احترام المسافات والأصل الملائم وتجهيز نظام الري."
+                    },
+                    irrigation: {
+                        fr: "Irrigation régulière et maîtrisée, particulièrement importante lors du grossissement, pour limiter les fentes cuticulaires et maintenir une bonne qualité des fruits.",
+                        ar: "سقي منتظم ومضبوط، خاصة خلال مرحلة التحجيم، للحد من تشقق القشرة الملساء والحفاظ على جودة الثمار."
+                    },
+                    fertilization: {
+                        fr: "Apports équilibrés en azote, phosphore, potassium, calcium et oligo-éléments (fer, zinc, bore). Éviter l'excès d'azote qui fragilise la végétation et favorise les maladies.",
+                        ar: "تسميد متوازن بعناصر الأزوت والفسفور والبوتاسيوم والكالسيوم والعناصر الصغرى (الحديد، الزنك، البورون)، مع تجنب الإفراط في الأزوت."
+                    },
+                    pruning: {
+                        fr: "Taille annuelle de renouvellement et d'aération pour assurer une bonne pénétration de la lumière (coloration et qualité des fruits) et éclaircissage des fruits.",
+                        ar: "تقليم سنوي لتجديد الأغصان وتوفير الإضاءة والتهوية داخل التاج لتحسين التلوين والجودة، مرفوقاً بخف الثمار."
+                    },
+                    pests: {
+                        fr: "Ravageurs : thrips (très dommageables sur peau lisse), pucerons, tordeuse orientale, cératite et acariens. Maladies : cloque, oïdium et moniliose. Suivi attentif dès la floraison et la chute des pétales.",
+                        ar: "الآفات: التربس (تأثيره واضح على القشرة الملساء)، المنّ، عثة الخوخ، ذبابة الفاكهة والأكاروسات. الأمراض: Cloque، البياض الدقيقي والعفن البني. تتطلب متابعة دقيقة منذ الإزهار."
+                    },
+                    harvest: {
+                        fr: "Récolte manuelle délicate en évitant les chocs et marques sur la peau lisse, à la maturité commerciale adaptée au circuit de distribution.",
+                        ar: "جني يدوي حذر لتفادي الصدمات والخدوش على القشرة الملساء عند الوصول إلى النضج المناسب للتسويق."
+                    },
+                    sources: {
+                        fr: "Référentiels horticoles au Maroc (INRA Maroc, IAV Hassan II, ITSHM Meknès, guides techniques sur le pêcher et le nectarinier).",
+                        ar: "المراجع البستانية بالمغرب (المعهد الوطني للبحث الزراعي INRA، معهد الحسن الثاني للزراعة والبيطرة، المعهد المتخصص في البستنة بمكناس ITSHM)."
+                    }
+                }
+            },
+            {
+                id: "romarin",
+                category: "aromatiques",
+                icon: "fa-spa",
+                color: "bg-emerald-700",
+                name: { fr: "Romarin (إكليل الجبل / أزير)", ar: "إكليل الجبل / أزير (Romarin)" },
+                scientific: "Salvia rosmarinus",
+                catLabel: { fr: "Plantes Aromatiques & Médicinales", ar: "النباتات العطرية والطبية" },
+                regions: { fr: "Oriental, Moyen Atlas, Haut Atlas, Fès-Meknès", ar: "الجهة الشرقية، الأطلس المتوسط، الأطلس الكبير، فاس-مكناس" },
+                summary: {
+                    fr: "Arbrisseau aromatique et médicinal méditerranéen emblématique du Maroc, cultivé ou exploité pour ses feuilles et huiles essentielles selon son chémotype.",
+                    ar: "شجيرة عطرية وطبية متوسطية معروفة بالمغرب، تُزرع أو تُستغل لأوراقها وزيوتها الأساسية حسب التركيب الكيميائي (Chémotype)."
+                },
+                sections: {
+                    presentation: {
+                        fr: "Le romarin est une plante aromatique et médicinale vivace très présente dans les paysages et filières PAM du Maroc. Il est valorisé en feuilles séchées, extraits et huiles essentielles pour la parfumerie, la cosmétique, l'agroalimentaire et la phytothérapie.",
+                        ar: "إكليل الجبل (أزير) نبتة عطرية وطبية معمرة ذات مكانة مهمة في قطاع النباتات العطرية والطبية بالمغرب، وتُثمن أوراقها وزيوتها الأساسية في مجالات التجميل والعطور والغذاء والصحة."
+                    },
+                    classification: {
+                        fr: "Règne : Plantae • Division : Magnoliophyta • Classe : Magnoliopsida • Ordre : Lamiales • Famille : Lamiaceae • Genre : Salvia • Espèce : Salvia rosmarinus Spenn. (syn. Rosmarinus officinalis L.).",
+                        ar: "المملكة: النباتات • الشعبة: كاسيات البذور • الطائفة: ثنائيات الفلقة • الرتبة: الشفويات • الفصيلة: الشفوية (Lamiaceae) • الجنس: Salvia • النوع: Salvia rosmarinus."
+                    },
+                    climate: {
+                        fr: "Espèce méditerranéenne héliophile adaptée au plein soleil et aux climats secs à semi-arides ou d'altitude. Résiste bien à la chaleur et à la sécheresse une fois établie, mais craint l'excès d'humidité stagnante.",
+                        ar: "نبتة متوسطية محبة للشمس وتلائم المناخ الجاف إلى شبه الجاف أو الجبلي، تتحمل الحرارة والجفاف بعد استقرارها ولكنها لا تتحمل ركود الماء."
+                    },
+                    soil: {
+                        fr: "Préfère les sols calcaires, caillouteux ou sablo-limoneux, légers et impérativement bien drainés. L'excès d'eau et le mauvais drainage constituent un facteur limitant majeur.",
+                        ar: "تفضل التربة الكلسية أو الحصوية أو الرملية الخفيفة، بشرط أن تكون جيدة الصرف جداً؛ فزيادة الماء وضعف الصرف من أبرز العوامل المعيقة."
+                    },
+                    varieties: {
+                        fr: "• Chémotype à 1,8-Cinéole : profil frais et camphré-eucalyptolé très fréquent au Maroc.
+• Chémotype à Verbénone / Camphre : profils distincts selon l'origine et la composition de l'huile essentielle.
+• Port dressé ou prostré : selon l'usage (récolte de biomasse ou aménagement/fixation).",
+                        ar: "• نمط 1,8-Cinéole: رائحة منعشة وشائع في عدة مناطق بالمغرب.
+• نمط Verbénone أو Camphre: أنماط تختلف حسب التركيب الكيميائي للزيت الأساسي والوسط.
+• نمو قائم أو زاحف: يختلف حسب الغرض (إنتاج الكتلة أو التثبيت والتنسيق)."
+                    },
+                    planting: {
+                        fr: "Multiplication par bouturage semi-ligneux ou plants en motte/godet au printemps ou à l'automne, sur terrain propre et drainé, avec un espacement permettant l'entretien et la coupe.",
+                        ar: "تُكاثر بالعقل نصف الخشبية أو الشتائل في الربيع أو الخريف على أرض نظيفة وجيدة الصرف مع ترك مسافات مناسبة للصيانة والحصاد."
+                    },
+                    irrigation: {
+                        fr: "Irrigation modérée à la reprise puis espacée selon le climat ; un stress hydrique léger et contrôlé favorise souvent la concentration en composés aromatiques.",
+                        ar: "سقي معتدل عند الغرس ثم متباعد حسب الظروف المناخية؛ الإجهاد المائي الخفيف المدروس غالباً ما يرفع تركيز الزيوت الأساسية."
+                    },
+                    fertilization: {
+                        fr: "Besoins modérés : un apport organique raisonné à l'installation et une fertilisation légère suffisent souvent. Un excès d'azote favorise le feuillage aqueux au détriment de la teneur en huile essentielle.",
+                        ar: "احتياجاتها معتدلة: يكفي غالباً سماد عضوي متوازن عند التهيئة وتسميد خفيف؛ فالإفراط في الأزوت يزيد الكتلة الخضراء على حساب نسبة الزيت الأساسي."
+                    },
+                    pruning: {
+                        fr: "Taille ou coupe d'entretien régulière pour aérer le centre de la touffe, éviter le vieillissement excessif du bois et stimuler de jeunes pousses aromatiques.",
+                        ar: "تقليم أو قص دوري لتهوية قلب الشجيرة، تفادي شيخوخة الخشب، وتحفيز نمو خلفات فتية غنية بالمركبات العطرية."
+                    },
+                    pests: {
+                        fr: "Relativement peu sensible aux ravageurs lorsqu'elle est bien drainée et aérée ; surveiller ponctuellement acariens, cicadelles, pucerons ou pourritures racinaires liées à l'excès d'eau. Privilégier les méthodes sans résidus.",
+                        ar: "قليلة الحساسية للآفات عند توفر الصرف والتهوية؛ تُراقب ظرفياً للأكاروسات أو الحشرات الماصة أو تعفن الجذور عند زيادة الماء، مع تفضيل الطرق الخالية من المتبقيات."
+                    },
+                    harvest: {
+                        fr: "Récolte des sommités feuillées/fleuries selon le cahier des charges (feuilles séchées ou distillation d'huile essentielle), en évitant les heures les plus chaudes pour limiter la volatilisation des huiles essentielles.",
+                        ar: "يُحصد الجزء الخضري/الزهري حسب الغرض (تجفيف أو تقطير الزيت الأساسي)، مع تجنب ساعات الذروة الحرارية للحد من تطاير الزيوت الطيارة."
+                    },
+                    sources: {
+                        fr: "Travaux et guides sur les plantes aromatiques et médicinales au Maroc (INRA Maroc, IAV Hassan II, ITSHM Meknès, filière PAM).",
+                        ar: "مراجع النباتات العطرية والطبية بالمغرب (المعهد الوطني للبحث الزراعي INRA، معهد الحسن الثاني للزراعة والبيطرة، المعهد المتخصص في البستنة بمكناس ITSHM)."
+                    }
+                }
+            }
+        ];
+
+        const trapsData = [
+            {
+                id: "pheromone",
+                badge: "Phéromone sexuelle",
+                title: { fr: "Piège Delta à Phéromone", ar: "مصيدة دلتا الفرمونية (Piège Delta à Phéromone)" },
+                desc: {
+                    fr: "Piège triangulaire fermé en haut et ouvert sur deux côtés avec une plaque engluée et une capsule diffuseur de phéromone sexuelle spécifique. Il attire sélectivement les mâles d'une espèce donnée pour suivre l'apparition et le pic des vols.",
+                    ar: "مصيدة مثلثة مغلقة من الأعلى ومفتوحة من الجانبين تحتوي على لوحة لاصقة وكبسولة فرمونية خاصة بنوع معين من الحشرات. تجذب الذكور بدقة لمتابعة بداية الطيران وذروته."
+                },
+                insects: {
+                    fr: "Carpocapse des pommes (Cydia pomonella), Tordeuse orientale du pêcher (Grapholita molesta), Anarsia lineatella et autres lépidoptères ravageurs.",
+                    ar: "دودة ثمار التفاح (Carpocapse)، عثة الخوخ الشرقية (Tordeuse orientale)، Anarsia، وبعض الفراشات الضارة."
+                },
+                crops: {
+                    fr: "Pommier, Pêcher, Nectarinier, Amandier et autres vergers fruitiers au Maroc.",
+                    ar: "التفاح، الخوخ، النكتارين، اللوز وأشجار الفاكهة المثمرة بالمغرب."
+                },
+                svg: `
+                <svg viewBox="0 0 360 155" class="w-full h-36 rounded-xl bg-sky-50/60 border border-sky-200 mb-3">
+                    <line x1="180" y1="8" x2="180" y2="34" stroke="#334155" stroke-width="2"/>
+                    <polygon points="100,98 180,34 260,98" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+                    <line x1="100" y1="98" x2="260" y2="98" stroke="#0369a1" stroke-width="3"/>
+                    <rect x="118" y="92" width="124" height="5" fill="#facc15"/>
+                    <circle cx="180" cy="68" r="6" fill="#dc2626"/>
+                    <text x="190" y="71" font-size="9.5" font-weight="bold" fill="#991b1b">Phéromone</text>
+                    <text x="180" y="114" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#854d0e">Plaque engluée (mâles capturés)</text>
+                    <text x="180" y="138" text-anchor="middle" font-size="9.5" fill="#334155">Suspendu dans le tiers supérieur du verger</text>
+                </svg>`
+            },
+            {
+                id: "chromatique",
+                badge: "Piège chromatique",
+                title: { fr: "Pièges Chromatiques Englués (Bleu & Jaune)", ar: "المصائد اللونية اللاصقة (الزرقاء والصفراء)" },
+                desc: {
+                    fr: "Plaques plastifiées recouvertes de colle entomologique. Le bleu attire fortement les thrips, tandis que le jaune attire pucerons ailés, aleurodes, cicadelles et mouches mineuses.",
+                    ar: "ألواح مغطاة بمادة لاصقة حشرية؛ يجذب اللون الأزرق التربس بشكل كبير، بينما يجذب اللون الأصفر المنّ المجنح والذبابة البيضاء والحشرات القافزة."
+                },
+                insects: {
+                    fr: "Thrips (bleu), Pucerons ailés, Aleurodes, Cicadelles et Mouches mineuses (jaune).",
+                    ar: "التربس (بالأزرق)، المنّ المجنح، الذبابة البيضاء، الحشرات القافزة وصانعات الأنفاق (بالأصفر)."
+                },
+                crops: {
+                    fr: "Myrtillier, Framboisier, Nectarinier, Pêcher, Pommier et cultures sous abri ou plein champ.",
+                    ar: "التوت الأزرق، توت العليق، النكتارين، الخوخ، التفاح والمحاصيل المحمية والمفتوحة."
+                },
+                svg: `
+                <svg viewBox="0 0 360 155" class="w-full h-36 rounded-xl bg-amber-50/50 border border-amber-200 mb-3">
+                    <rect x="85" y="26" width="75" height="62" rx="5" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+                    <text x="122" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">BLEU</text>
+                    <text x="122" y="70" text-anchor="middle" font-size="9" fill="#dbeafe">Thrips</text>
+                    <rect x="200" y="26" width="75" height="62" rx="5" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+                    <text x="237" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#422006">JAUNE</text>
+                    <text x="237" y="70" text-anchor="middle" font-size="9" fill="#713f12">Pucerons / Aleurodes</text>
+                    <text x="180" y="114" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#334155">Placés juste au-dessus des jeunes pousses et fleurs</text>
+                    <text x="180" y="138" text-anchor="middle" font-size="9.5" fill="#64748b">Relevé régulier pour détecter les premiers vols</text>
+                </svg>`
+            },
+            {
+                id: "alimentaire",
+                badge: "Attractif alimentaire",
+                title: { fr: "Piège Alimentaire / Attractif Liquide ou Sec", ar: "المصيدة الغذائية / الجاذبة (Liquid / Attractant)" },
+                desc: {
+                    fr: "Piège muni d'un attractif alimentaire (protéine hydrolysée, levure, vinaigre ou attractif spécifique) qui attire les adultes vers l'intérieur du piège où ils sont piégés.",
+                    ar: "مصيدة تعتمد على مادة جاذبة غذائية (بروتين متحلل، خميرة، خل أو جاذب خاص) لاستقطاب الحشرات البالغة وحجزها داخل المصيدة."
+                },
+                insects: {
+                    fr: "Mouche méditerranéenne des fruits (Cératite / Ceratitis capitata) et Drosophila suzukii.",
+                    ar: "ذبابة البحر الأبيض المتوسط (Cératite) وذباب الخل الآسيوي (Drosophila suzukii)."
+                },
+                crops: {
+                    fr: "Pêcher, Nectarinier, Pommier, Myrtillier et Framboisier (notamment dès l'approche de la maturité).",
+                    ar: "الخوخ، النكتارين، التفاح، التوت الأزرق وتوت العليق (خاصة مع اقتراب النضج)."
+                },
+                svg: `
+                <svg viewBox="0 0 360 155" class="w-full h-36 rounded-xl bg-rose-50/40 border border-rose-200 mb-3">
+                    <rect x="135" y="24" width="90" height="86" rx="15" fill="#fef3c7" stroke="#964f37" stroke-width="2.5"/>
+                    <rect x="163" y="10" width="34" height="15" rx="3" fill="#964f37"/>
+                    <path d="M 137 74 Q 180 68 223 74 L 223 95 Q 223 108 209 108 L 151 108 Q 137 108 137 95 Z" fill="#f59e0b" fill-opacity="0.7"/>
+                    <circle cx="152" cy="46" r="5" fill="#ffffff" stroke="#7a4132" stroke-width="1.5"/>
+                    <circle cx="208" cy="46" r="5" fill="#ffffff" stroke="#7a4132" stroke-width="1.5"/>
+                    <text x="180" y="94" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#7c2d12">Attractif</text>
+                    <text x="180" y="132" text-anchor="middle" font-size="9.5" fill="#334155">Surveillance et piégeage des mouches des fruits</text>
+                </svg>`
+            },
+            {
+                id: "trimedlure",
+                badge: "Phéromone / Paraphéromone",
+                title: { fr: "Piège à Trimedlure / Attractif Spécifique Cératite", ar: "مصيدة Trimedlure الخاصة بذبابة الفاكهة" },
+                desc: {
+                    fr: "Piège spécifique combinant un diffuseur attractif (ex. trimedlure pour les mâles de cératite) et un système de rétention, très utilisé dans le suivi des vergers fruitiers au Maroc.",
+                    ar: "مصيدة متخصصة تضم مادة جاذبة (مثل Trimedlure لجذب ذكور Cératite) مع آلية احتجاز، وتُستعمل على نطاق واسع في تتبع بساتين الفاكهة بالمغرب."
+                },
+                insects: {
+                    fr: "Mouche méditerranéenne des fruits (Ceratitis capitata).",
+                    ar: "ذبابة البحر الأبيض المتوسط (Ceratitis capitata)."
+                },
+                crops: {
+                    fr: "Pêcher, Nectarinier, Pommier et autres arbres fruitiers sensibles aux piqûres de cératite.",
+                    ar: "الخوخ، النكتارين، التفاح وأشجار الفاكهة المعرضة لإصابة ذبابة الفاكهة."
+                },
+                svg: `
+                <svg viewBox="0 0 360 155" class="w-full h-36 rounded-xl bg-emerald-50/50 border border-emerald-200 mb-3">
+                    <ellipse cx="180" cy="64" rx="58" ry="36" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/>
+                    <circle cx="180" cy="64" r="7" fill="#dc2626"/>
+                    <text x="180" y="50" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#065f46">Diffuseur Cératite</text>
+                    <text x="180" y="85" text-anchor="middle" font-size="9" fill="#047857">Entrées latérales</text>
+                    <text x="180" y="122" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#334155">Permet d'alerter avant la ponte sur les fruits</text>
+                    <text x="180" y="140" text-anchor="middle" font-size="9" fill="#64748b">Renouveler la capsule selon notice</text>
+                </svg>`
+            }
+        ];
+
+        const machineryData = [
+            {
+                icon: "fa-tractor",
+                color: "bg-forest-800",
+                name: { fr: "Tracteur Agricole (الجرار الفلاحي)", ar: "الجرار الفلاحي (Tracteur Agricole)" },
+                desc: {
+                    fr: "Machine motrice principale de l'exploitation agricole au Maroc. Il fournit la puissance de traction, la prise de force (PDF) et l'hydraulique pour entraîner les outils de travail du sol, pulvérisateurs, remorques et équipements de récolte.",
+                    ar: "الآلة المحركة الرئيسية في الضيعة الفلاحية بالمغرب؛ توفر قوة الجر ومأخذ الحركة (PDF) والنظام الهيدروليكي لتشغيل مختلف المعدات كالمحاريث والرشاشات والمقطورات."
+                }
+            },
+            {
+                icon: "fa-layer-group",
+                color: "bg-earth-700",
+                name: { fr: "Charrue à Disques ou à Socs (المحراث القرصي أو المحراث ذو السكك)", ar: "المحراث القرصي أو ذو السكك (Charrue)" },
+                desc: {
+                    fr: "Outil de travail du sol utilisé pour le labour et le retournement ou l'ameublissement de la couche superficielle avant implantation ou préparation des parcelles.",
+                    ar: "آلة لإعداد وتهيئة التربة (الحرث، قلب التربة أو تفكيكها) قبل الغرس أو الزراعة لتحسين البنية والتهوية."
+                }
+            },
+            {
+                icon: "fa-grip-lines",
+                color: "bg-amber-700",
+                name: { fr: "Cover-Crop / Herse à Disques & Cultivateur (الكوفر كروب والآلات التكميلية)", ar: "الكوفر كروب والمعدات التكميلية (Cover-crop / Cultivateur)" },
+                desc: {
+                    fr: "Utilisés pour affiner le lit de semence ou de plantation, casser les mottes, enfouir les résidus végétaux et maîtriser les adventices entre les rangs.",
+                    ar: "تُستعمل لتنعيم التربة وتفتيت الكتل، ودفن البقايا النباتية ومقاومة الأعشاب الضارة بين الصفوف."
+                }
+            },
+            {
+                icon: "fa-spray-can-sparkles",
+                color: "bg-sky-700",
+                name: { fr: "Pulvérisateur (Rampe ou Atomiseur / PNEU) (الرشاشة الفلاحية)", ar: "الرشاشة الفلاحية (Pulvérisateur / Atomiseur)" },
+                desc: {
+                    fr: "Équipement essentiel pour l'application des produits phytosanitaires ou foliaires : pulvérisateurs à rampe pour cultures basses/maraîchères et atomiseurs/pulvérisateurs arboricoles pour les vergers.",
+                    ar: "معدة أساسية لرش المواد الوقائية أو التغذية الورقية؛ منها رشاشات الذراع للمحاصيل المنخفضة والرشاشات الهوائية/المروحة للأشجار المثمرة."
+                }
+            },
+            {
+                icon: "fa-faucet-drip",
+                color: "bg-cyan-700",
+                name: { fr: "Station de Tête, Filtration & Fertigation (محطة الضخ والتصفية والتسميد)", ar: "محطة الضخ والتصفية والري التسميدي" },
+                desc: {
+                    fr: "Ensemble regroupant pompes, filtres (disques/tamis/sable), régulateurs de pression, vannes et systèmes d'injection d'engrais/acides pour l'irrigation goutte-à-goutte très répandue au Maroc.",
+                    ar: "منظومة تضم المضخات والمرشحات ومنظمات الضغط وحقن الأسمدة والحوامض، وتُعد أساساً في أنظمة السقي بالتنقيط المعتمدة في الضيعات المغربية."
+                }
+            },
+            {
+                icon: "fa-scissors",
+                color: "bg-emerald-700",
+                name: { fr: "Outils de Taille Pneumatiques / Électriques & Épandeur (مقصات التقليم والموزعات)", ar: "مقصات التقليم وموزعات الأسمدة" },
+                desc: {
+                    fr: "Sécateurs/scies pneumatiques ou électriques pour accélérer et régulariser la taille en arboriculture, et épandeurs d'engrais/amendements pour une répartition homogène.",
+                    ar: "مقصات ومناشير هوائية أو كهربائية لتسهيل وتنظيم التقليم في الأشجار المثمرة، وموزعات الأسمدة العضوية أو المعدنية لضمان التوزيع المنتظم."
+                }
+            }
+        ];
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'fr' ? 'ar' : 'fr';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langLabel').textContent = currentLang === 'fr' ? 'العربية' : 'Français';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (uiStrings[currentLang][key]) {
+                    el.textContent = uiStrings[currentLang][key];
+                }
+            });
+
+            document.getElementById('searchInput').placeholder = uiStrings[currentLang].searchPlaceholder;
+            renderAll();
+            updateAuthUI();
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-cat') === cat) {
+                    btn.className = "filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-earth-500 text-white shadow";
+                } else {
+                    btn.className = "filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-800 text-forest-100 hover:bg-forest-700";
+                }
+            });
+            renderCrops();
+        }
+
+        function renderCrops() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const grid = document.getElementById('cropsGrid');
+            grid.innerHTML = '';
+
+            const filtered = cropsData.filter(crop => {
+                const matchCat = currentCategory === 'all' || crop.category === currentCategory;
+                const secText = Object.values(crop.sections).map(s => `${s.fr} ${s.ar}`).join(' ');
+                const text = `${crop.name.fr} ${crop.name.ar} ${crop.scientific} ${crop.summary.fr} ${crop.summary.ar} ${crop.regions.fr} ${crop.regions.ar} ${secText}`.toLowerCase();
+                return matchCat && text.includes(query);
+            });
+
+            document.getElementById('cropCount').textContent = `${filtered.length} ${uiStrings[currentLang].countLabel}`;
+
+            filtered.forEach(crop => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl border border-forest-100 p-6 shadow-sm card-hover flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl ${crop.color} text-white flex items-center justify-center text-xl shadow">
+                                <i class="fa-solid ${crop.icon}"></i>
+                            </div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-forest-50 text-forest-700 border border-forest-200">
+                                ${crop.catLabel[currentLang]}
+                            </span>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-forest-950 mb-0.5">${crop.name[currentLang]}</h4>
+                        <p class="text-xs italic text-slate-500 mb-3">${crop.scientific}</p>
+                        <p class="text-sm text-slate-600 mb-4">${crop.summary[currentLang]}</p>
+
+                        <div class="text-xs text-forest-800 bg-forest-50 rounded-lg px-3 py-2 mb-4 border border-forest-100">
+                            <i class="fa-solid fa-location-dot text-earth-600 mx-1"></i>
+                            <span class="font-semibold">${uiStrings[currentLang].regions}:</span> ${crop.regions[currentLang]}
+                        </div>
+                    </div>
+                    <button onclick="openCropModal('${crop.id}')" class="w-full py-2.5 px-4 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>${uiStrings[currentLang].viewSheet}</span>
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderTraps() {
+            const grid = document.getElementById('trapsGrid');
+            const t = uiStrings[currentLang];
+            grid.innerHTML = trapsData.map(trap => `
+                <div class="bg-white rounded-2xl border border-forest-100 p-6 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <h4 class="font-bold text-forest-950 text-base sm:text-lg">${trap.title[currentLang]}</h4>
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 shrink-0">${trap.badge}</span>
+                    </div>
+                    ${trap.svg}
+                    <p class="text-xs sm:text-sm text-slate-700 mb-4 leading-relaxed">${trap.desc[currentLang]}</p>
+                    <div class="space-y-2 text-xs bg-forest-50 rounded-xl p-3.5 border border-forest-100">
+                        <div><span class="font-bold text-rose-800">${t.targetInsects}:</span> <span class="text-slate-700">${trap.insects[currentLang]}</span></div>
+                        <div><span class="font-bold text-forest-900">${t.targetCrops}:</span> <span class="text-slate-700">${trap.crops[currentLang]}</span></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderMachinery() {
+            const grid = document.getElementById('machineryGrid');
+            grid.innerHTML = machineryData.map(m => `
+                <div class="bg-white rounded-2xl border border-forest-100 p-6 shadow-sm card-hover">
+                    <div class="w-12 h-12 rounded-xl ${m.color} text-white flex items-center justify-center text-xl shadow mb-4">
+                        <i class="fa-solid ${m.icon}"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-base sm:text-lg text-forest-950 mb-2">${m.name[currentLang]}</h4>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${m.desc[currentLang]}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderAll() {
+            renderCrops();
+            renderTraps();
+            renderMachinery();
+        }
+
+        function openCropModal(id) {
+            const crop = cropsData.find(c => c.id === id);
+            if (!crop) return;
+
+            document.getElementById('modalCategory').textContent = crop.catLabel[currentLang];
+            document.getElementById('modalTitle').textContent = crop.name[currentLang];
+            document.getElementById('modalScientific').textContent = `${crop.scientific} • ${uiStrings[currentLang].regions}: ${crop.regions[currentLang]}`;
+
+            document.getElementById('modalBody').innerHTML = sectionOrderLabels.map(sec => {
+                const content = crop.sections[sec.key][currentLang].replace(/
+/g, '<br>');
+                return `
+                    <div class="p-4 rounded-xl bg-forest-50/70 border border-forest-200/80">
+                        <h5 class="font-bold text-forest-950 text-sm sm:text-base mb-1.5">${sec[currentLang]}</h5>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${content}</p>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function openAuthModal(mode) {
+            authMode = mode;
+            switchAuthTab(mode);
+            document.getElementById('authMessage').classList.add('hidden');
+            document.getElementById('authModal').classList.remove('hidden');
+        }
+
+        function switchAuthTab(mode) {
+            authMode = mode;
+            const t = uiStrings[currentLang];
+            const isLogin = mode === 'login';
+
+            document.getElementById('authModalTitle').textContent = isLogin ? t.authLoginTitle : t.authRegisterTitle;
+            document.getElementById('authModalSub').textContent = t.authSub;
+            document.getElementById('tabLogin').textContent = t.tabLogin;
+            document.getElementById('tabRegister').textContent = t.tabRegister;
+
+            document.getElementById('tabLogin').className = isLogin
+                ? "w-1/2 py-2 rounded-lg text-xs font-bold transition bg-forest-800 text-white"
+                : "w-1/2 py-2 rounded-lg text-xs font-bold transition text-forest-800";
+            document.getElementById('tabRegister').className = !isLogin
+                ? "w-1/2 py-2 rounded-lg text-xs font-bold transition bg-forest-800 text-white"
+                : "w-1/2 py-2 rounded-lg text-xs font-bold transition text-forest-800";
+
+            document.getElementById('nameFieldWrap').classList.toggle('hidden', isLogin);
+            document.getElementById('regionFieldWrap').classList.toggle('hidden', isLogin);
+            document.getElementById('authFullName').required = !isLogin;
+
+            document.getElementById('lblFullName').textContent = t.lblFullName;
+            document.getElementById('lblRegion').textContent = t.lblRegion;
+            document.getElementById('lblEmail').textContent = t.lblEmail;
+            document.getElementById('lblPassword').textContent = t.lblPassword;
+            document.getElementById('authSubmitBtn').textContent = isLogin ? t.submitLogin : t.submitRegister;
+            document.getElementById('logoutBtn').textContent = t.logoutBtn;
+            document.getElementById('authMessage').classList.add('hidden');
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const t = uiStrings[currentLang];
+            const email = document.getElementById('authEmail').value.trim().toLowerCase();
+            const password = document.getElementById('authPassword').value;
+            const msgBox = document.getElementById('authMessage');
+
+            let users = [];
+            try { users = JSON.parse(localStorage.getItem('agri_hmz_users') || '[]'); } catch (err) { users = []; }
+
+            if (authMode === 'register') {
+                const fullName = document.getElementById('authFullName').value.trim();
+                const region = document.getElementById('authRegion').value.trim();
+                const existingIdx = users.findIndex(u => u.email === email);
+                const newUser = { fullName, region, email, password };
+                if (existingIdx >= 0) users[existingIdx] = newUser;
+                else users.push(newUser);
+                localStorage.setItem('agri_hmz_users', JSON.stringify(users));
+                localStorage.setItem('agri_hmz_session', JSON.stringify(newUser));
+
+                msgBox.className = "text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200";
+                msgBox.textContent = t.msgRegisterOk;
+                msgBox.classList.remove('hidden');
+                updateAuthUI();
+            } else {
+                const found = users.find(u => u.email === email && u.password === password);
+                if (found) {
+                    localStorage.setItem('agri_hmz_session', JSON.stringify(found));
+                    msgBox.className = "text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200";
+                    msgBox.textContent = t.msgLoginOk;
+                    msgBox.classList.remove('hidden');
+                    updateAuthUI();
+                } else {
+                    msgBox.className = "text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200";
+                    msgBox.textContent = t.msgInvalidLogin;
+                    msgBox.classList.remove('hidden');
+                }
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('agri_hmz_session');
+            document.getElementById('authMessage').classList.add('hidden');
+            updateAuthUI();
+        }
+
+        function updateAuthUI() {
+            let session = null;
+            try { session = JSON.parse(localStorage.getItem('agri_hmz_session') || 'null'); } catch (err) { session = null; }
+
+            const badge = document.getElementById('userBadge');
+            const sessionBox = document.getElementById('activeSessionBox');
+            if (session && (session.fullName || session.email)) {
+                const display = session.fullName || session.email;
+                document.getElementById('userBadgeName').textContent = display;
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+                document.getElementById('sessionInfoText').textContent = `${uiStrings[currentLang].sessionActive} ${display}`;
+                sessionBox.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+                sessionBox.classList.add('hidden');
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        ['detailModal', 'authModal'].forEach(id => {
+            document.getElementById(id).addEventListener('click', function(e) {
+                if (e.target === this) closeModal(id);
+            });
+        });
+
+        renderAll();
+        updateAuthUI();
+    </script>
+</body>
+</html>
